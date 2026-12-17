@@ -1,0 +1,15 @@
+Architecture Lines — sources of the pictures and videos on the site
+
+Projects (projects/01–19), the line drawing (img/line-house.jpg) and the photo of Raed and Haron (team/):
+the studio's own work and photos.
+
+Opening videos (img/c):
+01.mp4, 02.mp4 — made by the studio from its own project images (AI video), trimmed and colour-graded.
+03.mp4–05.mp4 — Mixkit Stock Video Free License (https://mixkit.co/license/#videoFree), trimmed to 6–10 s,
+colour-graded lightly, compressed (1280 px, H.264, no sound). Stock footage for the opening, not the studio's projects.
+  03.mp4  Interior view of a spacious modern kitchen — https://mixkit.co/free-stock-video/interior-view-of-a-spacious-modern-kitchen-43033/
+  04.mp4  Backyard of a large villa with a garden — https://mixkit.co/free-stock-video/backyard-of-a-large-villa-with-a-garden-and-a-47286/
+  05.mp4  Stylish office staircase with mirrored wall — https://mixkit.co/free-stock-video/stylish-office-staircase-with-mirrored-wall-12924/
+
+Fonts: Inter Tight, Heebo, Readex Pro — SIL Open Font License, self-hosted (Fontsource).
+Animation library: GSAP (https://gsap.com), free standard license.

@@ -1,0 +1,1 @@
+sed -e 's#https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js#/node_modules/gsap/dist/gsap.min.js#' -e 's#https://cdn.jsdelivr.net/npm/three@0.170.0/#/node_modules/three/#g' index.html > test.html

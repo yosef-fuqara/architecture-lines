@@ -1,0 +1,27 @@
+# Project texts, translated from the studio's list (רשימת מגרשים). Numbers match the photo folders.
+P = {
+ '01': ('Second storey', 'Drijat', 'add', 'An existing single-storey house. We were asked to add a second floor, with a new layout, more bedrooms and a new facade.'),
+ '02': ('House extension', 'Drijat', 'add', 'An existing single-storey house. We added a second floor with a new layout and more bedrooms, and redesigned the facade.'),
+ '03': ('Villa and penthouse', 'Ar’ara', 'add', 'A two-storey house built thirty years ago. We turned it into a villa with a swimming pool and added a penthouse: a new layout, more bedrooms and a new facade.'),
+ '04': ('Old building, new apartments', 'Be’er Sheva', 'reuse', 'An old building in Be’er Sheva. The developer asked us to keep part of the original structure and add nine rental apartments.'),
+ '05': ('Modern villa', 'Arad', 'home', 'A new plot in Arad. The client asked for a two-storey villa with a modern facade and a large balcony on the upper floor.'),
+ '06': ('Fuel station and fleet depot', 'Be’er Sheva', 'public', 'A 42-dunam site in Be’er Sheva, where we planned parking for heavy vehicles with service, an office building, a garage and a fuel station.'),
+ '07': ('Mosque', 'Hura', 'public', 'A new mosque in Hura, with a modern design and easy access.'),
+ '08': ('Luna Hotel', 'Old City, Be\u2019er Sheva', 'reuse', 'An existing office building in the Old City of Be’er Sheva. We reworked its interior layout and changed its use to a boutique hotel, with a new facade.'),
+ '09': ('Villa with a pool', 'Bu’eine Nujeidat', 'home', 'A three-storey villa with a basement level for parking, and a swimming pool beside it.'),
+ '10': ('Two-entrance house', 'Ar’ara', 'home', 'A new two-storey building with two separate entrances.'),
+ '11': ('Shops and homes', 'Bu’eine', 'mixed', 'We joined after the column floor was already built. Above it we designed two separate apartments with their own entrances, and reshaped the column floor for shops.'),
+ '12': ('Shopfront and apartments', 'Nujeidat', 'mixed', 'A new plot. We proposed a shopfront along the whole street, a separate entrance to four apartments on the floors above, and a penthouse on top.'),
+ '13': ('Bus depot and offices', '', 'public', 'A new 22-dunam site: an office building for the Dan bus company and a depot for 136 buses, with washing and fuelling.'),
+ '14': ('New unit beside the house', 'Drijat', 'add', 'We added a new apartment next to an existing house, and gave the existing house a new colour.'),
+ '15': ('Three more apartments', 'Ar’ara', 'add', 'We added three apartments to an existing building, five in total, and reworked the existing facade to match the new addition.'),
+ '16': ('Three-storey building', 'Ar’ara', 'home', 'A new building on three floors, with three apartments.'),
+ '17': ('A second apartment', 'Ar’ara', 'add', 'A two-storey house with one apartment. We added a second apartment with its own entrance and reshaped the building as a whole.'),
+ '18': ('Villa on two levels', 'Yeruham', 'home', 'A new villa on two levels.'),
+ '19': ('Concrete plant and offices', '', 'public', 'An office building and a production yard with silos and room for trucks.'),
+}
+CATS = [('home', 'Homes &amp; villas', ['05','09','18','10','16']),
+        ('add', 'Additions &amp; renovations', ['03','01','02','14','15','17']),
+        ('mixed', 'Mixed use', ['12','11']),
+        ('reuse', 'Heritage &amp; reuse', ['08','04']),
+        ('public', 'Public &amp; industrial', ['13','07','06','19'])]
