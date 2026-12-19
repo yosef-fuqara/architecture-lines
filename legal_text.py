@@ -10,7 +10,11 @@ def contact(l):
     return (f'<ul><li>{L[0]}: <a href="tel:+972505763819" dir="ltr">050-576-3819</a></li>'
             f'<li>{L[1]}: <a href="tel:+97286235020" dir="ltr">08-623-5020</a></li>'
             f'<li>{L[2]}: <a href="mailto:rfuqara@gmail.com" dir="ltr">rfuqara@gmail.com</a></li>'
-            f'<li>{L[3]}: {L[4]}</li></ul>')
+            f'<li>{L[3]}: <a href="{WAZE}" target="_blank" rel="noopener">{L[4]}</a></li></ul>')
+
+
+# the office address opens in Waze (the app on a phone, the website elsewhere)
+WAZE = 'https://waze.com/ul?q=' + __import__('urllib.parse').parse.quote('הפלמ"ח 72 באר שבע') + '&amp;navigate=yes'
 
 
 ACC = {

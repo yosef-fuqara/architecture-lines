@@ -126,6 +126,12 @@ LOGO = ('<svg viewBox="80 50 150 106" fill="none" stroke="currentColor" stroke-w
         '<circle cx="210" cy="72" r="9" fill="var(--accent)" stroke="none"/></svg>')
 
 
+# the office in Be'er Sheva, 72 HaPalmach St.: opens in Waze (the app on a phone, the website elsewhere)
+WAZE = 'https://waze.com/ul?q=' + __import__('urllib.parse').parse.quote('הפלמ"ח 72 באר שבע') + '&amp;navigate=yes'
+PIN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11Z" fill="none" '
+       'stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>')
+
+
 def credit(l):
     # the maker's mark: a small link to YoSite, black on the light page and white on the dark one
     return ('<a class="sf-yo" href="https://www.yositeweb.com" target="_blank" rel="noopener">'
@@ -151,7 +157,8 @@ def foot(l):
             '<a href="mailto:rfuqara@gmail.com" dir="ltr">rfuqara@gmail.com</a>'
             '<span data-t="ct.fax">Fax</span></div>'
             '<div><span class="label" data-t="f.offices">Offices</span>'
-            '<span data-t="ct.address">Be’er Sheva</span><span data-t="ct.north">North</span></div>'
+            f'<a class="sf-map" href="{WAZE}" target="_blank" rel="noopener">{PIN}<span data-t="ct.address">Be’er Sheva</span></a>'
+            '<span data-t="ct.north">North</span></div>'
             '</div>'
             f'<div class="sf-bot"><span class="sf-c">© {YEAR} {n}. <span data-t="f.rights">All rights reserved.</span></span>'
             '<span class="legal">__LEGAL__</span>' + credit(l) + '</div>'

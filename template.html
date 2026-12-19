@@ -433,6 +433,8 @@ html[dir=rtl] .about .stat b::after{margin-inline-start:auto;margin-left:auto;ma
 .fc{position:absolute;inset:0;display:block;color:inherit;pointer-events:none;outline:none;-webkit-user-drag:none}
 .fc .st{position:absolute;left:0;top:0;display:block;pointer-events:auto;background:#eee no-repeat;transform-origin:0 0;backface-visibility:hidden;will-change:transform;transition:filter .4s}
 .fc:hover .st{filter:brightness(1.07)}
+.fc .cs{position:absolute;left:0;top:0;display:block;pointer-events:auto;background:no-repeat;transform-origin:0 0;will-change:transform}
+.fc .fcap{display:none!important}
 .fly3d{position:fixed;inset:0;z-index:6;pointer-events:none}.fly3d .st{position:absolute;left:0;top:0;display:block;background:#eee no-repeat;transform-origin:0 0;backface-visibility:hidden;will-change:transform}
 .fc .fcap{position:absolute;left:0;top:0;display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.25;pointer-events:auto;transform-origin:0 0;backface-visibility:hidden}
 .fc .fcap b{font-weight:400;transition:color .3s}.fc .fcap i{font-style:normal;color:var(--mute);white-space:nowrap}
@@ -778,6 +780,18 @@ html.hero-film .tmode{background:rgba(255,255,255,.16);border-color:rgba(255,255
   .sv-proc .pscene-m{display:block;width:100%;max-height:none;margin:0 auto -6px}
   .sv-proc .pbig .pscene{display:none}
 }
+
+/* right-to-left pages: the place and the clock stand at the bottom right; on Contact the small links move to the left */
+[dir=rtl] .bottom{justify-content:flex-end}
+[dir=rtl] .bottom .mono{direction:rtl}
+@media (min-width:761px){[dir=rtl] .contact .ct-legal{right:auto!important;left:clamp(16px,2.2vw,32px)}}
+/* the light/dark button is not needed on the first screen (the films look the same either way) */
+.tmode{transition:background-color .3s,border-color .3s,color .9s ease,opacity .4s ease,visibility .4s}
+html.hero-on .top:not(.menu-open) .tmode{opacity:0!important;visibility:hidden!important;pointer-events:none}
+/* while the studio's name travels between Home and Projects its words keep no colour transition of their own */
+html.sx-on #house .cx-copy,html.sx-on #house .cx-nm,html.sx-on #house .cx-nm *{transition:none!important}
+/* the address opens in Waze */
+.sf-cols a.sf-map{display:inline-flex;align-items:center;gap:6px}.sf-cols a.sf-map svg{width:13px;height:13px;flex:none;color:var(--accent)}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* ── the dark theme ── */
 html.dark{--paper:#0e0e0d;--ink:#ecebe7;--mute:#9b9a95;--line:#2b2b29;color-scheme:dark}
@@ -1725,12 +1739,14 @@ const work = (() => {
         if (k >= ps.length) { el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1; } else el.setAttribute('aria-label', `${p.title.replace(/<[^>]+>/g, '')} · ${p.place}`);
         let html = '';
         for (let j = 0; j < G.S; j++) html += `<i class="st"></i>`;
+        for (let j = 0; j < G.S * 2; j++) html += `<i class="cs"></i>`;      // the caption, in strips too, so it bends with the photograph
         html += `<span class="fcap"><b>${p.title}</b><i>${p.place}</i></span>`;
         el.innerHTML = html;
         fieldEl.appendChild(el);
         const strips = [...el.querySelectorAll('.st')];
         strips.forEach(x => { x.style.backgroundImage = `url("${g.s}")`; });
-        items.push({ el, strips, cap: el.querySelector('.fcap'), ar: g.h / g.w, k, src: g.f || g.s, thumb: g.s });
+        items.push({ el, strips, cs: [...el.querySelectorAll('.cs')], cap: el.querySelector('.fcap'), ar: g.h / g.w, k, src: g.f || g.s, thumb: g.s,
+                     title: p.title.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), place: p.place.replace(/<[^>]+>/g, '') });
       }
       off = 0; v = 0; dir = 1; layout();
     }
@@ -1746,10 +1762,41 @@ const work = (() => {
           x.style.backgroundSize = `${it.bw.toFixed(1)}px ${it.bh.toFixed(1)}px`;
           x.style.backgroundPosition = `${(it.bx - j * ws).toFixed(1)}px ${it.by.toFixed(1)}px`;
         });
-        it.cap.style.width = G.cw.toFixed(1) + 'px';
+        const cw2 = G.cw / (G.S * 2), url = capImage(it);
+        it.cs.forEach((x, j) => {
+          x.style.width = cw2.toFixed(2) + 'px'; x.style.height = CAP.h + 'px';
+          x.style.backgroundImage = `url("${url}")`;
+          x.style.backgroundSize = `${G.cw.toFixed(1)}px ${CAP.h}px`;
+          x.style.backgroundPosition = `${(-j * cw2).toFixed(1)}px 0`;
+        });
       });
       place();
     }
+    /* the caption under each photograph (its name, and the place in grey) drawn once into a small picture,
+       which is then cut into strips like the photograph and stands on the same curve */
+    const CAP = { h: 22, gap: 12, cache: new Map() };
+    function capImage(it) {
+      const dark = root.classList.contains('dark'), key = [it.title, it.place, Math.round(G.cw), dark].join('|');
+      if (CAP.cache.has(key)) return CAP.cache.get(key);
+      const ref = it.cap.querySelector('b'), cs = getComputedStyle(ref), size = parseFloat(cs.fontSize) || 13;
+      const ink = getComputedStyle(root).getPropertyValue('--ink').trim() || '#111', mute = getComputedStyle(root).getPropertyValue('--mute').trim() || '#6f6f6f';
+      const dpr = Math.min(3, (window.devicePixelRatio || 1)) * 1.6, W = G.cw, c = document.createElement('canvas');
+      c.width = Math.ceil(W * dpr); c.height = Math.ceil(CAP.h * dpr);
+      const x = c.getContext('2d'); x.scale(dpr, dpr);
+      const font = w => `${w} ${size}px ${cs.fontFamily}`;
+      x.textBaseline = 'middle'; x.direction = RTL ? 'rtl' : 'ltr';
+      const fit = (t, f, max) => { x.font = f; if (x.measureText(t).width <= max) return t; while (t.length > 1 && x.measureText(t + '…').width > max) t = t.slice(0, -1); return t + '…'; };
+      x.font = font(400); const pw = Math.min(x.measureText(it.place).width, W * 0.42);
+      const title = fit(it.title, font(400), W - pw - 12), place = fit(it.place, font(400), pw + 1);
+      const y = CAP.h / 2 + 1;
+      x.fillStyle = ink; x.font = font(400); x.textAlign = RTL ? 'right' : 'left'; x.fillText(title, RTL ? W : 0, y);
+      x.fillStyle = mute; x.textAlign = RTL ? 'left' : 'right'; x.fillText(place, RTL ? 0 : W, y);
+      const url = c.toDataURL('image/png'); CAP.cache.set(key, url); return url;
+    }
+    // the theme or the font can change the caption's look: draw it again
+    let wasDark = root.classList.contains('dark');
+    new MutationObserver(() => { const d = root.classList.contains('dark'); if (d !== wasDark) { wasDark = d; if (items.length) layout(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { CAP.cache.clear(); if (items.length) layout(); });
     // one point on the wall: where it is, and how a flat piece standing there must turn to follow the curve
     function at(sv) {
       const t = thetaAt(sv), x = G.a * Math.sin(t), z = -G.b * Math.cos(t);
@@ -1771,7 +1818,7 @@ const work = (() => {
         it.sc = sc;
         // leaving: only the photographs already in view run out; the ones still waiting on the right stay away
         if (st.lv > 0 && it.out == null) it.out = base > G.L + G.cw / 2;
-        if (st.lv > 0 && it.out) { it.strips.forEach(x => { x.style.visibility = 'hidden'; }); it.cap.style.visibility = 'hidden'; return; }
+        if (st.lv > 0 && it.out) { it.strips.forEach(x => { x.style.visibility = 'hidden'; }); it.cs.forEach(x => { x.style.visibility = 'hidden'; }); return; }
         it.strips.forEach((x, j) => {
           const s0 = sc - G.cw / 2 + j * ws, sv = s0 + ws / 2;
           if (sv < 0 || sv > G.L) { x.style.visibility = 'hidden'; return; }
@@ -1783,11 +1830,16 @@ const work = (() => {
           x.style.transform = `translate(${r.x.toFixed(1)}px,${r.ym.toFixed(1)}px) scale(${(r.w / ws).toFixed(4)},${r.km.toFixed(4)})`;
           x.style.clipPath = x.style.webkitClipPath = `polygon(0 ${tl.toFixed(2)}px,${wl.toFixed(1)}px ${tr.toFixed(2)}px,${wl.toFixed(1)}px ${(it.h - tr).toFixed(2)}px,0 ${(it.h - tl).toFixed(2)}px)`;
         });
-        if (sc < 0 || sc > G.L) { it.cap.style.visibility = 'hidden'; return; }
-        const q = at(sc), k = G.P / -q.z, kx = k * Math.abs(Math.cos(q.r / 180 * Math.PI)), xc = G.W / 2 + q.x * k;
-        it.cap.style.visibility = '';
-        it.cap.style.opacity = (q.op * (1 - st.lv)).toFixed(3);
-        it.cap.style.transform = `translate(${(xc - G.cw / 2 * kx).toFixed(1)}px,${(G.yc + (it.h / 2 + 14) * k).toFixed(1)}px) scale(${kx.toFixed(4)},${k.toFixed(4)})`;
+        // the caption: narrower strips under the photograph, each at its own depth, so the words follow the curve
+        const cw2 = G.cw / (G.S * 2);
+        it.cs.forEach((x, j) => {
+          const s0 = sc - G.cw / 2 + j * cw2, sv = s0 + cw2 / 2;
+          if (sv < 0 || sv > G.L) { x.style.visibility = 'hidden'; return; }
+          const r = strip2d(s0, s0 + cw2, it.h), q = at(sv);
+          x.style.visibility = '';
+          x.style.opacity = (q.op * (1 - st.lv)).toFixed(3);
+          x.style.transform = `translate(${r.x.toFixed(1)}px,${(G.yc + (it.h / 2 + CAP.gap) * r.k).toFixed(1)}px) scale(${(r.w / cw2).toFixed(4)},${r.k.toFixed(4)})`;
+        });
       });
     }
     function frame(t) {
@@ -2153,7 +2205,7 @@ const work = (() => {
   const sx = (() => {
     const layer = document.createElement('div'); layer.id = 'sx'; document.body.appendChild(layer);
     const C = root.classList.contains('home-c');
-    const D = 1.35, DP = 1.05, E = 'power3.inOut';
+    const D = 1.35, DP = 1.05, DN = 0.8, E = 'power3.inOut';   // DN: the studio's name, quicker than the pictures
     const onScreen = r => r && r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
     const seen = el => { for (let n = el; n && n !== document.body; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < 0.3) return false; } return true; };
     const shown = el => el && getComputedStyle(el).display !== 'none';
@@ -2298,9 +2350,9 @@ const work = (() => {
           if (!w) { s.tw.push(gsap.to(g, { opacity: 0, duration: 0.5 })); return; }
           const r = w.getBoundingClientRect(), sh = cs.textShadow === 'none' ? 'rgba(0, 0, 0, 0) 0px 0px 0px' : cs.textShadow;
           gsap.set(g, { transformOrigin: '0 0' });
-          s.tw.push(gsap.to(g, { x: r.left - box.left, y: r.top - box.top, scale: parseFloat(cs.fontSize) / s.fs0, color: cs.color, textShadow: sh, duration: D, delay: i * 0.07, ease: E }));
+          s.tw.push(gsap.to(g, { x: r.left - box.left, y: r.top - box.top, scale: parseFloat(cs.fontSize) / s.fs0, color: cs.color, textShadow: sh, duration: DN, delay: i * 0.05, ease: E }));
           layer.appendChild(g);                  // the name flies above the pictures
-          last = Math.max(last, D + i * 0.07);
+          last = Math.max(last, DN + i * 0.05);
         });
       }
       s.tw.push(gsap.delayedCall(last + 0.04, () => { if (live === s) end(); }));
