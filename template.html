@@ -774,7 +774,11 @@ html.hero-film .tmode{background:rgba(255,255,255,.16);border-color:rgba(255,255
 .pscene .stamp circle{fill:none;stroke:var(--accent);stroke-width:2.2}
 .pscene .stamp path{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .pscene .stamp text{fill:var(--accent);font-size:11px;letter-spacing:.12em;font-family:"Inter Tight",system-ui,sans-serif}
-.pscene .photo{pointer-events:none}
+.pscene .site .gnd{fill:var(--ink);opacity:.045}
+.pscene .site .fa{fill:var(--ink);opacity:.07}.pscene .site .fb{fill:var(--ink);opacity:.14}.pscene .site .fc{fill:var(--ink);opacity:.04}
+.pscene .site .gl{fill:var(--accent);opacity:.16}
+.pscene .site .tr{stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}
+.pscene .site .tc{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
 @media (prefers-reduced-motion:reduce){.pscene .bub circle{animation:none;opacity:.8}}
 @media (max-width:760px){
   .sv-proc .pscene-m{display:block;width:100%;max-height:none;margin:0 auto -6px}
@@ -784,7 +788,10 @@ html.hero-film .tmode{background:rgba(255,255,255,.16);border-color:rgba(255,255
 /* right-to-left pages: the place and the clock stand at the bottom right; on Contact the small links move to the left */
 [dir=rtl] .bottom{justify-content:flex-end}
 [dir=rtl] .bottom .mono{direction:rtl}
-@media (min-width:761px){[dir=rtl] .contact .ct-legal{right:auto!important;left:clamp(16px,2.2vw,32px)}}
+/* Contact: the small links and the maker's mark stand in the middle at the bottom, in every language */
+.contact .ct-legal{left:50%!important;right:auto!important;transform:translateX(-50%);justify-content:center;width:max-content;max-width:calc(100% - 36px)}
+.ct-legal .sf-yo{margin-inline-start:6px!important}
+@media (max-width:760px){.contact .ct-legal{width:calc(100% - 36px);gap:8px 16px}.ct-legal .sf-yo{flex-basis:100%;justify-content:center;margin:0!important}}
 /* the light/dark button is not needed on the first screen (the films look the same either way) */
 .tmode{transition:background-color .3s,border-color .3s,color .9s ease,opacity .4s ease,visibility .4s}
 html.hero-on .top:not(.menu-open) .tmode{opacity:0!important;visibility:hidden!important;pointer-events:none}
@@ -1390,13 +1397,18 @@ const services = (() => {
     });
     G2.forEach((e, k) => { const i = 24 + k, top = G1[4 + (k % 4)]; rough[i] = k < 8 ? [top[0].slice(), top[1].slice()] : [top[0].slice(), top[0].slice()]; });
     DIM.forEach((e, k) => { const i = N - nDim + k, m = e[0].map((v, q) => (v + e[1][q]) / 2); rough[i] = [m, m]; });
-    const STATES = [conv, rough, exact, exact];
+    // on site: the same house standing, and the orange dimension lines become the crane that builds it
+    const CR = [10.8, -1.2];
+    const crane = [[[...CR, 0], [...CR, 8.6]], [[...CR, 8.6], [2.4, CR[1], 8.6]], [[...CR, 8.6], [13, CR[1], 8.6]],
+                   [[...CR, 9.6], [2.4, CR[1], 8.6]], [[...CR, 9.6], [13, CR[1], 8.6]], [[4.2, CR[1], 8.6], [4.2, CR[1], 6.6]]];
+    const site = [...exact.slice(0, N - nDim), ...crane];
+    const STATES = [conv, rough, exact, site];
     const HID = new Set([0, 3, 8, 12, 15, 20, 24, 27, 32]);   // the edges at the far corner of each volume, behind the rest
     const OP = [
       exact.map((_, i) => (i >= 20 && i < 24) || isDim(i) ? 0 : 1),
       exact.map((_, i) => isDim(i) || (i >= 32 && i < 36) ? 0 : 0.9),
       exact.map((_, i) => HID.has(i) ? 0.16 : 1),                                         // the hidden edges only faintly
-      exact.map(() => 0),
+      exact.map((_, i) => HID.has(i) ? 0 : 1),
     ];
     // fit every state into the picture
     let mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9;
@@ -1404,17 +1416,29 @@ const services = (() => {
     const sc = Math.min(540 / (mxx - mnx), 380 / (mxy - mny)), ox = 300 - (mnx + mxx) / 2 * sc, oy = 232 - (mny + mxy) / 2 * sc;
     const scr = p => { const [x, y] = iso(p); return [ox + x * sc, oy + y * sc]; };
     const S2 = STATES.map(S => S.map(e => [...scr(e[0]), ...scr(e[1])]));
+    // the site around the finished house: its walls in a light tone, the ground, two trees
+    const poly = (pts, cls) => `<polygon class="${cls}" points="${pts.map(p => scr(p).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`;
+    const tree = (x, y, h, r) => { const [bx, by] = scr([x, y, 0]), [tx, ty] = scr([x, y, h]);
+      return `<line class="tr" x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"/><circle class="tc" cx="${tx.toFixed(1)}" cy="${(ty - r * sc * 0.6).toFixed(1)}" r="${(r * sc).toFixed(1)}"/>`; };
+    const SITE =
+      poly([[-1.5, -1, 0], [11.5, -1, 0], [11.5, 7.2, 0], [-1.5, 7.2, 0]], 'gnd') +                    // the plot
+      poly([[0, 5, 0], [8, 5, 0], [8, 5, 3], [0, 5, 3]], 'fa') + poly([[8, 0, 0], [8, 5, 0], [8, 5, 3], [8, 0, 3]], 'fb') +
+      poly([[1.6, 4.2, 3], [9.2, 4.2, 3], [9.2, 4.2, 5.7], [1.6, 4.2, 5.7]], 'fa') + poly([[9.2, -0.2, 3], [9.2, 4.2, 3], [9.2, 4.2, 5.7], [9.2, -0.2, 5.7]], 'fb') +
+      poly([[1.2, -0.5, 6.05], [9.6, -0.5, 6.05], [9.6, 4.6, 6.05], [1.2, 4.6, 6.05]], 'fc') +
+      [[0.8, 5, 0.8, 2.3, 'y'], [1, 3.6, 0.8, 2.3, 'x'], [2.4, 8.4, 3.6, 5.1, 'y'], [0.6, 3.4, 3.6, 5.1, 'x']].map(([a, b, z0, z1, ax]) =>
+        poly(ax === 'y' ? [[a, a === 0.8 ? 5 : 4.2, z0], [b, a === 0.8 ? 5 : 4.2, z0], [b, a === 0.8 ? 5 : 4.2, z1], [a, a === 0.8 ? 5 : 4.2, z1]]
+                        : [[a === 1 ? 8 : 9.2, a, z0], [a === 1 ? 8 : 9.2, b, z0], [a === 1 ? 8 : 9.2, b, z1], [a === 1 ? 8 : 9.2, a, z1]], 'gl')).join('') +
+      '';
+    const TREES = tree(-0.6, 6.4, 2.6, 0.95) + tree(9.6, 6.6, 2.0, 0.75) + tree(11.2, 3.4, 2.4, 0.85);
     // the pieces of each picture
     const views = svgs.map((svg, n) => {
-      const id = 'psc' + n;
-      svg.innerHTML = `<defs><clipPath id="${id}"><rect x="0" y="450" width="600" height="0" rx="16"/></clipPath></defs>` +
-        `<image class="photo" href="./img/house/house-full.webp" x="0" y="0" width="600" height="450" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>` +
+      svg.innerHTML = `<g class="site">${SITE}</g>` +
         `<g class="ln">${exact.map((_, i) => `<line class="${isDim(i) ? 'd' : ''}"/>`).join('')}</g>` +
-        `<g class="bub"><g transform="translate(150 70)"><rect x="-44" y="-22" width="88" height="44" rx="22"/><path d="M-14 20 L-24 38 L0 21"/><circle cx="-18" cy="0" r="4.5"/><circle cx="0" cy="0" r="4.5"/><circle cx="18" cy="0" r="4.5"/></g>` +
+        `<g class="site trees">${TREES}</g><g class="bub"><g transform="translate(150 70)"><rect x="-44" y="-22" width="88" height="44" rx="22"/><path d="M-14 20 L-24 38 L0 21"/><circle cx="-18" cy="0" r="4.5"/><circle cx="0" cy="0" r="4.5"/><circle cx="18" cy="0" r="4.5"/></g>` +
         `<g transform="translate(430 52)"><rect x="-38" y="-20" width="76" height="40" rx="20"/><path d="M12 18 L26 34 L-2 19"/><circle cx="-15" cy="0" r="4"/><circle cx="0" cy="0" r="4"/><circle cx="15" cy="0" r="4"/></g></g>` +
         `<g class="stamp"><g transform="translate(528 84) rotate(-12)"><circle r="34"/><circle r="27" style="stroke-width:1"/><path d="M-12 1 L-3 10 L13 -9"/></g></g>`;
       return { svg, lines: [...svg.querySelectorAll('.ln line')], bub: svg.querySelector('.bub'), stamp: svg.querySelector('.stamp'),
-               stampG: svg.querySelector('.stamp>g'), clip: svg.querySelector('clipPath rect'), photo: svg.querySelector('.photo') };
+               stampG: svg.querySelector('.stamp>g'), site: [...svg.querySelectorAll('.site')] };
     });
     const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
     const clamp01 = t => Math.max(0, Math.min(1, t));
@@ -1427,14 +1451,12 @@ const services = (() => {
           const a = A[k], b = B[k];
           l.setAttribute('x1', (a[0] + (b[0] - a[0]) * t).toFixed(1)); l.setAttribute('y1', (a[1] + (b[1] - a[1]) * t).toFixed(1));
           l.setAttribute('x2', (a[2] + (b[2] - a[2]) * t).toFixed(1)); l.setAttribute('y2', (a[3] + (b[3] - a[3]) * t).toFixed(1));
-          l.style.opacity = (i === 2 ? oa[k] * (1 - Math.min(1, t * 1.7)) : oa[k] + (ob[k] - oa[k]) * t).toFixed(3);
+          l.style.opacity = (oa[k] + (ob[k] - oa[k]) * t).toFixed(3);
         });
         v.bub.style.opacity = w(0).toFixed(3);
         const sw = w(2); v.stamp.style.opacity = sw.toFixed(3);
         v.stampG.setAttribute('transform', `translate(528 84) rotate(-12) scale(${(0.6 + 0.4 * ease(sw * 1.4)).toFixed(3)})`);
-        // on site: the photograph rises from the ground up, over the drawing
-        const r = f > 2 ? t : 0, hh = 450 * r;
-        v.clip.setAttribute('y', (450 - hh).toFixed(1)); v.clip.setAttribute('height', hh.toFixed(1));
+        v.site.forEach(g => { g.style.opacity = clamp01((f - 2.25) / 0.6).toFixed(3); });      // on site: the ground, the trees, the walls in tone
       });
     }
     let cur = 0, target = 0, raf = 0, last = 0;
