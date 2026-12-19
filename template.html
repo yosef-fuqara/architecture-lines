@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('al-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 __HEAD__
 <style>
 html:not(.home-b) .field,html:not(.home-b) #water{display:none!important}
@@ -47,9 +48,14 @@ html:not(.home-c) #house .cx{display:none!important}
 #house .hx-ink .s{stroke-width:calc(var(--sws,.85px) * var(--k,1))}
 #house .hx-dot{fill:var(--accent);opacity:0}
 #house .hx-veil{display:none;position:absolute;inset:0;opacity:0;background:radial-gradient(130% 62% at 0% 100%,rgba(255,255,255,.92),rgba(255,255,255,.7) 42%,rgba(255,255,255,0) 76%)}
-#house .hx-replay{position:relative;flex:none;align-self:center;width:46px;height:46px;display:grid!important;place-items:center;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(17,17,17,.14);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
-#house .hx-replay:hover{background:#fff}
-html.hx-pre #house .hx-replay{visibility:hidden}
+#house .cx-b2{transition:background-color .4s,transform .35s cubic-bezier(.16,1,.3,1)!important;-webkit-tap-highlight-color:transparent}
+#house .cx-b2 b{position:relative;transition:transform .35s cubic-bezier(.16,1,.3,1)!important}
+#house .cx-b2.press{transform:scale(.965)}#house .cx-b2.press b{transform:scale(.82)!important}
+#house .cx-b2 b::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none}
+#house .cx-b2.go b{animation:cxpop .6s cubic-bezier(.16,1,.3,1)}#house .cx-b2.go b::after{animation:cxring .75s cubic-bezier(.2,.7,.3,1)}
+@keyframes cxpop{0%{transform:scale(.82)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes cxring{0%{box-shadow:0 0 0 0 rgba(224,80,42,.55)}100%{box-shadow:0 0 0 20px rgba(224,80,42,0)}}
+@media (prefers-reduced-motion:reduce){#house .cx-b2.go b,#house .cx-b2.go b::after{animation:none}}
 .lswap-veil{position:fixed;inset:0;z-index:2147483000;background:#fff;opacity:0;pointer-events:none;transition:opacity .36s cubic-bezier(.4,0,.2,1)}.lswap-veil.on{opacity:1}
 html.lswap::after{content:'';position:fixed;inset:0;z-index:2147483000;background:#fff;pointer-events:none;opacity:1;transition:opacity .6s cubic-bezier(.4,0,.2,1)}html.lswap.lswap-out::after{opacity:0}
 #hint{display:none!important}   /* the "scroll up or down" line is not shown anywhere */
@@ -128,17 +134,21 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (max-width:700px){
   .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:36px;height:32px;padding:0 6px;margin-inline-start:auto;background:none;border:0;cursor:pointer;color:var(--ink);position:relative;z-index:3}
   .top .logo{margin-inline-end:0}
-  .burger i{display:block;height:1.5px;background:currentColor;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .3s}
+  .burger i{display:block;height:1.5px;background:currentColor;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .25s ease}
   .top nav,.top .lang{display:none}
   .top.menu-open{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:transparent!important}
-  .top.menu-open .burger{color:var(--ink)}
-  .top.menu-open .burger i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
-  .top.menu-open .burger i:nth-child(2){opacity:0}
-  .top.menu-open .burger i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .top.menu-open:not(.m-fade) .burger{color:var(--ink)!important}
+  .top.menu-open .burger,.top.menu-open .logo,.top.menu-open .tmode{transition:color .35s ease!important}
+  /* the three lines and the cross turn into each other at once, on the tap itself, both ways */
+  .burger i{transform-origin:50% 50%}
+  .burger i:nth-child(2){transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .2s ease .2s}.burger.x i:nth-child(2){transition-delay:0s}
+  .burger.x i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .burger.x i:nth-child(2){opacity:0;transform:scaleX(.2)}
+  .burger.x i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
   .top.menu-open nav{display:flex;position:fixed;inset:0;z-index:1;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#fff;font-size:30px;text-shadow:none}
   .top.menu-open nav a{color:var(--ink)!important;display:block!important}
   .top.menu-open nav a[aria-current]{color:var(--accent)!important}
-  .top.menu-open .logo{position:relative;z-index:3;color:var(--ink)!important;text-shadow:none}
+  .top.menu-open .logo{position:relative;z-index:3;text-shadow:none}.top.menu-open:not(.m-fade) .logo{color:var(--ink)!important}
   .top.menu-open .lang{display:block;position:fixed;left:50%;bottom:48px;transform:translateX(-50%);z-index:2;margin:0}
   .top.menu-open .lang>button{height:32px;font-size:14px;padding:0 12px 0 6px;background:#fff;color:var(--ink);border-color:rgba(0,0,0,.15)}
   .top.menu-open .lang>button .nm{display:inline}
@@ -160,6 +170,24 @@ html[lang=ar] .ct-say{line-height:1.5}html[lang=he] .ct-say{line-height:1.12}
 .sv-proc .pn span{display:block;height:.92em;line-height:.92}
 .sv-proc .pt{display:grid}
 .sv-proc .pt .pts{grid-area:1/1}
+/* on a phone the four steps are cards side by side: you swipe sideways from one to the next */
+.sv-proc .pcar{display:none}
+@media (max-width:760px){
+  .sv-proc{height:auto!important}
+  .sv-proc .pin{position:relative!important;height:auto!important;row-gap:30px}
+  .sv-proc .pbig{display:none!important}
+  .sv-proc .pcar{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--px));padding-inline:var(--px);scroll-padding-inline:var(--px);overscroll-behavior-x:none;-webkit-overflow-scrolling:touch}
+  .services{overscroll-behavior-x:none}
+  .sv-proc .pcar::-webkit-scrollbar{display:none}
+  .sv-proc .pcs{flex:0 0 82%;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding:22px 20px 26px;border:1px solid #e4e4e4;border-radius:18px;background:var(--paper);transition:opacity .45s,border-color .45s}
+  .sv-proc .pcs:not(.on){opacity:.42}
+  .sv-proc .pcs.on{border-color:#cfcfcf}
+  .sv-proc .pcs .pcn{display:block;font-weight:400;font-size:27vw;line-height:.82;letter-spacing:-.065em;font-variant-numeric:tabular-nums;margin-bottom:18px}
+  .sv-proc .pcs .pcn i{font-style:normal;color:var(--accent)}
+  .sv-proc .pcs h3{margin:0 0 10px;font-weight:400;font-size:28px;line-height:1.05;letter-spacing:-.03em}
+  .sv-proc .pcs p{margin:0;font-size:16px;line-height:1.55;color:#4a4a4a}
+  .sv-proc .nodes li{cursor:pointer}
+}
 @media (max-width:760px){.sv-proc .pnw{font-size:34vw}.sv-proc .pin{padding-top:96px;padding-bottom:36px}.sv-proc .pt h3{font-size:30px}.sv-proc .pt p{font-size:16px}.sv-proc .nodes li{font-size:11px}}
 .sx-hide{visibility:hidden!important}
 .contact .ct-foot{display:none!important}
@@ -187,8 +215,12 @@ html[lang=ar] .ct-say{line-height:1.5}html[lang=he] .ct-say{line-height:1.12}
    TYPE   connected script (drawn as paths) for the name, Plex Sans Hebrew for the rest, mono for live figures */
 :root{--paper:#ffffff;--ink:#111111;--mute:#6f6f6f}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);overscroll-behavior:none}
-body{font:400 17px/1.4 "Inter Tight","Heebo","Readex Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);overscroll-behavior-x:none}
+/* the page itself may be pulled down to reload it (iPhone and Android): the root can scroll, but there is nothing to scroll */
+html{overflow-x:hidden;overflow-y:auto;scrollbar-width:none}html::-webkit-scrollbar{display:none}
+html{background:var(--edge-b,var(--paper))}body{background:var(--edge-t,var(--paper))}
+body{font:400 17px/1.4 "Inter Tight","Heebo","Readex Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:pan-y}
+.projects.walling{touch-action:none}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -263,6 +295,7 @@ nav a:hover .arw{transform:translateX(4px)}
   <nav aria-label="Main" class="ui">
     <a href="#home" data-view="home" aria-current="page" data-t="nav.home">Home</a><a href="#projects" data-view="projects" data-t="nav.projects">Projects</a><a href="#services" data-view="services" data-t="nav.services">Services</a><a href="#about" data-view="about" data-t="nav.about">About us</a><a href="#contact" data-view="contact"><span data-t="nav.contact">Contact</span><span class="arw" aria-hidden="true">&#8594;</span></a>
   </nav>
+  <button class="tmode ui" id="tmode" type="button" aria-pressed="false"><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
   <div class="lang ui" id="langs"></div>
   <button class="burger ui" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </header>
@@ -361,7 +394,7 @@ html[dir=rtl] .about .stat b::after{margin-inline-start:auto;margin-left:auto;ma
     <p class="rv" data-t="ab.close">From Be&#8217;er Sheva in the south to Bu&#8217;eine Nujeidat in the north, we design homes, schools and buildings, and every one of them begins with a conversation.</p>
     <a class="cta rv" href="https://wa.me/972505763819" target="_blank" rel="noopener"><span data-t="ab.cta">Get in touch</span> <span class="af" aria-hidden="true">&#8594;</span></a>
   </div>
-  <p class="ab-legal legal pad">__LEGAL__</p>
+  __FOOT__
 </section>
 <!-- ───────── Projects: the name rises, five kinds of work below it; a kind opens into drifting projects ───────── -->
 <style>
@@ -575,12 +608,12 @@ html[lang=he] .cat .cn,html[lang=he] .ctitle h2,html[lang=he] .pbody h1,html[lan
     <li><i class="ln"></i><a class="cat" href="tel:+97286235020"><span class="ci" data-t="ct.officek">Call the office</span><span class="cn" dir="ltr">08-623-5020</span><span class="cc go af" aria-hidden="true">&#8594;</span></a></li>
     <li><i class="ln"></i><i class="ln b"></i><a class="cat" href="tel:+972505763819"><span class="ci" data-t="ct.raedk">Call Raed</span><span class="cn" dir="ltr">050-576-3819</span><span class="cc go af" aria-hidden="true">&#8594;</span></a></li>
   </ul>
-  <p class="ct-legal legal">__LEGAL__</p>
+  <p class="ct-legal legal">__LEGAL__ __CREDIT__</p>
   <p class="ct-foot"><span data-t="ct.address">Be&#8217;er Sheva: 72 HaPalmach St.</span><span data-t="ct.hours">Sunday&#8211;Thursday, 08:00&#8211;17:00</span><span data-t="ct.north">North: Bu&#8217;eine Nujeidat</span><span data-t="ct.fax">Fax 073-741-3619</span></p>
 </section>
-<section class="legalv" id="legalv" aria-label="__LEGALNAME__" aria-hidden="true"><div class="lv-in"><article data-doc="accessibility">__ACC__</article><article data-doc="privacy" hidden>__PRIV__</article></div></section>
+<section class="legalv" id="legalv" aria-label="__LEGALNAME__" aria-hidden="true"><div class="lv-in"><article data-doc="accessibility">__ACC__</article><article data-doc="privacy" hidden>__PRIV__</article></div>__FOOT__</section>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-hidden="true"><div class="lb-stage"></div><button class="lb-x" type="button">&#10005;</button><button class="lb-p" type="button">&#8592;</button><button class="lb-n" type="button">&#8594;</button><div class="lb-c"></div></div>
-<section class="project" id="project" role="dialog" aria-modal="true" aria-label="Project" aria-hidden="true"><div class="pbody"></div></section>
+<section class="project" id="project" role="dialog" aria-modal="true" aria-label="Project" aria-hidden="true"><div class="pbody"></div>__FOOT__</section>
 <!-- ───────── Services: four ways of working; the photograph on the right follows the one you are reading ───────── -->
 <style>
 .services{position:fixed;inset:0;z-index:4;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;visibility:hidden;pointer-events:none}
@@ -652,10 +685,12 @@ html[lang=he] .cat .cn,html[lang=he] .ctitle h2,html[lang=he] .pbody h1,html[lan
   <div class="sv-proc" id="svproc"><div class="pin pad">
     <div class="ph"><span class="label" data-t="sv.how">How we work</span><h2 data-t="sv.stepstitle">Four steps, one studio, from the first sketch to the keys.</h2></div>
     <div class="pbig"><div class="pnw"><b class="pn">01</b></div><div class="pt"><h3></h3><p></p></div></div>
+    <div class="pcar" id="pcar"></div>
     <div class="track"><i class="tl"><b></b></i><ol class="nodes"></ol></div>
   </div></div>
   <div class="sv-end pad"><span></span><div><p class="rv" data-t="sv.end">Every building starts with a conversation. Let&#8217;s have ours.</p>
     <div class="links rv"><a href="https://wa.me/972505763819" target="_blank" rel="noopener" data-t="sv.wa">WhatsApp 050-576-3819</a><a href="tel:+97286235020" data-t="sv.office">Office 08-623-5020</a><a href="mailto:rfuqara@gmail.com">rfuqara@gmail.com</a></div></div></div>
+  __FOOT__
 </section>
 <style>
 #ball{position:fixed;left:0;top:0;z-index:80;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:width .45s cubic-bezier(.16,1,.3,1),height .45s cubic-bezier(.16,1,.3,1),margin .45s cubic-bezier(.16,1,.3,1),opacity .3s}
@@ -667,18 +702,119 @@ html[lang=he] .cat .cn,html[lang=he] .ctitle h2,html[lang=he] .pbody h1,html[lan
 @media (hover:hover){html,a,button{cursor:none}}
 nav a,.logo{display:inline-block;will-change:transform}
 </style>
+<style>
+/* ── the footer at the end of the long pages ── */
+:root{--line:#e4e4e4}
+.sfoot{margin-top:clamp(70px,12vh,140px);padding:clamp(40px,6vh,64px) var(--px) clamp(76px,10vh,110px);border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--ink)}
+.sf-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(36px,6vh,60px)}
+.sf-brand{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+.sf-brand svg{width:52px;height:auto;flex:none}
+.sf-brand b{display:block;font-weight:400;font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;line-height:1.1}
+.sf-brand i{display:block;font-style:normal;color:var(--mute);font-size:13px;margin-top:2px}
+.sf-tag{margin:0;color:var(--mute);font-size:15px}
+.sf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(20px,4vw,60px)}
+.sf-cols>div{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.sf-cols .label{font-size:13px!important;color:var(--mute);margin-bottom:4px}
+.sf-cols a{color:inherit;text-decoration:none;transition:color .3s}.sf-cols a:hover{color:var(--accent)}
+.sf-bot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-top:clamp(40px,7vh,72px);padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.sf-bot .legal{font-size:13px;color:var(--mute)}
+.sf-yo{display:inline-flex;align-items:center;gap:7px;color:var(--mute);text-decoration:none;font-size:13px;white-space:nowrap}
+.sf-yo img{width:20px;height:auto;display:block}
+.sf-yo b{font-weight:600;color:var(--ink);letter-spacing:-.01em;transition:color .3s}
+.sf-yo:hover b{color:var(--accent)}
+.sf-yo .w{display:none}html.dark .sf-yo .k{display:none}html.dark .sf-yo .w{display:block}
+.ct-legal{flex-wrap:wrap;align-items:center}.ct-legal .sf-yo{margin-inline-start:10px;text-decoration:none}
+@media (max-width:760px){
+  .sf-cols{grid-template-columns:1fr 1fr}
+  .sf-cols>div:first-child{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:8px 20px}.sf-cols>div:first-child .label{width:100%}
+  .sf-bot{flex-direction:column;align-items:flex-start}
+  .sfoot{padding-bottom:36px}
+  .contact .ct-legal{left:18px;right:18px!important;gap:10px 16px}.ct-legal .sf-yo{margin-inline-start:auto}
+}
+/* ── light / dark: a small round button beside the languages (beside the menu on a phone) ── */
+.tmode{order:1;position:relative;z-index:3;align-self:flex-start;margin-top:calc((clamp(17px,1.5vw,22px) * 1.3 - 24px) / 2);margin-inline-end:10px;display:grid;place-items:center;width:24px;height:24px;padding:0;border:1px solid rgba(0,0,0,.12);border-radius:50%;background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .3s,border-color .3s,color .9s ease;-webkit-tap-highlight-color:transparent}
+.tmode:hover{background:#fff}
+.tmode svg{grid-area:1/1;width:13px;height:13px;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .3s}
+.tmode .mo{fill:currentColor}.tmode .su{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}.tmode .su circle{fill:currentColor;stroke:none}
+.tmode .su{opacity:0;transform:rotate(-90deg) scale(.4)}
+html.dark .tmode .mo{opacity:0;transform:rotate(90deg) scale(.4)}html.dark .tmode .su{opacity:1;transform:none}
+html.hero-film .tmode{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
+@media (max-width:700px){
+  .top .logo{margin-inline-end:0!important}
+  .tmode{order:3;align-self:center;margin:0 4px 0 auto;width:32px;height:32px;border-color:transparent!important;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .tmode svg{width:17px;height:17px}
+  .burger{order:4;margin-inline-start:0!important}
+  .top.menu-open:not(.m-fade) .tmode{color:var(--ink)!important}
+}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* ── the dark theme ── */
+html.dark{--paper:#0e0e0d;--ink:#ecebe7;--mute:#9b9a95;--line:#2b2b29;color-scheme:dark}
+html.dark #house,html.dark.home-c #house{background:var(--paper)}
+html.dark #house .hx-ink path{stroke:var(--ink)}
+html.dark .lswap-veil,html.dark.lswap::after{background:var(--paper)}
+html.dark .pdock,html.dark .cdock,html.dark .card .in,html.dark .about .pin,html.dark .about .duo .ph,html.dark .pfloat,html.dark .fc .st,html.dark .fly3d .st,html.dark .rc>i,html.dark .fc .fi,html.dark .cat .th,html.dark .acc-in figure,html.dark .sv .mob,html.dark .about .xs-img,html.dark .gal figure,html.dark .pbody .before figure,html.dark #sx .sxp{background-color:#1c1c1b}
+html.dark .lang>button,html.dark .tmode{background:rgba(30,30,29,.72);border-color:rgba(255,255,255,.14)}
+html.dark .lang>button:hover,html.dark .tmode:hover{background:#262625}
+html.dark .lang ul{background:#1b1b1a;box-shadow:0 18px 50px -12px rgba(0,0,0,.7)}html.dark .lang ul a:hover{background:#2a2a28}
+html.dark .top.menu-open nav{background:var(--paper)}
+html.dark .top.menu-open .lang>button{background:#1b1b1a;border-color:rgba(255,255,255,.15)}
+html.dark .legalv{background:var(--paper)}
+html.dark .lv-in .lv-date,html.dark .legal{color:#9b9a95}
+html.dark nav a{color:#8f8e89}
+html.dark .about .label,html.dark .about .names em,html.dark .label,html.dark .sv-proc .nodes li{color:#9b9a95}
+html.dark .about .stat b{color:var(--ink)}html.dark .about .stat>span{color:#a5a49f}
+html.dark .cats .ln{background:var(--line)}
+html.dark .cats.hot .cat .cn{color:#4a4a48}html.dark .cats.hot .cat .cc{color:#3f3f3d}
+html.dark .lbx{background:rgba(14,14,13,.97)}
+html.dark .lbx button{background:#1e1e1d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}html.dark .lbx button:hover{background:var(--ink);color:var(--paper)}
+html.dark .next{border-top-color:var(--line)}
+html.dark .langs a{color:#77766f}
+html.dark .sv-acc,html.dark .acc{border-color:var(--line)}
+html.dark .acc:not(.on) .acc-h h3{color:#7d7c77}
+html.dark .acc-h .pm,html.dark .acc-in li{border-color:#3a3a38}
+html.dark .acc-in .cap{background:var(--paper)}
+html.dark .sv-proc .pt p,html.dark .sv-proc .pcs p{color:#b9b8b3}
+html.dark .sv-proc .tl{background:var(--line)}
+html.dark .sv-proc .nodes li::before{background:var(--paper);border-color:#55554f}
+html.dark .sv-proc .pcs{border-color:var(--line)}html.dark .sv-proc .pcs.on{border-color:#3d3d3a}
+html.dark.reading .top{background:rgba(14,14,13,.9)}
+html.dark #curtain .half{background:#050505}
+html.dark #house .cx-b2{color:#111}
+html.dark .projects .ctitle h2{text-shadow:0 0 30px rgba(14,14,13,.9)}
+html.dark .ctitle p{color:var(--accent)}
+/* over a bright photograph on the first screen (the house, or a light film) the words stay dark, as in the light theme */
+html.dark.hero-on:not(.hero-film) #house .cx-copy,html.dark.hero-on:not(.hero-film):not(.reading) .top .logo,html.dark.hero-on:not(.hero-film):not(.reading) .burger{color:#111}
+html.dark.hero-on:not(.hero-film):not(.reading) .top nav a{color:#5a5a5a}html.dark.hero-on:not(.hero-film):not(.reading) .top nav a[aria-current],html.dark.hero-on:not(.hero-film):not(.reading) .top nav a:hover{color:#111}
+html.dark.hero-on:not(.hero-film):not(.reading) .lang>button,html.dark.hero-on:not(.hero-film):not(.reading) .tmode{background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.12);color:#111}
+@media (max-width:700px){html.dark.hero-on:not(.hero-film) .top.menu-open:not(.m-fade) .logo,html.dark.hero-on:not(.hero-film) .top.menu-open:not(.m-fade) .burger,html.dark.hero-on:not(.hero-film) .top.menu-open:not(.m-fade) .tmode{color:var(--ink)!important}html.dark .top.menu-open nav a{color:var(--ink)!important}}
+</style>
 <div id="ball" aria-hidden="true"></div>
 <script>try{if(sessionStorage.getItem('al-lswap')){sessionStorage.removeItem('al-lswap');document.documentElement.classList.add('lswap')}}catch(e){}try{if(sessionStorage.getItem('al-intro')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/^#(projects|about|services|contact|accessibility|privacy)/.test(location.hash))document.documentElement.classList.add('hx-pre')}catch(e){}</script>
 <div id="house" aria-label="Architecture Lines">
   <div class="cx cx-stage" aria-hidden="true"><div class="hx-art">__HOUSE_SVG__</div><div class="hx-veil"></div><div class="hx-films"></div><div class="hx-shade"></div></div>
   <p class="cx hx-say" aria-hidden="true"></p>
   <div class="cx cx-copy"><p class="cx-kick" data-t="c.sub">Architecture &amp; Engineering Studio</p><h1 class="cx-nm">Architecture Lines.</h1></div>
-  <div class="cx cx-btns"><a class="cx-b1" href="#projects" hidden></a><a class="cx-b2" href="#projects"><span data-t="c.work">Our projects</span><b class="af">&#8594;</b></a><button class="hx-replay" type="button">&#8635;</button></div>
+  <div class="cx cx-btns"><a class="cx-b1" href="#projects" hidden></a><a class="cx-b2" href="#projects"><span data-t="c.work">Our projects</span><b class="af">&#8594;</b></a></div>
 </div>
 <div id="curtain" aria-hidden="true"><div class="half t"><span class="line"></span></div><div class="half b"><span class="line"></span></div></div>
 
 <script src="./js/gsap.min.js"></script>
 <script>
+/* the phone's own bars (the status bar above, the strip behind Safari's toolbar below) take the colour of what is
+   at the screen's edge: the page's paper normally, the film's colours while a film plays on the first screen */
+window.__tint = (function () {
+  var meta = document.querySelector('meta[name="theme-color"]'), root = document.documentElement, last = [null, null];
+  var fn = function (top, bottom) {
+    var paper = getComputedStyle(root).getPropertyValue('--paper').trim() || '#fff';
+    var t = top || paper, b = bottom || t;
+    last = [top, bottom];
+    if (top) { root.style.setProperty('--edge-t', t); root.style.setProperty('--edge-b', b); }
+    else { root.style.removeProperty('--edge-t'); root.style.removeProperty('--edge-b'); }
+    if (meta) meta.content = t;
+  };
+  fn.refresh = function () { fn(last[0], last[1]); };   // after the theme changes, the paper is another colour
+  return fn;
+})();
 // every step on the site gets its own entry in the browser's history, so Back returns to the previous screen
 window.__nav = { q: 0 };
 // steps the site takes by itself (opening a shared link, replaying Back) replace entries instead of adding them
@@ -1152,7 +1288,39 @@ const services = (() => {
     bar.style.transform = `scaleX(${Math.min(1, p * 1.06).toFixed(4)})`;
     setStep(Math.min(3, Math.floor(p * 4 * 1.02)));
   }
-  sec.addEventListener('scroll', onScroll, { passive: true });
+  // on a phone: the same four steps as cards in a row, swiped sideways; the line and the dots follow the cards
+  const car = document.getElementById('pcar'), MOB = matchMedia('(max-width: 760px)');
+  car.innerHTML = I.steps.map(([h, x], i) => `<div class="pcs${i ? '' : ' on'}"><b class="pcn"><span dir="ltr">${pad2(i + 1)}<i>.</i></span></b><h3>${h}</h3><p>${x}</p></div>`).join('');
+  const cards = [...car.children];
+  const carMax = () => Math.max(1, car.scrollWidth - car.clientWidth);
+  function onCar() {
+    if (!MOB.matches) return;
+    const p = Math.min(1, Math.abs(car.scrollLeft) / carMax());
+    bar.style.transform = `scaleX(${(p).toFixed(4)})`;
+    const k = Math.round(p * (cards.length - 1));
+    cards.forEach((c, i) => c.classList.toggle('on', i === k));
+    lis.forEach((li, i) => li.classList.toggle('on', i <= k)); step = k;
+  }
+  car.addEventListener('scroll', onCar, { passive: true });
+  // past the first or the last card the swipe stops here: it never turns into the browser's "back" gesture
+  let tg = null;
+  car.addEventListener('touchstart', e => { tg = { x: e.touches[0].clientX, y: e.touches[0].clientY, lock: null }; }, { passive: true });
+  car.addEventListener('touchmove', e => {
+    if (!tg) return;
+    const dx = e.touches[0].clientX - tg.x, dy = e.touches[0].clientY - tg.y;
+    if (!tg.lock && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) tg.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (tg.lock !== 'x' || !e.cancelable) return;
+    const sl = Math.abs(car.scrollLeft), toStart = RTL ? dx < 0 : dx > 0;
+    if ((toStart && sl <= 1) || (!toStart && sl >= carMax() - 1)) e.preventDefault();
+  }, { passive: false });
+  car.addEventListener('touchend', () => { tg = null; }, { passive: true });
+  function toCard(i, smooth) {
+    const c = cards[i]; if (!c) return;
+    const d = RTL ? (cards[0].offsetLeft + cards[0].offsetWidth) - (c.offsetLeft + c.offsetWidth) : c.offsetLeft - cards[0].offsetLeft;
+    car.scrollTo({ left: RTL ? -d : d, behavior: smooth ? 'smooth' : 'auto' });
+  }
+  lis.forEach((li, i) => li.addEventListener('click', () => { if (MOB.matches) toCard(i, true); }));
+  sec.addEventListener('scroll', () => { if (!MOB.matches) onScroll(); }, { passive: true });
   setStep(0, true);
   const topLabel = sec.querySelector('.sv-top .label'), topH = sec.querySelector('.sv-top h2');
   let split = null;
@@ -1169,7 +1337,8 @@ const services = (() => {
         sec.scrollTop = 0; sec.classList.add('open'); sec.setAttribute('aria-hidden', 'false');
         sec.querySelectorAll('.rv').forEach(el => el.classList.remove('seen'));
         open = -1; accs.forEach(a => { a.classList.remove('on'); gsap.set(a.querySelector('.acc-b'), { height: 0 }); });
-        step = -1; setStep(0, true); onScroll();
+        step = -1; setStep(0, true);
+        if (MOB.matches) { car.scrollLeft = 0; onCar(); } else onScroll();
         sign(0.6);
       }, at);
       // the title rises word by word out of its own line, like the names on the other pages
@@ -1372,7 +1541,7 @@ const work = (() => {
     const D = 180 / Math.PI, TM = 80 / D;                   // the wall is used from -80° to +80°
     function geo() {
       const W = innerWidth, H = innerHeight, m = W < 700;
-      G = m ? { W, H, m, P: W * 1.5, a: W * 0.7, b: W * 1.75, cw: W * 0.84, S: 8, yc: H * 0.58 }
+      G = m ? { W, H, m, P: W * 0.7, a: W * 0.66, b: W * 0.95, cw: W * 0.6, ph: Math.min(1.18, H / W * 0.55), S: 10, yc: H * 0.56 }
             : { W, H, m, P: W * 0.75, a: W * 0.62, b: W * 1.3, cw: Math.min(W * 0.48, 980), S: 12, yc: H * 0.6 };
       // arc length along the wall, so the photographs keep their width wherever they are
       const N = 400; G.lut = new Float32Array(N + 1); G.N = N; let acc = 0, px = null, pz = null;
@@ -1419,11 +1588,13 @@ const work = (() => {
       geo();
       G.Lt = Math.max(items.length * G.pitch, G.L + G.pitch);
       items.forEach(it => {
-        it.w = G.cw; it.h = G.cw * it.ar; const ws = G.cw / G.S;
+        // on a phone the photographs stand taller than they are (cropped at the sides), so they fill the screen
+        it.w = G.cw; it.h = G.ph ? G.cw * G.ph : G.cw * it.ar; const ws = G.cw / G.S;
+        it.bw = Math.max(G.cw, it.h / it.ar); it.bh = it.bw * it.ar; it.bx = (G.cw - it.bw) / 2; it.by = (it.h - it.bh) / 2;
         it.strips.forEach((x, j) => {
           x.style.width = (ws + 1.2).toFixed(1) + 'px'; x.style.height = it.h.toFixed(1) + 'px';
-          x.style.backgroundSize = `${G.cw.toFixed(1)}px ${it.h.toFixed(1)}px`;
-          x.style.backgroundPosition = `${(-j * ws).toFixed(1)}px 0`;
+          x.style.backgroundSize = `${it.bw.toFixed(1)}px ${it.bh.toFixed(1)}px`;
+          x.style.backgroundPosition = `${(it.bx - j * ws).toFixed(1)}px ${it.by.toFixed(1)}px`;
         });
         it.cap.style.width = G.cw.toFixed(1) + 'px';
       });
@@ -1437,20 +1608,23 @@ const work = (() => {
     function place() {
       const ws = G.cw / G.S, shift = (1 - st.ent) * G.L * 0.9 - st.lv * G.L;
       items.forEach(it => {
-        const sc = mod(it.k * G.pitch - off, G.Lt) + shift;      // the photograph's centre, measured along the wall
+        const base = mod(it.k * G.pitch - off, G.Lt), sc = base + shift;   // the photograph's centre, measured along the wall
         it.sc = sc;
+        // leaving: only the photographs already in view run out; the ones still waiting on the right stay away
+        if (st.lv > 0 && it.out == null) it.out = base > G.L + G.cw / 2;
+        if (st.lv > 0 && it.out) { it.strips.forEach(x => { x.style.visibility = 'hidden'; }); it.cap.style.visibility = 'hidden'; return; }
         it.strips.forEach((x, j) => {
           const sv = sc - G.cw / 2 + (j + 0.5) * ws;
           if (sv < 0 || sv > G.L) { x.style.visibility = 'hidden'; return; }
           const q = at(sv);
           x.style.visibility = '';
-          x.style.opacity = q.op.toFixed(3);
+          x.style.opacity = (q.op * (1 - st.lv)).toFixed(3);
           x.style.transform = `translate3d(${(G.W / 2 + q.x - ws / 2).toFixed(1)}px,${(G.yc - it.h / 2).toFixed(1)}px,${(G.P + q.z).toFixed(1)}px) rotateY(${q.r.toFixed(2)}deg)`;
         });
         if (sc < 0 || sc > G.L) { it.cap.style.visibility = 'hidden'; return; }
         const q = at(sc);
         it.cap.style.visibility = '';
-        it.cap.style.opacity = q.op.toFixed(3);
+        it.cap.style.opacity = (q.op * (1 - st.lv)).toFixed(3);
         it.cap.style.transform = `translate3d(${(G.W / 2 + q.x - G.cw / 2).toFixed(1)}px,${(G.yc + it.h / 2 + 14).toFixed(1)}px,${(G.P + q.z).toFixed(1)}px) rotateY(${q.r.toFixed(2)}deg)`;
       });
     }
@@ -1469,11 +1643,11 @@ const work = (() => {
       const ws = G.cw / G.S, sv = it.sc - G.cw / 2 + (j + 0.5) * ws;
       if (sv < 0 || sv > G.L) return null;
       const q = at(sv);
-      return { x: G.W / 2 + q.x - ws / 2, y: G.yc - it.h / 2, z: G.P + q.z, r: q.r, w: ws + 1.2, h: it.h, bw: G.cw, bh: it.h, bx: -j * ws, op: q.op };
+      return { x: G.W / 2 + q.x - ws / 2, y: G.yc - it.h / 2, z: G.P + q.z, r: q.r, w: ws + 1.2, h: it.h, bw: it.bw, bh: it.bh, bx: it.bx - j * ws, by: it.by, op: q.op };
     }
     function poseFlat(rc, j) {
       const w = rc.width / G.S;
-      return { x: rc.left + j * w, y: rc.top, z: 0, r: 0, w: w + 1, h: rc.height, bw: rc.width, bh: rc.height, bx: -j * w, op: 1 };
+      return { x: rc.left + j * w, y: rc.top, z: 0, r: 0, w: w + 1, h: rc.height, bw: rc.width, bh: rc.height, bx: -j * w, by: 0, op: 1 };
     }
     const mix = (a, b, k) => { const o = {}; for (const n in a) o[n] = a[n] + (b[n] - a[n]) * k; return o; };
     function morph(it, rc, k0, k1, dur, onDone) {
@@ -1489,7 +1663,7 @@ const work = (() => {
         const p = mix(a, f, o.k);
         c.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,${p.z.toFixed(1)}px) rotateY(${p.r.toFixed(2)}deg)`;
         c.style.width = p.w.toFixed(1) + 'px'; c.style.height = p.h.toFixed(1) + 'px';
-        c.style.backgroundSize = `${p.bw.toFixed(1)}px ${p.bh.toFixed(1)}px`; c.style.backgroundPosition = `${p.bx.toFixed(1)}px 0`;
+        c.style.backgroundSize = `${p.bw.toFixed(1)}px ${p.bh.toFixed(1)}px`; c.style.backgroundPosition = `${p.bx.toFixed(1)}px ${p.by.toFixed(1)}px`;
         c.style.opacity = p.op.toFixed(3);
       });
       draw();
@@ -1535,6 +1709,7 @@ const work = (() => {
         tl.to(st, { ent: 1, duration: 1.6, ease: 'expo.out' }, at0);       // the wall runs in quickly from the right
       },
       leave(tl) {
+        items.forEach(it => { it.out = null; });
         tl.to(st, { lv: 1, duration: 0.85, ease: 'power3.in' }, 0)          // ... and runs out to the left
           .add(() => { on = false; hot = null; paused = false; fieldEl.innerHTML = ''; items = []; st.lv = 0; }, 0.95);
       },
@@ -1550,7 +1725,7 @@ const work = (() => {
     const from = Math.max(0, rows.findIndex(r => r.dataset.cat === id));
     const tl = tlIn || gsap.timeline();
     if (mode === 'index') listOut(tl, from);
-    mode = 'cat'; curCat = c; setTitle(c);
+    mode = 'cat'; curCat = c; setTitle(c); sec.classList.add('walling');
     __setURL('#projects/' + id);
     tl.to(name, { y: '-=60', autoAlpha: 0, duration: 0.6, ease: 'power3.in' }, at)
       .set([ctitle, cbar], { visibility: 'visible' }, at + 0.45)
@@ -1563,6 +1738,7 @@ const work = (() => {
   }
   function backToList() {
     if (mode !== 'cat') return;
+    sec.classList.remove('walling');
     const tl = gsap.timeline();
     field.leave(tl);
     tl.to(cname, { yPercent: -110, duration: 0.6, ease: 'power3.in' }, 0)
@@ -1668,7 +1844,7 @@ const work = (() => {
       close(true, true);
       if (mode === 'index') listOut(tl, 0);
       if (mode === 'cat') { field.leave(tl); tl.to([ctitle, cbar, '#hint'], { autoAlpha: 0, duration: 0.4 }, 0); }
-      mode = null; curCat = null;
+      mode = null; curCat = null; sec.classList.remove('walling');
       tl.add(() => {
         sec.classList.remove('open'); sec.setAttribute('aria-hidden', 'true');
         gsap.set([ctitle, cbar], { clearProps: 'opacity,visibility' }); gsap.set(cmeta, { clearProps: 'opacity,visibility' });
@@ -2074,8 +2250,9 @@ const work = (() => {
       const isOpen = top.classList.contains('menu-open');
       bg.setAttribute('aria-expanded', o ? 'true' : 'false');
       mtl && mtl.kill();
+      bg.classList.toggle('x', o);
       if (o && !isOpen) {
-        top.classList.add('menu-open');
+        top.classList.remove('m-fade'); top.classList.add('menu-open');
         if (!window.gsap || reduce) return;
         mtl = gsap.timeline()
           .fromTo(nav, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.out' }, 0)
@@ -2083,14 +2260,23 @@ const work = (() => {
           .fromTo(mlang, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 0.3);
         return;
       }
+      if (o && isOpen) {                 // tapped again while it was closing: it simply comes back
+        top.classList.remove('m-fade');
+        if (window.gsap) mtl = gsap.timeline().to(nav, { autoAlpha: 1, duration: 0.3 }, 0).to(mlinks(), { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.04, ease: 'expo.out' }, 0).to(mlang, { autoAlpha: 1, duration: 0.4 }, 0.1);
+        return;
+      }
       if (!o && isOpen) {
-        const done = () => { top.classList.remove('menu-open'); window.gsap && gsap.set([nav, mlang, ...mlinks()], { clearProps: 'opacity,visibility,transform' }); };
+        const done = () => { top.classList.remove('menu-open', 'm-fade'); window.gsap && gsap.set([nav, mlang, ...mlinks()], { clearProps: 'opacity,visibility,transform' }); };
         if (!window.gsap || reduce) { done(); then && then(); return; }
+        // going to another page: the white of the menu stays over the screen while that page gets ready underneath,
+        // then the white lifts straight onto it (the page you were on never shows again)
+        const fadeAt = then ? 0.6 : 0.28;
         mtl = gsap.timeline({ onComplete: done })
           .to(mlinks(), { y: -18, autoAlpha: 0, duration: 0.35, stagger: 0.035, ease: 'power2.in' }, 0)
           .to(mlang, { autoAlpha: 0, duration: 0.25 }, 0)
-          .add(() => { then && then(); }, 0.3)
-          .to(nav, { autoAlpha: 0, duration: 0.45, ease: 'power1.inOut' }, 0.3);
+          .add(() => { then && then(); }, then ? 0.12 : 0)
+          .add(() => top.classList.add('m-fade'), fadeAt)
+          .to(nav, { autoAlpha: 0, duration: 0.5, ease: 'power1.inOut' }, fadeAt);
         return;
       }
       then && then();
@@ -2290,11 +2476,13 @@ if (window.gsap) {
   const ink = svg.querySelector('.hx-ink'), paths = [...ink.querySelectorAll('path')], dot = svg.querySelector('.hx-dot');
   const copy = el.querySelector('.cx-copy'), bwrap = el.querySelector('.cx-btns'), kick = el.querySelector('.cx-kick'), nm = el.querySelector('.cx-nm');
   const chars = [...el.querySelectorAll('.cx-nm i')], btns = [...el.querySelectorAll('.cx-btns a')];
-  // the opening again, from the start: the page reloads as on a first visit
-  const replay = el.querySelector('.hx-replay');
-  replay.setAttribute('aria-label', ({ he: 'הפתיחה שוב', en: 'Play the opening again', ar: 'تشغيل المقدمة مجددًا', ru: 'Показать заставку снова' })[root.lang] || 'Replay');
-  replay.title = replay.getAttribute('aria-label');
-  replay.addEventListener('click', () => { try { sessionStorage.removeItem('al-intro'); } catch (e) {} location.replace(location.pathname + location.search); });
+  // the projects button answers the finger: it presses in, and the orange dot pops with a ring
+  btns.forEach(a => {
+    const up = () => a.classList.remove('press');
+    a.addEventListener('pointerdown', () => a.classList.add('press'));
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => a.addEventListener(n, up));
+    a.addEventListener('click', () => { a.classList.remove('go'); void a.offsetWidth; a.classList.add('go'); setTimeout(() => a.classList.remove('go'), 800); });
+  });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const intro = !!window.__houseIntro && !!G;
   const isHome = () => (G ? G.getProperty(el, 'autoAlpha') : 1) > 0.5;
@@ -2441,7 +2629,12 @@ if (window.gsap) {
   let cyc = 0, cycOn = false, zTop = 2;
   const loadV = v => { if (v && v.tagName === 'VIDEO' && !v.src) { v.poster = v.dataset.poster; v.src = v.dataset.src; v.load(); } };
   const playV = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-  const theme = () => root.classList.toggle('hero-film', slide > 0 && !(C.lightFilms || []).includes(slide - 1));
+  const theme = () => {
+    const dark = slide > 0 && !(C.lightFilms || []).includes(slide - 1), e = slide > 0 && C.edges && C.edges[slide - 1];
+    root.classList.toggle('hero-film', dark);
+    root.classList.toggle('hero-light', slide > 0 && !dark);
+    if (e && isHome()) window.__tint(dark ? e[2] : e[0], dark ? e[3] : e[1]); else window.__tint(null);
+  };
   function hold(sec) { clearTimeout(cyc); if (cycOn) cyc = setTimeout(nextFilm, Math.max(2, sec) * 1000); }
   // a film is started, and only once its first frames are really playing does the change begin: no frozen or black frame
   function prime(v, then) {
@@ -2514,7 +2707,7 @@ if (window.gsap) {
       hold(first ? C.houseHold : C.houseAgain); prime0();
     }
   }
-  function stopFilms() { cycOn = false; clearTimeout(cyc); vids.forEach(v => v.pause()); root.classList.remove('hero-film'); }
+  function stopFilms() { cycOn = false; clearTimeout(cyc); vids.forEach(v => v.pause()); root.classList.remove('hero-film', 'hero-light'); window.__tint(null); }
 
   // the sentence before the drawing, word by word
   const say = el.querySelector('.hx-say');
@@ -2547,7 +2740,7 @@ if (window.gsap) {
       else { G.set(chars, { yPercent: 110 }); G.set([kick, ...btns], { autoAlpha: 0 }); }
     }
     photoReady.then(() => { if (!M) onReady(); }, () => {});
-    if (filmsOn()) { filmAtOnce(1); if (isHome()) startFilms(false); else root.classList.remove('hero-film'); }
+    if (filmsOn()) { filmAtOnce(1); if (isHome()) startFilms(false); else { root.classList.remove('hero-film'); window.__tint(null); } }
     armed = true; unhold(); return;
   }
 
@@ -2555,7 +2748,7 @@ if (window.gsap) {
   const rnd = i => { const x = Math.sin(i * 91.7 + 7.3) * 43758.5453; return x - Math.floor(x); };
   const D = 4;                                   // dash ends sit just off the path, so no round cap shows before the pen arrives
   paths.forEach((p, i) => { const L = lens[i]; p.style.strokeDasharray = `${L} ${L + 2 * D}`; p.style.strokeDashoffset = L + D; });
-  const ui = [...document.querySelectorAll('.top .ui'), ...document.querySelectorAll('.bottom .ui:not(#hint)'), kick, nm, ...btns, replay];
+  const ui = [...document.querySelectorAll('.top .ui'), ...document.querySelectorAll('.bottom .ui:not(#hint)'), kick, nm, ...btns];
   G.set([copy, bwrap], { autoAlpha: 1 }); G.set(chars, { yPercent: 0 });
   G.set(ui, { autoAlpha: 0, y: 14 }); G.set(veil, { opacity: 0 }); G.set(art, { scale: 1 });
   ink.style.visibility = 'visible'; ink.style.opacity = 1;
@@ -2715,6 +2908,47 @@ if (window.gsap) {
   var done=false;
   window.__loadDeferred=function(){ if(done)return; done=true; document.querySelectorAll('img[data-dsrc]').forEach(function(i){ i.src=i.getAttribute('data-dsrc'); i.removeAttribute('data-dsrc'); }); };
   addEventListener('load',function(){ setTimeout(function(){ (window.requestIdleCallback||setTimeout)(window.__loadDeferred); },2500); });
+})();
+</script>
+<script>
+/* light and dark: the button beside the languages; the choice is kept for the next visit */
+(function () {
+  var root = document.documentElement, btn = document.getElementById('tmode');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function label() {
+    var d = root.classList.contains('dark'), ui = (typeof I !== 'undefined' && I.ui) || {};
+    btn.setAttribute('aria-pressed', d ? 'true' : 'false');
+    btn.setAttribute('aria-label', d ? (ui['f.light'] || 'Light mode') : (ui['f.dark'] || 'Dark mode'));
+    btn.title = btn.getAttribute('aria-label');
+  }
+  function apply(dark) {
+    root.classList.toggle('dark', dark);
+    try { localStorage.setItem('al-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    label(); window.__tint && window.__tint.refresh();
+  }
+  btn.addEventListener('click', function () {
+    var dark = !root.classList.contains('dark');
+    // the new colours open as a circle from the button
+    if (document.startViewTransition && !reduce) {
+      var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      try {
+        var vt = document.startViewTransition(function () { apply(dark); });
+        vt.ready.then(function () {
+          root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + R + 'px at ' + x + 'px ' + y + 'px)'] },
+            { duration: 700, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' });
+        }).catch(function () {});
+        return;
+      } catch (e) {}
+    }
+    apply(dark);
+  });
+  label(); window.__tint && window.__tint.refresh();
+  // the footer's links lead to the site's own pages, the same way as the menu
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.sfoot [data-view]'); if (!a) return;
+    e.preventDefault(); window.__go && window.__go(a.dataset.view);
+  });
 })();
 </script>
 </body>

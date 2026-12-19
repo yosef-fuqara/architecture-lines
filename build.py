@@ -120,6 +120,44 @@ def ld(l):
 ITEM = re.compile(r'(<(\w+)\b[^>]*?\sdata-t="([^"]+)"[^>]*>)(.*?)(</\2>)', re.S)
 
 
+YEAR = __import__('datetime').date.today().year
+LOGO = ('<svg viewBox="80 50 150 106" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true">'
+        '<path d="M88 148 L122 58 L156 148 Z" stroke-linejoin="miter"/><path d="M174 58 V148 H222" stroke-linecap="square"/>'
+        '<circle cx="210" cy="72" r="9" fill="var(--accent)" stroke="none"/></svg>')
+
+
+def credit(l):
+    # the maker's mark: a small link to YoSite, black on the light page and white on the dark one
+    return ('<a class="sf-yo" href="https://www.yositeweb.com" target="_blank" rel="noopener">'
+            '<span data-t="f.by">Website by</span>'
+            '<img class="k" src="./img/brand/yosite-k.png" alt="" width="22" height="21" loading="lazy">'
+            '<img class="w" src="./img/brand/yosite-w.png" alt="" width="22" height="21" loading="lazy"><b>YoSite</b></a>')
+
+
+def foot(l):
+    # the footer at the end of the long pages (About, Services, a project, the legal pages)
+    n = seo.NAME[l]
+    views = [('home', 'nav.home'), ('projects', 'nav.projects'), ('services', 'nav.services'), ('about', 'nav.about'), ('contact', 'nav.contact')]
+    return ('<footer class="sfoot">'
+            f'<div class="sf-top"><a class="sf-brand" href="#home" data-view="home" aria-label="{n}">{LOGO}<span><b>{n}</b>'
+            + ('<i>Architecture Lines</i>' if l == 'he' else '') + '</span></a>'
+            '<p class="sf-tag" data-t="f.tag">Architecture &amp; engineering</p></div>'
+            '<div class="sf-cols">'
+            '<div><span class="label" data-t="f.nav">Pages</span>'
+            + ''.join(f'<a href="#{v}" data-view="{v}" data-t="{k}">{v}</a>' for v, k in views) + '</div>'
+            '<div><span class="label" data-t="nav.contact">Contact</span>'
+            '<a href="tel:+97286235020" data-t="f.office">Office</a>'
+            '<a href="https://wa.me/972505763819" target="_blank" rel="noopener" data-t="f.wa">WhatsApp</a>'
+            '<a href="mailto:rfuqara@gmail.com" dir="ltr">rfuqara@gmail.com</a>'
+            '<span data-t="ct.fax">Fax</span></div>'
+            '<div><span class="label" data-t="f.offices">Offices</span>'
+            '<span data-t="ct.address">Be’er Sheva</span><span data-t="ct.north">North</span></div>'
+            '</div>'
+            f'<div class="sf-bot"><span class="sf-c">© {YEAR} {n}. <span data-t="f.rights">All rights reserved.</span></span>'
+            '<span class="legal">__LEGAL__</span>' + credit(l) + '</div>'
+            '</footer>')
+
+
 def render(l):
     li = i18n.LANGS.index(l)
     ui = I18N[l]['ui']
@@ -129,6 +167,7 @@ def render(l):
           .replace('__I18N__', json.dumps({l: I18N[l]}, ensure_ascii=False))
           .replace('__LANG__', l).replace('__DIR__', seo.DIR[l]).replace('__HEAD__', head(l))
           .replace('__HOUSE_SVG__', hero_house.svg()).replace('__HOUSE_CFG__', hero_house.cfg_json()))
+    s = s.replace('__FOOT__', foot(l)).replace('__CREDIT__', credit(l))
     cut = s.index('<script src="./js/gsap')          # words of the page, before the scripts
     body = ITEM.sub(lambda m: m.group(1) + (ui.get(m.group(3), m.group(4))) + m.group(5), s[:cut])
     body = re.sub(r'(alt=")[^"]*("[^>]*data-ta="([^"]+)")', lambda m: m.group(1) + H.escape(ui.get(m.group(3), '')) + m.group(2), body)
@@ -164,6 +203,7 @@ if __name__ == '__main__':
     os.makedirs(OUT + '/img/house')            # the home page's photograph (the original stays in img/house/source)
     for f in ['house-full.webp', 'house-tone.webp', 'house-tall.webp', 'house-tall-tone.webp']: shutil.copy('img/house/' + f, OUT + '/img/house/')
     copytree('img/films', OUT + '/img/films')   # the films that follow the house
+    copytree('img/brand', OUT + '/img/brand')   # the site maker's mark, in the footer
     shutil.copy('img/line-house.jpg', OUT + '/img/')
     copytree('projects', OUT + '/projects'); copytree('team', OUT + '/team')
     for x in ['images.json']:

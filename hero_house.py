@@ -161,5 +161,32 @@ def svg():
     )
 
 
+def film_edges():
+    # the colour at the top and bottom edge of each film (its poster, cropped as on a phone), so the phone's
+    # status bar and the strip behind Safari's toolbar can take the film's colour instead of staying white.
+    # [top, bottom] plain, and [top, bottom] under the dark shade that sits over the films behind white words.
+    import os
+    cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img', 'films', 'edges.json')
+    try:
+        from PIL import Image
+    except ImportError:                 # a build machine without Pillow uses the colours worked out last time
+        return json.load(open(cache))
+    out = []
+    for src in CONFIG['posters']:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), src.lstrip('./'))
+        im = Image.open(path).convert('RGB'); w, h = im.size
+        cw = min(w, round(h * 390 / 844)); x0 = (w - cw) // 2
+        band = max(2, h // 30)
+        def avg(y0, y1):
+            px = im.crop((x0, y0, x0 + cw, y1)).resize((1, 1), Image.BOX).getpixel((0, 0))
+            return px
+        t, b = avg(0, band), avg(h - band, h)
+        mix = lambda c, a: '#%02x%02x%02x' % tuple(round(v * (1 - a) + d * a) for v, d in zip(c, (12, 11, 10)))
+        out.append([mix(t, 0), mix(b, 0), mix(t, .32), mix(b, .55)])
+    try: json.dump(out, open(cache, 'w'))
+    except OSError: pass
+    return out
+
+
 def cfg_json():
-    return json.dumps(CONFIG, separators=(',', ':'))
+    return json.dumps(dict(CONFIG, edges=film_edges()), separators=(',', ':'))
