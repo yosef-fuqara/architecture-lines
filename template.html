@@ -109,9 +109,9 @@ html.hero-on .bottom .mono{display:none}
 .lang>button .car{font-size:10px;opacity:.6;transition:transform .3s}
 .lang.open>button .car{transform:rotate(180deg)}
 .lang .fl{width:22px;height:22px;border-radius:50%;overflow:hidden;flex:none;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
-.lang ul{position:absolute;top:calc(100% + 8px);inset-inline-end:0;margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 18px 50px -12px rgba(0,0,0,.25);min-width:170px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s}
+.lang ul{position:absolute;top:calc(100% + 8px);inset-inline-end:0;margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 18px 50px -12px rgba(0,0,0,.25);width:max-content;min-width:0;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s}
 .lang.open ul{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
-.lang ul a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:var(--ink);font-size:15px}
+.lang ul a{display:flex;align-items:center;gap:10px;padding:9px 14px 9px 10px;white-space:nowrap;border-radius:9px;color:var(--ink);font-size:15px}
 .lang ul a:hover{background:#f3f2ef}
 .lang ul a[aria-current]{color:var(--accent)}
 @media (max-width:700px){.top .lang{margin-inline-start:10px}.lang>button{padding:0 8px 0 4px;gap:5px;height:30px}.lang>button .nm{display:none}.lang .fl{width:20px;height:20px}}
@@ -182,7 +182,7 @@ html[lang=ar] .ct-say{line-height:1.5}html[lang=he] .ct-say{line-height:1.12}
   .sv-proc .pcs{flex:0 0 82%;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding:22px 20px 26px;border:1px solid #e4e4e4;border-radius:18px;background:var(--paper);transition:opacity .45s,border-color .45s}
   .sv-proc .pcs:not(.on){opacity:.42}
   .sv-proc .pcs.on{border-color:#cfcfcf}
-  .sv-proc .pcs .pcn{display:block;font-weight:400;font-size:27vw;line-height:.82;letter-spacing:-.065em;font-variant-numeric:tabular-nums;margin-bottom:18px}
+  .sv-proc .pcs .pcn{display:block;font-weight:400;font-size:19vw;line-height:.82;letter-spacing:-.065em;font-variant-numeric:tabular-nums;margin-bottom:18px}
   .sv-proc .pcs .pcn i{font-style:normal;color:var(--accent)}
   .sv-proc .pcs h3{margin:0 0 10px;font-weight:400;font-size:28px;line-height:1.05;letter-spacing:-.03em}
   .sv-proc .pcs p{margin:0;font-size:16px;line-height:1.55;color:#4a4a4a}
@@ -430,11 +430,11 @@ html[dir=rtl] .about .stat b::after{margin-inline-start:auto;margin-left:auto;ma
 .ctitle h2{margin:0;font-weight:400;font-size:clamp(44px,7.2vw,124px);line-height:.95;letter-spacing:-.045em}
 .ctitle p{margin:0}
 .pfield{position:absolute;inset:0;z-index:2;pointer-events:none}
-.fc{position:absolute;inset:0;display:block;color:inherit;pointer-events:none;transform-style:preserve-3d;outline:none;-webkit-user-drag:none}
-.fc .st{position:absolute;left:0;top:0;display:block;pointer-events:auto;background:#eee no-repeat;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform;transition:filter .4s}
+.fc{position:absolute;inset:0;display:block;color:inherit;pointer-events:none;outline:none;-webkit-user-drag:none}
+.fc .st{position:absolute;left:0;top:0;display:block;pointer-events:auto;background:#eee no-repeat;transform-origin:0 0;backface-visibility:hidden;will-change:transform;transition:filter .4s}
 .fc:hover .st{filter:brightness(1.07)}
-.fly3d{position:fixed;inset:0;z-index:6;pointer-events:none}.fly3d .st{position:absolute;left:0;top:0;display:block;background:#eee no-repeat;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform}
-.fc .fcap{position:absolute;left:0;top:0;display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.25;pointer-events:auto;transform-origin:50% 0;backface-visibility:hidden}
+.fly3d{position:fixed;inset:0;z-index:6;pointer-events:none}.fly3d .st{position:absolute;left:0;top:0;display:block;background:#eee no-repeat;transform-origin:0 0;backface-visibility:hidden;will-change:transform}
+.fc .fcap{position:absolute;left:0;top:0;display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.25;pointer-events:auto;transform-origin:0 0;backface-visibility:hidden}
 .fc .fcap b{font-weight:400;transition:color .3s}.fc .fcap i{font-style:normal;color:var(--mute);white-space:nowrap}
 .fc:hover .fcap b,.fc:focus-visible .fcap b{color:var(--accent)}
 .ring{position:absolute;left:50%;top:61%;width:0;height:0;transform-style:preserve-3d}
@@ -684,7 +684,8 @@ html[lang=he] .cat .cn,html[lang=he] .ctitle h2,html[lang=he] .pbody h1,html[lan
   <div class="sv-main pad"><div class="sv-acc" id="svlist"></div></div>
   <div class="sv-proc" id="svproc"><div class="pin pad">
     <div class="ph"><span class="label" data-t="sv.how">How we work</span><h2 data-t="sv.stepstitle">Four steps, one studio, from the first sketch to the keys.</h2></div>
-    <div class="pbig"><div class="pnw"><b class="pn">01</b></div><div class="pt"><h3></h3><p></p></div></div>
+    <div class="pbig"><div class="pnw"><b class="pn">01</b></div><div class="pt"><h3></h3><p></p></div><div class="pscene" aria-hidden="true"><svg viewBox="0 0 600 450"></svg></div></div>
+    <div class="pscene pscene-m" aria-hidden="true"><svg viewBox="0 0 600 450"></svg></div>
     <div class="pcar" id="pcar"></div>
     <div class="track"><i class="tl"><b></b></i><ol class="nodes"></ol></div>
   </div></div>
@@ -724,10 +725,16 @@ nav a,.logo{display:inline-block;will-change:transform}
 .sf-yo:hover b{color:var(--accent)}
 .sf-yo .w{display:none}html.dark .sf-yo .k{display:none}html.dark .sf-yo .w{display:block}
 .ct-legal{flex-wrap:wrap;align-items:center}.ct-legal .sf-yo{margin-inline-start:10px;text-decoration:none}
+/* everything in the footer stands in the middle, in every language */
+.sfoot{text-align:center}
+.sf-top{flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.sf-brand{flex-direction:column;gap:12px}
+.sf-cols>div{align-items:center}
+.sf-bot{flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.sf-bot .legal{justify-content:center}
 @media (max-width:760px){
-  .sf-cols{grid-template-columns:1fr 1fr}
-  .sf-cols>div:first-child{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:8px 20px}.sf-cols>div:first-child .label{width:100%}
-  .sf-bot{flex-direction:column;align-items:flex-start}
+  .sf-cols{grid-template-columns:1fr;gap:34px}
+  .sf-cols>div:first-child{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 20px}.sf-cols>div:first-child .label{width:100%}
   .sfoot{padding-bottom:36px}
   .contact .ct-legal{left:18px;right:18px!important;gap:10px 16px}.ct-legal .sf-yo{margin-inline-start:auto}
 }
@@ -745,6 +752,31 @@ html.hero-film .tmode{background:rgba(255,255,255,.16);border-color:rgba(255,255
   .tmode svg{width:17px;height:17px}
   .burger{order:4;margin-inline-start:0!important}
   .top.menu-open:not(.m-fade) .tmode{color:var(--ink)!important}
+}
+
+/* ── how we work: one drawing that turns, as you scroll (or swipe), from the conversation into the house ── */
+.sv-proc .pbig{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto auto;grid-template-areas:"n s" "t s";align-items:center;column-gap:clamp(24px,5vw,90px)}
+.sv-proc .pnw{grid-area:n;align-self:end;font-size:clamp(86px,10vw,176px)!important}
+.sv-proc .pn{font-size:1em!important}
+.sv-proc .pt{grid-area:t;align-self:start;margin-top:clamp(14px,2.4vh,28px)}
+.sv-proc .pscene{position:relative;width:100%;max-height:62vh;aspect-ratio:4/3;justify-self:center}.sv-proc .pbig .pscene{grid-area:s}
+.sv-proc .pscene svg{display:block;width:100%;height:100%;overflow:visible}
+.sv-proc .pscene-m{display:none}
+.pscene .ln line{stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;fill:none}
+.pscene .ln line.d{stroke:var(--accent);stroke-width:1.2}
+.pscene .bub rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
+.pscene .bub path{fill:var(--paper);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.pscene .bub circle{fill:var(--ink);animation:pdot 1.2s ease-in-out infinite}
+.pscene .bub circle:nth-of-type(2){animation-delay:.18s}.pscene .bub circle:nth-of-type(3){animation-delay:.36s}
+@keyframes pdot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.pscene .stamp circle{fill:none;stroke:var(--accent);stroke-width:2.2}
+.pscene .stamp path{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pscene .stamp text{fill:var(--accent);font-size:11px;letter-spacing:.12em;font-family:"Inter Tight",system-ui,sans-serif}
+.pscene .photo{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.pscene .bub circle{animation:none;opacity:.8}}
+@media (max-width:760px){
+  .sv-proc .pscene-m{display:block;width:100%;max-height:none;margin:0 auto -6px}
+  .sv-proc .pbig .pscene{display:none}
 }
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 /* ── the dark theme ── */
@@ -1287,7 +1319,124 @@ const services = (() => {
     const p = Math.max(0, Math.min(1, -r.top / span));
     bar.style.transform = `scaleX(${Math.min(1, p * 1.06).toFixed(4)})`;
     setStep(Math.min(3, Math.floor(p * 4 * 1.02)));
+    scene.to(p * 4 * 1.02 - 0.5);
   }
+
+  /* the drawing for the four steps. One set of lines, placed four times: a table with a sketch on a sheet of paper
+     (the conversation), the same lines risen into rough volumes (the concept), drawn exact with dimensions and an
+     approval stamp (design & permits), and finally the real house, a photograph of the studio's own work (on site).
+     Between two steps every line travels from one place to the other, so the steps run into each other like a film. */
+  const scene = (() => {
+    const svgs = [...proc.querySelectorAll('.pscene svg')]; if (!svgs.length) return { to() {}, jump() {} };
+    const NS = 'http://www.w3.org/2000/svg';
+    const C30 = Math.cos(Math.PI / 6);
+    const iso = ([x, y, z]) => [(x - y) * C30, (x + y) * 0.5 - z];
+    const box = (x0, x1, y0, y1, z0, z1) => {
+      const c = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], e = [];
+      for (let i = 0; i < 4; i++) e.push([[...c[i], z0], [...c[(i + 1) % 4], z0]]);
+      for (let i = 0; i < 4; i++) e.push([[...c[i], z1], [...c[(i + 1) % 4], z1]]);
+      for (let i = 0; i < 4; i++) e.push([[...c[i], z0], [...c[i], z1]]);
+      return e;
+    };
+    const rectY = (y, x0, x1, z0, z1) => [[[x0, y, z0], [x1, y, z0]], [[x1, y, z0], [x1, y, z1]], [[x1, y, z1], [x0, y, z1]], [[x0, y, z1], [x0, y, z0]]];
+    const rectX = (x, y0, y1, z0, z1) => [[[x, y0, z0], [x, y1, z0]], [[x, y1, z0], [x, y1, z1]], [[x, y1, z1], [x, y0, z1]], [[x, y0, z1], [x, y0, z0]]];
+    const pt = p => [[p, p]];
+    // the house, drawn exactly (design & permits)
+    const G0 = box(0, 8, 0, 5, 0, 3), G1 = box(1.6, 9.2, -0.2, 4.2, 3, 5.7), G2 = box(1.2, 9.6, -0.5, 4.6, 5.7, 6.05);
+    const WIN = [...rectY(5, 0.8, 3, 0.8, 2.3), ...rectX(8, 1, 3.6, 0.8, 2.3), ...rectY(4.2, 2.4, 8.4, 3.6, 5.1), ...rectX(9.2, 0.6, 3.4, 3.6, 5.1)];
+    const DOOR = [[[4.2, 5, 0], [4.2, 5, 2.3]], [[4.2, 5, 2.3], [5.4, 5, 2.3]], [[5.4, 5, 2.3], [5.4, 5, 0]]];
+    const DIM = [[[0, 6.2, 0], [8, 6.2, 0]], [[0, 5.9, 0], [0, 6.5, 0]], [[8, 5.9, 0], [8, 6.5, 0]],
+                 [[10.4, 4.6, 0], [10.4, 4.6, 6.05]], [[10.1, 4.6, 0], [10.7, 4.6, 0]], [[10.1, 4.6, 6.05], [10.7, 4.6, 6.05]]];
+    const exact = [...G0, ...G1, ...G2, ...WIN, ...DOOR, ...DIM];
+    const N = exact.length, nDim = DIM.length, isDim = i => i >= N - nDim;
+    // the conversation: a table, a sheet of paper with a small sketch of a house, a cup and a pen
+    const tz = 2.2, P0 = [2.8, 1.5], PW = 3.4, PD = 2.2, pz = tz + 0.02;
+    const onPaper = (u, v) => [P0[0] + u * PW, P0[1] + v * PD, pz];
+    const sk = [[.2, .85, .7, .85], [.7, .85, .7, .5], [.7, .5, .2, .5], [.2, .5, .2, .85], [.15, .52, .45, .22], [.45, .22, .75, .52],
+                [.4, .85, .4, .66], [.4, .66, .5, .66], [.55, .6, .65, .6], [.65, .6, .65, .7], [.65, .7, .55, .7], [.55, .7, .55, .6],
+                [.06, .86, .92, .86], [.8, .2, .88, .2], [.84, .16, .84, .24], [.81, .17, .87, .23]];
+    const T = box(0.6, 8.6, 0.4, 5, tz - 0.25, tz);
+    const legs = [[0.9, 0.7], [8.3, 0.7], [8.3, 4.7], [0.9, 4.7]].map(([x, y]) => [[x, y, tz - 0.25], [x, y, 0]]);
+    const paper = rectZ(P0[0], P0[0] + PW, P0[1], P0[1] + PD, pz);
+    function rectZ(x0, x1, y0, y1, z) { return [[[x0, y0, z], [x1, y0, z]], [[x1, y0, z], [x1, y1, z]], [[x1, y1, z], [x0, y1, z]], [[x0, y1, z], [x0, y0, z]]]; }
+    const conv = [
+      ...T.slice(0, 4), ...T.slice(4, 8), ...legs,                                      // the house's ground floor is the table
+      ...paper, ...paper, ...paper.map(e => [e[0], e[0]]),                              // its upper floor is the sheet of paper
+      ...box(6.9, 7.6, 3.5, 4.2, tz, tz + 0.75),                                        // the roof is a cup
+      ...sk.map(([a, b, c, d]) => [onPaper(a, b), onPaper(c, d)]),                     // the windows are the sketch on the paper
+      [[6.3, 0.9, pz], [7.9, 1.8, pz]], [[6.25, 1.05, pz], [7.85, 1.95, pz]], [[6.3, 0.9, pz], [6.25, 1.05, pz]],   // the door is a pen
+      ...DIM.map(e => { const m = e[0].map((v, k) => (v + e[1][k]) / 2); return [m, m]; }),
+    ];
+    // the concept: the same volumes, rough, as drawn by hand; the roof not yet there
+    const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const rough = exact.map((e, i) => {
+      const [a, b] = e, d = b.map((v, k) => v - a[k]), o = 0.07 + 0.06 * rnd(i);
+      const j = k => (rnd(i * 7 + k) - 0.5) * 0.28;
+      return [a.map((v, k) => v - d[k] * o + j(k)), b.map((v, k) => v + d[k] * o + j(k + 3))];
+    });
+    G2.forEach((e, k) => { const i = 24 + k, top = G1[4 + (k % 4)]; rough[i] = k < 8 ? [top[0].slice(), top[1].slice()] : [top[0].slice(), top[0].slice()]; });
+    DIM.forEach((e, k) => { const i = N - nDim + k, m = e[0].map((v, q) => (v + e[1][q]) / 2); rough[i] = [m, m]; });
+    const STATES = [conv, rough, exact, exact];
+    const HID = new Set([0, 3, 8, 12, 15, 20, 24, 27, 32]);   // the edges at the far corner of each volume, behind the rest
+    const OP = [
+      exact.map((_, i) => (i >= 20 && i < 24) || isDim(i) ? 0 : 1),
+      exact.map((_, i) => isDim(i) || (i >= 32 && i < 36) ? 0 : 0.9),
+      exact.map((_, i) => HID.has(i) ? 0.16 : 1),                                         // the hidden edges only faintly
+      exact.map(() => 0),
+    ];
+    // fit every state into the picture
+    let mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9;
+    STATES.forEach(S => S.forEach(e => e.forEach(p => { const [x, y] = iso(p); mnx = Math.min(mnx, x); mny = Math.min(mny, y); mxx = Math.max(mxx, x); mxy = Math.max(mxy, y); })));
+    const sc = Math.min(540 / (mxx - mnx), 380 / (mxy - mny)), ox = 300 - (mnx + mxx) / 2 * sc, oy = 232 - (mny + mxy) / 2 * sc;
+    const scr = p => { const [x, y] = iso(p); return [ox + x * sc, oy + y * sc]; };
+    const S2 = STATES.map(S => S.map(e => [...scr(e[0]), ...scr(e[1])]));
+    // the pieces of each picture
+    const views = svgs.map((svg, n) => {
+      const id = 'psc' + n;
+      svg.innerHTML = `<defs><clipPath id="${id}"><rect x="0" y="450" width="600" height="0" rx="16"/></clipPath></defs>` +
+        `<image class="photo" href="./img/house/house-full.webp" x="0" y="0" width="600" height="450" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>` +
+        `<g class="ln">${exact.map((_, i) => `<line class="${isDim(i) ? 'd' : ''}"/>`).join('')}</g>` +
+        `<g class="bub"><g transform="translate(150 70)"><rect x="-44" y="-22" width="88" height="44" rx="22"/><path d="M-14 20 L-24 38 L0 21"/><circle cx="-18" cy="0" r="4.5"/><circle cx="0" cy="0" r="4.5"/><circle cx="18" cy="0" r="4.5"/></g>` +
+        `<g transform="translate(430 52)"><rect x="-38" y="-20" width="76" height="40" rx="20"/><path d="M12 18 L26 34 L-2 19"/><circle cx="-15" cy="0" r="4"/><circle cx="0" cy="0" r="4"/><circle cx="15" cy="0" r="4"/></g></g>` +
+        `<g class="stamp"><g transform="translate(528 84) rotate(-12)"><circle r="34"/><circle r="27" style="stroke-width:1"/><path d="M-12 1 L-3 10 L13 -9"/></g></g>`;
+      return { svg, lines: [...svg.querySelectorAll('.ln line')], bub: svg.querySelector('.bub'), stamp: svg.querySelector('.stamp'),
+               stampG: svg.querySelector('.stamp>g'), clip: svg.querySelector('clipPath rect'), photo: svg.querySelector('.photo') };
+    });
+    const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+    const clamp01 = t => Math.max(0, Math.min(1, t));
+    function draw(f) {
+      const i = Math.min(2, Math.floor(f)), t = ease((f - i - 0.12) / 0.76), A = S2[i], B = S2[i + 1], oa = OP[i], ob = OP[i + 1];
+      const w = k => clamp01(1 - Math.abs(f - k) * 1.6);                    // how much of each step is showing
+      views.forEach(v => {
+        if (!v.svg.getClientRects().length) return;                          // only the picture that is on the screen
+        v.lines.forEach((l, k) => {
+          const a = A[k], b = B[k];
+          l.setAttribute('x1', (a[0] + (b[0] - a[0]) * t).toFixed(1)); l.setAttribute('y1', (a[1] + (b[1] - a[1]) * t).toFixed(1));
+          l.setAttribute('x2', (a[2] + (b[2] - a[2]) * t).toFixed(1)); l.setAttribute('y2', (a[3] + (b[3] - a[3]) * t).toFixed(1));
+          l.style.opacity = (i === 2 ? oa[k] * (1 - Math.min(1, t * 1.7)) : oa[k] + (ob[k] - oa[k]) * t).toFixed(3);
+        });
+        v.bub.style.opacity = w(0).toFixed(3);
+        const sw = w(2); v.stamp.style.opacity = sw.toFixed(3);
+        v.stampG.setAttribute('transform', `translate(528 84) rotate(-12) scale(${(0.6 + 0.4 * ease(sw * 1.4)).toFixed(3)})`);
+        // on site: the photograph rises from the ground up, over the drawing
+        const r = f > 2 ? t : 0, hh = 450 * r;
+        v.clip.setAttribute('y', (450 - hh).toFixed(1)); v.clip.setAttribute('height', hh.toFixed(1));
+      });
+    }
+    let cur = 0, target = 0, raf = 0, last = 0;
+    function tick(ts) {
+      const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016; last = ts;
+      cur += (target - cur) * Math.min(1, dt * 6.5);
+      if (Math.abs(target - cur) < 0.0015) cur = target;
+      draw(cur);
+      raf = cur === target ? 0 : requestAnimationFrame(tick);
+      if (!raf) last = 0;
+    }
+    return {
+      to(f) { target = Math.max(0, Math.min(3, f)); if (!raf) raf = requestAnimationFrame(tick); },
+      jump(f) { target = cur = Math.max(0, Math.min(3, f)); draw(cur); },
+    };
+  })();
   // on a phone: the same four steps as cards in a row, swiped sideways; the line and the dots follow the cards
   const car = document.getElementById('pcar'), MOB = matchMedia('(max-width: 760px)');
   car.innerHTML = I.steps.map(([h, x], i) => `<div class="pcs${i ? '' : ' on'}"><b class="pcn"><span dir="ltr">${pad2(i + 1)}<i>.</i></span></b><h3>${h}</h3><p>${x}</p></div>`).join('');
@@ -1298,6 +1447,7 @@ const services = (() => {
     const p = Math.min(1, Math.abs(car.scrollLeft) / carMax());
     bar.style.transform = `scaleX(${(p).toFixed(4)})`;
     const k = Math.round(p * (cards.length - 1));
+    scene.to(p * (cards.length - 1));
     cards.forEach((c, i) => c.classList.toggle('on', i === k));
     lis.forEach((li, i) => li.classList.toggle('on', i <= k)); step = k;
   }
@@ -1338,6 +1488,7 @@ const services = (() => {
         sec.querySelectorAll('.rv').forEach(el => el.classList.remove('seen'));
         open = -1; accs.forEach(a => { a.classList.remove('on'); gsap.set(a.querySelector('.acc-b'), { height: 0 }); });
         step = -1; setStep(0, true);
+        scene.jump(0);
         if (MOB.matches) { car.scrollLeft = 0; onCar(); } else onScroll();
         sign(0.6);
       }, at);
@@ -1541,8 +1692,8 @@ const work = (() => {
     const D = 180 / Math.PI, TM = 80 / D;                   // the wall is used from -80° to +80°
     function geo() {
       const W = innerWidth, H = innerHeight, m = W < 700;
-      G = m ? { W, H, m, P: W * 0.7, a: W * 0.66, b: W * 0.95, cw: W * 0.6, ph: Math.min(1.18, H / W * 0.55), S: 10, yc: H * 0.56 }
-            : { W, H, m, P: W * 0.75, a: W * 0.62, b: W * 1.3, cw: Math.min(W * 0.48, 980), S: 12, yc: H * 0.6 };
+      G = m ? { W, H, m, P: W * 0.7, a: W * 0.66, b: W * 0.95, cw: W * 0.6, ph: Math.min(1.18, H / W * 0.55), S: 12, yc: H * 0.56 }
+            : { W, H, m, P: W * 0.75, a: W * 0.62, b: W * 1.3, cw: Math.min(W * 0.48, 980), S: 14, yc: H * 0.6 };
       // arc length along the wall, so the photographs keep their width wherever they are
       const N = 400; G.lut = new Float32Array(N + 1); G.N = N; let acc = 0, px = null, pz = null;
       for (let i = 0; i <= N; i++) {
@@ -1552,8 +1703,7 @@ const work = (() => {
       }
       G.L = acc; G.pitch = G.cw * 1.07;
       G.speed = G.pitch / (m ? 3.2 : 2.6);                    // a photograph every few seconds
-      fieldEl.style.perspective = G.P.toFixed(0) + 'px';
-      fieldEl.style.perspectiveOrigin = `50% ${(G.yc / H * 100).toFixed(2)}%`;
+
     }
     function thetaAt(sv) {                                    // arc length → angle on the wall
       const lut = G.lut, N = G.N;
@@ -1592,7 +1742,7 @@ const work = (() => {
         it.w = G.cw; it.h = G.ph ? G.cw * G.ph : G.cw * it.ar; const ws = G.cw / G.S;
         it.bw = Math.max(G.cw, it.h / it.ar); it.bh = it.bw * it.ar; it.bx = (G.cw - it.bw) / 2; it.by = (it.h - it.bh) / 2;
         it.strips.forEach((x, j) => {
-          x.style.width = (ws + 1.2).toFixed(1) + 'px'; x.style.height = it.h.toFixed(1) + 'px';
+          x.style.width = (ws + 3).toFixed(1) + 'px'; x.style.height = it.h.toFixed(1) + 'px';
           x.style.backgroundSize = `${it.bw.toFixed(1)}px ${it.bh.toFixed(1)}px`;
           x.style.backgroundPosition = `${(it.bx - j * ws).toFixed(1)}px ${it.by.toFixed(1)}px`;
         });
@@ -1605,6 +1755,15 @@ const work = (() => {
       const t = thetaAt(sv), x = G.a * Math.sin(t), z = -G.b * Math.cos(t);
       return { t, x, z, r: Math.atan2(-G.b * Math.sin(t), G.a * Math.cos(t)) * D, op: Math.max(0, Math.min(1, (80 - Math.abs(t * D)) / 12)) };
     }
+    /* where a strip of the wall lands on the screen. The wall is projected by hand (perspective P from the
+       screen's vanishing point) and each strip is drawn as a flat rectangle at that place and size: no 3D in the
+       browser at all, so the curve looks the same in every browser, Safari on the iPhone included */
+    function strip2d(s0, s1, h) {
+      const a = at(Math.max(0, s0)), b = at(Math.min(G.L, s1));
+      const ka = G.P / -a.z, kb = G.P / -b.z, xa = G.W / 2 + a.x * ka, xb = G.W / 2 + b.x * kb, k = (ka + kb) / 2, km = Math.max(ka, kb);
+      return { x: Math.min(xa, xb), w: Math.abs(xb - xa), y: G.yc - h * k / 2, h: h * k, k, km, ym: G.yc - h * km / 2,
+               kl: xa <= xb ? ka : kb, kr: xa <= xb ? kb : ka };
+    }
     function place() {
       const ws = G.cw / G.S, shift = (1 - st.ent) * G.L * 0.9 - st.lv * G.L;
       items.forEach(it => {
@@ -1614,18 +1773,21 @@ const work = (() => {
         if (st.lv > 0 && it.out == null) it.out = base > G.L + G.cw / 2;
         if (st.lv > 0 && it.out) { it.strips.forEach(x => { x.style.visibility = 'hidden'; }); it.cap.style.visibility = 'hidden'; return; }
         it.strips.forEach((x, j) => {
-          const sv = sc - G.cw / 2 + (j + 0.5) * ws;
+          const s0 = sc - G.cw / 2 + j * ws, sv = s0 + ws / 2;
           if (sv < 0 || sv > G.L) { x.style.visibility = 'hidden'; return; }
-          const q = at(sv);
+          const r = strip2d(s0, s0 + ws, it.h), q = at(sv);
           x.style.visibility = '';
           x.style.opacity = (q.op * (1 - st.lv)).toFixed(3);
-          x.style.transform = `translate3d(${(G.W / 2 + q.x - ws / 2).toFixed(1)}px,${(G.yc - it.h / 2).toFixed(1)}px,${(G.P + q.z).toFixed(1)}px) rotateY(${q.r.toFixed(2)}deg)`;
+          // each strip is the trapezoid it really makes on the screen (taller at its nearer edge), so the edges run smooth
+          const tl = it.h * (1 - r.kl / r.km) / 2, tr = it.h * (1 - r.kr / r.km) / 2, wl = ws + 3;
+          x.style.transform = `translate(${r.x.toFixed(1)}px,${r.ym.toFixed(1)}px) scale(${(r.w / ws).toFixed(4)},${r.km.toFixed(4)})`;
+          x.style.clipPath = x.style.webkitClipPath = `polygon(0 ${tl.toFixed(2)}px,${wl.toFixed(1)}px ${tr.toFixed(2)}px,${wl.toFixed(1)}px ${(it.h - tr).toFixed(2)}px,0 ${(it.h - tl).toFixed(2)}px)`;
         });
         if (sc < 0 || sc > G.L) { it.cap.style.visibility = 'hidden'; return; }
-        const q = at(sc);
+        const q = at(sc), k = G.P / -q.z, kx = k * Math.abs(Math.cos(q.r / 180 * Math.PI)), xc = G.W / 2 + q.x * k;
         it.cap.style.visibility = '';
         it.cap.style.opacity = (q.op * (1 - st.lv)).toFixed(3);
-        it.cap.style.transform = `translate3d(${(G.W / 2 + q.x - G.cw / 2).toFixed(1)}px,${(G.yc + it.h / 2 + 14).toFixed(1)}px,${(G.P + q.z).toFixed(1)}px) rotateY(${q.r.toFixed(2)}deg)`;
+        it.cap.style.transform = `translate(${(xc - G.cw / 2 * kx).toFixed(1)}px,${(G.yc + (it.h / 2 + 14) * k).toFixed(1)}px) scale(${kx.toFixed(4)},${k.toFixed(4)})`;
       });
     }
     function frame(t) {
@@ -1640,20 +1802,19 @@ const work = (() => {
        the same strips are copied to a layer above the page, and each strip moves from its place on the curve
        to its place in the flat photograph (or back), turning straight as it goes */
     function poseCurved(it, j) {
-      const ws = G.cw / G.S, sv = it.sc - G.cw / 2 + (j + 0.5) * ws;
+      const ws = G.cw / G.S, s0 = it.sc - G.cw / 2 + j * ws, sv = s0 + ws / 2;
       if (sv < 0 || sv > G.L) return null;
-      const q = at(sv);
-      return { x: G.W / 2 + q.x - ws / 2, y: G.yc - it.h / 2, z: G.P + q.z, r: q.r, w: ws + 1.2, h: it.h, bw: it.bw, bh: it.bh, bx: it.bx - j * ws, by: it.by, op: q.op };
+      const r = strip2d(s0, s0 + ws, it.h), sx = r.w / ws, sy = r.h / it.h;
+      return { x: r.x, y: r.y, w: (ws + 3) * sx, h: r.h, bw: it.bw * sx, bh: it.bh * sy, bx: (it.bx - j * ws) * sx, by: it.by * sy, op: at(sv).op };
     }
     function poseFlat(rc, j) {
       const w = rc.width / G.S;
-      return { x: rc.left + j * w, y: rc.top, z: 0, r: 0, w: w + 1, h: rc.height, bw: rc.width, bh: rc.height, bx: -j * w, by: 0, op: 1 };
+      return { x: rc.left + j * w, y: rc.top, w: w + 1, h: rc.height, bw: rc.width, bh: rc.height, bx: -j * w, by: 0, op: 1 };
     }
     const mix = (a, b, k) => { const o = {}; for (const n in a) o[n] = a[n] + (b[n] - a[n]) * k; return o; };
     function morph(it, rc, k0, k1, dur, onDone) {
       const layer = document.createElement('div');
       layer.className = 'fly3d';
-      layer.style.perspective = fieldEl.style.perspective; layer.style.perspectiveOrigin = fieldEl.style.perspectiveOrigin;
       const clones = it.strips.map(x => { const c = document.createElement('i'); c.className = 'st'; c.style.backgroundImage = x.style.backgroundImage; layer.appendChild(c); return c; });
       document.body.appendChild(layer);
       it.el.style.visibility = 'hidden';
@@ -1661,7 +1822,7 @@ const work = (() => {
       const draw = () => clones.forEach((c, j) => {
         const f = poseFlat(rc, j), a = poseCurved(it, j) || { ...f, op: 0 };
         const p = mix(a, f, o.k);
-        c.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,${p.z.toFixed(1)}px) rotateY(${p.r.toFixed(2)}deg)`;
+        c.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;
         c.style.width = p.w.toFixed(1) + 'px'; c.style.height = p.h.toFixed(1) + 'px';
         c.style.backgroundSize = `${p.bw.toFixed(1)}px ${p.bh.toFixed(1)}px`; c.style.backgroundPosition = `${p.bx.toFixed(1)}px ${p.by.toFixed(1)}px`;
         c.style.opacity = p.op.toFixed(3);
@@ -1774,7 +1935,7 @@ const work = (() => {
       ${nxt.id !== p.id ? `<a class="next" href="#projects/${nxt.id}" data-id="${nxt.id}"><span class="label">${t('p.next')}</span><b>${nxt.title}<span aria-hidden="true">${AF}</span></b></a>` : ''}`;
     body.querySelectorAll('.rv2').forEach(el => io2.observe(el));
   }
-  function open(id, fromImg) {
+  function open(id, fromImg, instant) {
     const p = byId[id]; if (!p || !window.gsap) return;
     $('ball').classList.remove('view'); document.activeElement && document.activeElement.blur && document.activeElement.blur();
     const was = ov.classList.contains('open');
@@ -1784,6 +1945,7 @@ const work = (() => {
     __setURL('#projects/' + id);
     const fig = body.querySelector('.hero'), img = fig.firstElementChild, ups = body.querySelectorAll('.up');
     const tl = gsap.timeline();
+    if (instant) { gsap.set(ov, { autoAlpha: 1 }); return; }    // arriving straight on the project (a link, another language): it is simply there
     if (!was) tl.fromTo(ov, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, ease: 'power2.out' }, 0);
     tl.fromTo(ups, { y: 44, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.0, stagger: 0.06, ease: 'expo.out' }, 0.2);
     sign(0.9);
@@ -1837,7 +1999,7 @@ const work = (() => {
       sec.classList.add('open'); sec.setAttribute('aria-hidden', 'false');
       gsap.set([ctitle, cbar], { visibility: 'hidden' });
       listIn(tl, at);
-      tl.add(() => root.classList.remove('reading'), at + 0.3);
+      tl.add(() => { if (!cur) root.classList.remove('reading'); }, at + 0.3);
       __setURL('#projects');
     },
     leave(tl) {                           // leaving Projects for another page
@@ -2316,13 +2478,20 @@ const work = (() => {
   }
   // a shared link straight to a page, or to one project
   const deep = location.hash.match(/^#(projects|about|services|contact|accessibility|privacy)(?:\/([a-z0-9]+))?$/);
+  const deepProj = deep && deep[1] === 'projects' && deep[2] && /^\d\d$/.test(deep[2]) ? deep[2] : null;
   if (deep) __nav.later(() => {
     if (deep[1] === 'accessibility' || deep[1] === 'privacy') { showDoc(deep[1]); go('legal'); return; }
     go(deep[1]);
     const t = deep[2]; if (!t || deep[1] !== 'projects') return;
-    const cat = /^\d\d$/.test(t) ? work.catOfProject(t) : t;
-    __nav.later(() => { work.openCat(cat); if (cat !== t) __nav.later(() => work.open(t), 1600); }, 1500);
-  }, reduce || SKIP ? 50 : 2300);
+    if (deepProj) {
+      // straight onto the project, with no stop on the list or the category on the way;
+      // its category is set up quietly underneath, so "back" from the project lands there
+      work.open(t, null, true);
+      __nav.later(() => { if (work.isOpen) { work.openCat(work.catOfProject(t)); __setURL('#projects/' + t); } }, 1500);
+      return;
+    }
+    __nav.later(() => work.openCat(t), 1500);
+  }, reduce || SKIP || deepProj ? 50 : 2300);
 })();
 
 /* ── intro: a white line is drawn across a dark screen, then opens like a curtain ── */
