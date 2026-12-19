@@ -8,7 +8,7 @@ __HEAD__
 html:not(.home-b) .field,html:not(.home-b) #water{display:none!important}
 #house .hx-bar{display:none!important}
 /* the first screen: a full photograph of the work, the name, and a way to get in touch; the picture follows the mouse */
-#house{position:fixed;inset:0;z-index:3;background:#120f0d;overflow:hidden;color:#fff;font-family:"Inter Tight",system-ui,sans-serif}
+#house{position:fixed;inset:0;z-index:3;background:#fff;overflow:hidden;color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif}
 #house a{text-decoration:none}
 #house button{all:unset;cursor:pointer}
 #house .hx-pics{position:absolute;inset:-2%;will-change:transform}
@@ -27,7 +27,6 @@ html:not(.home-b) .field,html:not(.home-b) #water{display:none!important}
 [dir=rtl] #house .hx-cta{direction:rtl}
 #house .hx-cta{position:relative;flex:none;margin-bottom:.9vw;width:clamp(250px,22vw,380px);height:clamp(58px,7.2vh,70px);display:flex;align-items:center;justify-content:space-between;padding-inline:24px 8px;box-sizing:border-box;border-radius:99px;background:#fff;color:var(--ink);font-size:clamp(16px,1.25vw,19px);letter-spacing:-.01em;box-shadow:0 18px 50px -20px rgba(0,0,0,.35)}
 [dir=rtl] #house .hx-cta:hover b{transform:translateX(-5px) rotate(8deg)}[dir=rtl] #house .hx-cta:hover span{transform:translateX(-4px)}
-html.hero-dark .top,html.hero-dark .bottom{text-shadow:0 1px 14px rgba(0,0,0,.45)}html.hero-dark .langs a,html.hero-dark .mono{color:rgba(255,255,255,.9)}
 #house .hx-cta b{display:grid;place-items:center;width:clamp(44px,5.6vh,54px);aspect-ratio:1;border-radius:50%;background:var(--accent);color:#fff;font-weight:400;font-size:1.25em;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 #house .hx-cta:hover b{transform:translateX(5px) rotate(-8deg)}#house .hx-cta span{transition:transform .5s cubic-bezier(.16,1,.3,1)}#house .hx-cta:hover span{transform:translateX(4px)}
 #house .hx-scroll{position:absolute;left:50%;bottom:clamp(18px,3vh,30px);transform:translateX(-50%);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#e8e2dc}
@@ -39,27 +38,37 @@ html[lang=he] #house .hx-clock,html[lang=ar] #house .hx-clock,html[lang=he] #hou
 /* home option C: a white loading screen with a counter, then the film opens from a small window to the whole screen */
 html.home-c #house{background:#fff;font-family:"Inter Tight","Heebo","Readex Pro",system-ui,sans-serif}
 html:not(.home-c) #house .cx{display:none!important}
-html.home-c.hero-dark .logo{color:#fff}html.home-c.hero-dark nav a{color:rgba(255,255,255,.66)}html.home-c.hero-dark nav a:hover,html.home-c.hero-dark nav a[aria-current]{color:#fff}
 /* option C opening: the sentence on white; its word "lines" opens into lines that cut the screen into strips, and the strips slide away to the film */
-#house .cx-stage{position:absolute;inset:0;z-index:2;background:#111;overflow:hidden}
-#house .cx-media{position:absolute;inset:0;will-change:transform}
-#house .cx-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;display:block;background:transparent}
-#house .cx-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(12,11,10,.55),rgba(12,11,10,.12) 40%,rgba(12,11,10,0) 58%),linear-gradient(to bottom,rgba(12,11,10,.32),rgba(12,11,10,0) 22%)}
-#house .cx-cover{position:absolute;inset:0;z-index:3;background:#fff;pointer-events:none;overflow:hidden}
-#house .cx-band{position:absolute;left:0;width:100%;background:#fff;will-change:transform}
-#house .cx-say{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90vw,1500px);margin:0;text-align:center;color:var(--ink);font-weight:500;font-size:clamp(40px,5.4vw,104px);line-height:1.06;letter-spacing:-.035em;pointer-events:none}
-html[lang=he] #house .cx-say,html[lang=ar] #house .cx-say{letter-spacing:-.01em;line-height:1.14}
-#house .cx-say .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .02em .12em;margin:-.04em 0 -.12em}
-#house .cx-say .w>span{display:inline-block;will-change:transform}
-#house .cx-say i,#house .cx-nm i{display:inline-block;font-style:normal;will-change:transform}
-#house .cx-say .dot{color:var(--accent)}
-#house .cx-cuts{position:absolute;inset:0;z-index:5;pointer-events:none}
-#house .cx-row{position:absolute;left:0;width:100%;overflow:hidden}
-#house .cx-row .cl{position:absolute;white-space:nowrap;color:var(--ink);margin:0;padding:0}#house .cx-row .cl i{font-style:normal;display:inline-block}#house .cx-row .cl .dot{color:var(--accent)}
-#house .cx-bar{position:absolute;top:0;height:100%;background:var(--ink)}
-#house .cx-copy{position:absolute;z-index:6;left:clamp(16px,2.2vw,32px);bottom:clamp(56px,8.5vh,92px);max-width:min(70vw,1100px);color:#fff;direction:ltr;text-align:left}
-#house .cx-kick{margin:0 0 clamp(12px,1.8vh,20px);font-size:clamp(13px,1vw,15px);letter-spacing:.01em;color:rgba(255,255,255,.82)}
-#house .cx-nm{margin:0;font-weight:500;font-size:clamp(54px,7.4vw,140px);line-height:.98;letter-spacing:-.035em;text-shadow:0 2px 30px rgba(0,0,0,.2)}
+#house .cx-nm i{display:inline-block;font-style:normal;will-change:transform}
+#house .cx-stage{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+#house .hx-art{position:absolute;left:0;right:0;top:0;height:100%;transform-origin:50% 50%}
+#house .hx-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+#house .hx-ink path{fill:none;stroke:#111;stroke-linecap:round;stroke-linejoin:round;stroke-width:calc(var(--swp,1.4px) * var(--k,1))}
+#house .hx-ink .s{stroke-width:calc(var(--sws,.85px) * var(--k,1))}
+#house .hx-dot{fill:var(--accent);opacity:0}
+#house .hx-veil{display:none;position:absolute;inset:0;opacity:0;background:radial-gradient(130% 62% at 0% 100%,rgba(255,255,255,.92),rgba(255,255,255,.7) 42%,rgba(255,255,255,0) 76%)}
+#house .hx-replay{position:relative;flex:none;align-self:center;width:46px;height:46px;display:grid!important;place-items:center;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(17,17,17,.14);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+#house .hx-replay:hover{background:#fff}
+html.hx-pre #house .hx-replay{visibility:hidden}
+.lswap-veil{position:fixed;inset:0;z-index:2147483000;background:#fff;opacity:0;pointer-events:none;transition:opacity .36s cubic-bezier(.4,0,.2,1)}.lswap-veil.on{opacity:1}
+html.lswap::after{content:'';position:fixed;inset:0;z-index:2147483000;background:#fff;pointer-events:none;opacity:1;transition:opacity .6s cubic-bezier(.4,0,.2,1)}html.lswap.lswap-out::after{opacity:0}
+#hint{display:none!important}   /* the "scroll up or down" line is not shown anywhere */
+#house .hx-films{position:absolute;inset:0}
+#house .hx-films video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;display:block;background:transparent}
+#house .hx-shade{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background:linear-gradient(to top,rgba(12,11,10,.55),rgba(12,11,10,.12) 40%,rgba(12,11,10,0) 58%),linear-gradient(to bottom,rgba(12,11,10,.32),rgba(12,11,10,0) 22%)}
+html.hero-film #house .hx-shade{opacity:1}
+#house .hx-say{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:max-content;max-width:88vw;text-align:center;font-weight:400;font-size:clamp(20px,2.1vw,34px);line-height:1.2;letter-spacing:-.01em;color:var(--ink);pointer-events:none;visibility:hidden}
+#house .hx-say .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .03em .14em;margin:-.06em 0 -.14em}
+#house .hx-say .w>span{display:inline-block}#house .hx-say .dot{color:var(--accent);font-style:normal}
+@media (max-width:760px){#house .hx-say{font-size:clamp(18px,5.2vw,24px)}}
+html.home-c .logo,html.home-c nav a,html.home-c .burger,html.home-c .lang>button,#house .cx-copy,#house .cx-kick{transition:color .9s ease,background-color .9s ease,border-color .9s ease}
+html.home-c.hero-film .logo{color:#fff}html.home-c.hero-film nav a{color:rgba(255,255,255,.72)}html.home-c.hero-film nav a:hover,html.home-c.hero-film nav a[aria-current]{color:#fff}
+html.hero-film .lang>button{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}html.hero-film .burger{color:#fff}
+html.hero-film #house .cx-copy{color:#fff}html.hero-film #house .cx-kick{color:rgba(255,255,255,.86)}
+html.hx-pre #house .cx-copy,html.hx-pre #house .cx-btns,html.hx-pre .ui,html.hx-pre #house .hx-ink{visibility:hidden}
+#house .cx-copy{position:absolute;z-index:6;left:clamp(16px,2.2vw,32px);bottom:clamp(56px,8.5vh,92px);max-width:min(70vw,1100px);color:var(--ink);direction:ltr;text-align:left}
+#house .cx-kick{margin:0 0 clamp(12px,1.8vh,20px);font-size:clamp(13px,1vw,15px);letter-spacing:.01em;color:rgba(17,17,17,.72)}
+#house .cx-nm{margin:0;font-weight:500;font-size:clamp(54px,7.4vw,140px);line-height:.98;letter-spacing:-.035em}
 #house .cx-nm .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
 #house .cx-btns{position:absolute;z-index:6;right:clamp(16px,2.2vw,32px);bottom:clamp(56px,8.5vh,92px);display:flex;gap:10px}
 #house .cx-btns a{display:flex;align-items:center;gap:14px;height:clamp(50px,6.2vh,60px);padding-inline:26px;box-sizing:border-box;border-radius:99px;font-size:clamp(15px,1.1vw,17px);letter-spacing:-.01em;white-space:nowrap;transition:background-color .4s,transform .5s cubic-bezier(.16,1,.3,1)}
@@ -68,7 +77,7 @@ html[lang=he] #house .cx-say,html[lang=ar] #house .cx-say{letter-spacing:-.01em;
 #house .cx-b2{color:var(--ink);background:#fff;padding-inline:24px 7px!important}
 #house .cx-b2 b{display:grid;place-items:center;width:clamp(38px,4.8vh,46px);aspect-ratio:1;border-radius:50%;background:var(--accent);color:#fff;font-weight:400;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 #house .cx-b2:hover b{transform:translateX(4px) rotate(-8deg)}[dir=rtl] #house .cx-b2:hover b{transform:translateX(-4px) rotate(8deg)}
-@media (max-width:760px){#house .cx-say{font-size:12.4vw;width:88vw}#house .cx-copy{left:18px;right:18px;bottom:142px;max-width:none}#house .cx-nm{font-size:14.6vw}#house .cx-btns{left:18px;right:18px;bottom:64px}#house .cx-btns a{flex:1;justify-content:center;padding-inline:14px}#house .cx-b2{justify-content:space-between!important;padding-inline:18px 6px!important}}
+@media (max-width:760px){#house .cx-copy{left:18px;right:18px;bottom:142px;max-width:none}#house .cx-nm{font-size:14.6vw}#house .cx-btns{left:18px;right:18px;bottom:64px}#house .cx-btns a{flex:1;justify-content:center;padding-inline:14px}#house .cx-b2{justify-content:space-between!important;padding-inline:18px 6px!important}}
 /* option C: the name at the top of Projects is the very lettering of the home page, so the name can land on it */
 .name .h1x{position:relative}
 .name .nmt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-family:"Inter Tight",system-ui,sans-serif;font-weight:500;line-height:.98;letter-spacing:-.035em;color:var(--ink);direction:ltr;pointer-events:none}
@@ -79,11 +88,11 @@ html:not(.home-c) .name .nmt{display:none}
 /* a picture on Projects and on Contact, so the picture of the page you left has somewhere to land */
 .pdock,.cdock{position:absolute;z-index:3;left:-9999px;overflow:hidden;background:#eee;pointer-events:none;visibility:hidden;opacity:0}
 .pdock img,.cdock img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:899px),(hover:none){.pdock,.cdock{display:none!important}}
+@media (max-width:899px),(hover:none),(pointer:coarse){.pdock,.cdock{display:none!important}}
 /* shared elements between pages: the heading and the main picture travel to their place on the next page */
 /* clean home (option C only): no A/B/C switch, no clock row, no buttons; the name sits low in the corner */
 #homeab{display:none!important}
-html.hero-dark .bottom .mono{display:none}
+html.hero-on .bottom .mono{display:none}
 #house .cx-b1{display:none!important}
 #house .cx-copy{bottom:clamp(22px,3.4vh,40px)!important}
 @media (max-width:760px){#house .cx-copy{bottom:28px!important}}
@@ -99,7 +108,6 @@ html.hero-dark .bottom .mono{display:none}
 .lang ul a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:var(--ink);font-size:15px}
 .lang ul a:hover{background:#f3f2ef}
 .lang ul a[aria-current]{color:var(--accent)}
-html.hero-dark .lang>button{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
 @media (max-width:700px){.top .lang{margin-inline-start:10px}.lang>button{padding:0 8px 0 4px;gap:5px;height:30px}.lang>button .nm{display:none}.lang .fl{width:20px;height:20px}}
 @media (max-width:899px),(hover:none){#cats .cat .th{display:none!important}}
 /* the kind's title stays above the photographs that fall past it */
@@ -110,21 +118,24 @@ html.hero-dark .lang>button{background:rgba(255,255,255,.16);border-color:rgba(2
 .lang .fl{width:16px;height:16px}
 .lang>button .car{font-size:8px}
 @media (max-width:700px){.top .lang{margin-top:calc((14px * 1.3 - 22px) / 2)}.lang>button{height:22px;padding:0 6px 0 3px}.lang .fl{width:15px;height:15px}}
-.top{justify-content:flex-start}.top .logo{margin-inline-end:auto}.top .lang{margin-inline-start:clamp(22px,3.2vw,56px)}
+.top{justify-content:flex-start}.top .logo{margin-inline-end:auto}
+/* the language button sits just before "Home", and the whole row sits further into the corner */
+.top .logo{order:0}.top .lang{order:1;margin-inline-start:0;margin-inline-end:clamp(22px,3.2vw,56px)}.top nav{order:2}.top .burger{order:3}
+@media (min-width:761px){header.top{padding-right:clamp(14px,1.1vw,20px)}}
 /* on a phone: the whole top row folds into three lines at the top right */
 .burger{display:none}
+a,button{-webkit-tap-highlight-color:transparent}
 @media (max-width:700px){
   .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:36px;height:32px;padding:0 6px;margin-inline-start:auto;background:none;border:0;cursor:pointer;color:var(--ink);position:relative;z-index:3}
   .top .logo{margin-inline-end:0}
   .burger i{display:block;height:1.5px;background:currentColor;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .3s}
-  html.hero-dark .burger{color:#fff}
   .top nav,.top .lang{display:none}
   .top.menu-open{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:transparent!important}
   .top.menu-open .burger{color:var(--ink)}
   .top.menu-open .burger i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
   .top.menu-open .burger i:nth-child(2){opacity:0}
   .top.menu-open .burger i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-  .top.menu-open nav{display:flex;position:fixed;inset:0;z-index:1;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#fff;font-size:30px;text-shadow:none;animation:mfade .4s ease}
+  .top.menu-open nav{display:flex;position:fixed;inset:0;z-index:1;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#fff;font-size:30px;text-shadow:none}
   .top.menu-open nav a{color:var(--ink)!important;display:block!important}
   .top.menu-open nav a[aria-current]{color:var(--accent)!important}
   .top.menu-open .logo{position:relative;z-index:3;color:var(--ink)!important;text-shadow:none}
@@ -142,8 +153,6 @@ html[lang=ar] .ct-say{line-height:1.5}html[lang=he] .ct-say{line-height:1.12}
 #house .cx-btns{bottom:clamp(22px,3.4vh,40px)!important}
 @media (max-width:760px){#house .cx-btns{bottom:28px!important;left:18px!important;right:auto!important}#house .cx-btns a{flex:none!important}#house .cx-copy{bottom:96px!important}}
 /* 2. the opening sentence: small, calm, one line */
-#house .cx-say{font-size:clamp(20px,2.3vw,38px)!important;white-space:nowrap;width:auto!important;letter-spacing:-.02em}
-@media (max-width:760px){#house .cx-say{font-size:5vw!important}}
 .about .xs-cap{position:relative!important;inset:auto!important;opacity:1!important;margin:0;padding:22px clamp(18px,2.2vw,32px) 0}.about .xs-cap [data-t=city]{display:none}
 #house .cx-b2:hover b,[dir=rtl] #house .cx-b2:hover b{transform:none}#house .cx-b2 span{display:inline-block}
 .sv-proc .pnw{font-size:clamp(120px,21vw,360px);height:.92em;line-height:.92;padding:0}
@@ -388,7 +397,13 @@ html[dir=rtl] .about .stat b::after{margin-inline-start:auto;margin-left:auto;ma
 .ctitle h2{margin:0;font-weight:400;font-size:clamp(44px,7.2vw,124px);line-height:.95;letter-spacing:-.045em}
 .ctitle p{margin:0}
 .pfield{position:absolute;inset:0;z-index:2;pointer-events:none}
-.fc{position:absolute;top:0;display:block;color:inherit;pointer-events:auto;-webkit-user-drag:none;will-change:transform}
+.fc{position:absolute;inset:0;display:block;color:inherit;pointer-events:none;transform-style:preserve-3d;outline:none;-webkit-user-drag:none}
+.fc .st{position:absolute;left:0;top:0;display:block;pointer-events:auto;background:#eee no-repeat;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform;transition:filter .4s}
+.fc:hover .st{filter:brightness(1.07)}
+.fly3d{position:fixed;inset:0;z-index:6;pointer-events:none}.fly3d .st{position:absolute;left:0;top:0;display:block;background:#eee no-repeat;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform}
+.fc .fcap{position:absolute;left:0;top:0;display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.25;pointer-events:auto;transform-origin:50% 0;backface-visibility:hidden}
+.fc .fcap b{font-weight:400;transition:color .3s}.fc .fcap i{font-style:normal;color:var(--mute);white-space:nowrap}
+.fc:hover .fcap b,.fc:focus-visible .fcap b{color:var(--accent)}
 .ring{position:absolute;left:50%;top:61%;width:0;height:0;transform-style:preserve-3d}
 .rc{left:0;top:0;width:0;height:0;transform-style:preserve-3d;user-select:none}
 .rc>i{position:absolute;left:0;top:0;display:block;background:#eee no-repeat;backface-visibility:hidden;will-change:transform}
@@ -421,8 +436,8 @@ html[dir=rtl] .about .stat b::after{margin-inline-start:auto;margin-left:auto;ma
 .pback:hover span{transform:translateX(-6px)}
 .pbody h1{margin:0;font-weight:400;font-size:clamp(44px,6.4vw,108px);line-height:.95;letter-spacing:-.04em;max-width:15ch}
 .pbody .pm{margin:18px 0 clamp(36px,7vh,72px);color:var(--mute);font-size:clamp(17px,1.4vw,21px)}
-.pbody .hero{margin:0;overflow:hidden;background:#efefef}
-.pbody .hero img{display:block;width:100%;height:auto;max-height:88vh;object-fit:cover}
+.pbody .hero{margin:0 calc(-1 * var(--px));overflow:hidden}
+.pbody .hero img{display:block;width:min(100%,calc(100vh * var(--ar,1.78)));width:min(100%,calc(100svh * var(--ar,1.78)));height:auto;aspect-ratio:var(--ar,1.78);margin:0 auto;object-fit:contain}   /* the whole photograph, as wide as the screen, never cropped */
 .pbody .two{display:grid;grid-template-columns:var(--lc) minmax(0,1fr);padding:clamp(48px,11vh,120px) 0}
 .pbody .two p{margin:0;font-size:clamp(21px,1.75vw,27px);line-height:1.38;letter-spacing:-.01em;max-width:32ch}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}
@@ -434,6 +449,19 @@ html[dir=rtl] .about .stat b::after{margin-inline-start:auto;margin-left:auto;ma
 .pbody .before figure{max-width:620px}
 .pbody .before img{display:block;width:100%;height:auto;filter:grayscale(1);transition:filter 1.2s ease}
 .pbody .before figure:hover img{filter:none}
+/* a project's photographs, whole: opens from the one you click, arrows go through the rest */
+.pbody figure img{cursor:none}
+.lbx{position:fixed;inset:0;z-index:60;display:none;background:rgba(250,250,249,.98);touch-action:none;overscroll-behavior:contain}
+.lbx.on{display:block}
+.lbx .lb-stage{position:absolute;inset:clamp(56px,9vh,90px) clamp(12px,6vw,110px) clamp(70px,11vh,104px)}
+.lbx img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lbx button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(17,17,17,.14);color:var(--ink);font:inherit;font-size:20px;line-height:1;cursor:pointer;transition:background .25s,color .25s}
+.lbx button:hover{background:var(--ink);color:#fff}
+.lbx .lb-x{top:clamp(14px,2.4vh,24px);right:clamp(14px,2vw,28px)}
+.lbx .lb-p,.lbx .lb-n{top:50%;margin-top:-24px}
+.lbx .lb-p{left:clamp(10px,1.6vw,28px)}.lbx .lb-n{right:clamp(10px,1.6vw,28px)}
+.lbx .lb-c{position:absolute;left:0;right:0;pointer-events:none;bottom:clamp(26px,4.4vh,44px);text-align:center;font-size:13px;letter-spacing:.08em;color:rgba(17,17,17,.6);font-variant-numeric:tabular-nums;direction:ltr}
+@media (max-width:760px){.lbx .lb-stage{inset:64px 0 96px}.lbx .lb-p,.lbx .lb-n{top:auto;bottom:18px;margin:0}.lbx .lb-p{left:18px}.lbx .lb-n{right:18px}.lbx .lb-c{bottom:34px}}
 .pbody .rv2{opacity:0;transform:translateY(40px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
 .pbody .rv2.seen{opacity:1;transform:none}
 .next{display:block;margin-top:clamp(60px,12vh,140px);padding-top:clamp(18px,2.4vh,28px);border-top:1px solid #e2e2e2;color:inherit}
@@ -551,6 +579,7 @@ html[lang=he] .cat .cn,html[lang=he] .ctitle h2,html[lang=he] .pbody h1,html[lan
   <p class="ct-foot"><span data-t="ct.address">Be&#8217;er Sheva: 72 HaPalmach St.</span><span data-t="ct.hours">Sunday&#8211;Thursday, 08:00&#8211;17:00</span><span data-t="ct.north">North: Bu&#8217;eine Nujeidat</span><span data-t="ct.fax">Fax 073-741-3619</span></p>
 </section>
 <section class="legalv" id="legalv" aria-label="__LEGALNAME__" aria-hidden="true"><div class="lv-in"><article data-doc="accessibility">__ACC__</article><article data-doc="privacy" hidden>__PRIV__</article></div></section>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-hidden="true"><div class="lb-stage"></div><button class="lb-x" type="button">&#10005;</button><button class="lb-p" type="button">&#8592;</button><button class="lb-n" type="button">&#8594;</button><div class="lb-c"></div></div>
 <section class="project" id="project" role="dialog" aria-modal="true" aria-label="Project" aria-hidden="true"><div class="pbody"></div></section>
 <!-- ───────── Services: four ways of working; the photograph on the right follows the one you are reading ───────── -->
 <style>
@@ -608,6 +637,7 @@ html[lang=he] .cat .cn,html[lang=he] .ctitle h2,html[lang=he] .pbody h1,html[lan
 .sv-end .links a{border-bottom:1px solid currentColor;padding-bottom:3px}
 .services .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
 .services .rv.seen{opacity:1;transform:none}
+.sv-top h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .14em;margin-bottom:-.14em}.sv-top h2 .w>span{display:inline-block;will-change:transform}
 @media (max-width:760px){
   .sv-top,.sv-steps .head,.sv-end{grid-template-columns:1fr;row-gap:14px}
   .acc-in{grid-template-columns:1fr}.acc-in .tx{grid-column:auto}.acc-in figure{order:-1}.acc-h{grid-template-columns:34px minmax(0,1fr) auto}
@@ -617,7 +647,7 @@ html[lang=he] .cat .cn,html[lang=he] .ctitle h2,html[lang=he] .pbody h1,html[lan
 }
 </style>
 <section class="services" id="services" aria-label="Services" aria-hidden="true">
-  <div class="sv-top pad"><span class="label rv" data-t="sv.label">Services</span><h2 class="rv" data-t="sv.title">From the first line to the last beam: four ways we work with you.</h2></div>
+  <div class="sv-top pad"><span class="label" data-t="sv.label">Services</span><h2 data-t="sv.title">From the first line to the last beam: four ways we work with you.</h2></div>
   <div class="sv-main pad"><div class="sv-acc" id="svlist"></div></div>
   <div class="sv-proc" id="svproc"><div class="pin pad">
     <div class="ph"><span class="label" data-t="sv.how">How we work</span><h2 data-t="sv.stepstitle">Four steps, one studio, from the first sketch to the keys.</h2></div>
@@ -628,7 +658,7 @@ html[lang=he] .cat .cn,html[lang=he] .ctitle h2,html[lang=he] .pbody h1,html[lan
     <div class="links rv"><a href="https://wa.me/972505763819" target="_blank" rel="noopener" data-t="sv.wa">WhatsApp 050-576-3819</a><a href="tel:+97286235020" data-t="sv.office">Office 08-623-5020</a><a href="mailto:rfuqara@gmail.com">rfuqara@gmail.com</a></div></div></div>
 </section>
 <style>
-#ball{position:fixed;left:0;top:0;z-index:20;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:width .45s cubic-bezier(.16,1,.3,1),height .45s cubic-bezier(.16,1,.3,1),margin .45s cubic-bezier(.16,1,.3,1),opacity .3s}
+#ball{position:fixed;left:0;top:0;z-index:80;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:width .45s cubic-bezier(.16,1,.3,1),height .45s cubic-bezier(.16,1,.3,1),margin .45s cubic-bezier(.16,1,.3,1),opacity .3s}
 #ball.on{opacity:1}
 #ball::after{content:attr(data-v);position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:14px;letter-spacing:.01em;opacity:0;transition:opacity .25s}
 #ball.view{width:86px;height:86px;margin:-43px 0 0 -43px;background:var(--ink);mix-blend-mode:normal}
@@ -638,19 +668,35 @@ html[lang=he] .cat .cn,html[lang=he] .ctitle h2,html[lang=he] .pbody h1,html[lan
 nav a,.logo{display:inline-block;will-change:transform}
 </style>
 <div id="ball" aria-hidden="true"></div>
+<script>try{if(sessionStorage.getItem('al-lswap')){sessionStorage.removeItem('al-lswap');document.documentElement.classList.add('lswap')}}catch(e){}try{if(sessionStorage.getItem('al-intro')!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/^#(projects|about|services|contact|accessibility|privacy)/.test(location.hash))document.documentElement.classList.add('hx-pre')}catch(e){}</script>
 <div id="house" aria-label="Architecture Lines">
-  <div class="cx cx-stage"><div class="cx-media">
-    <video muted playsinline preload="auto" data-src="./img/c/01.mp4" data-poster="./img/c/01.jpg"></video><video muted playsinline preload="none" data-src="./img/c/02.mp4" data-poster="./img/c/02.jpg"></video><video muted playsinline preload="none" data-src="./img/c/03.mp4" data-poster="./img/c/03.jpg"></video><video muted playsinline preload="none" data-src="./img/c/04.mp4" data-poster="./img/c/04.jpg"></video><video muted playsinline preload="none" data-src="./img/c/05.mp4" data-poster="./img/c/05.jpg"></video>
-  </div><div class="cx-shade"></div></div>
-  <div class="cx cx-cover" aria-hidden="true"></div>
-  <p class="cx cx-say">Where lines become buildings.</p>
-  <div class="cx cx-cuts" aria-hidden="true"></div>
+  <div class="cx cx-stage" aria-hidden="true"><div class="hx-art">__HOUSE_SVG__</div><div class="hx-veil"></div><div class="hx-films"></div><div class="hx-shade"></div></div>
+  <p class="cx hx-say" aria-hidden="true"></p>
   <div class="cx cx-copy"><p class="cx-kick" data-t="c.sub">Architecture &amp; Engineering Studio</p><h1 class="cx-nm">Architecture Lines.</h1></div>
-  <div class="cx cx-btns"><a class="cx-b1" href="#projects" hidden></a><a class="cx-b2" href="#projects"><span data-t="c.work">Our projects</span><b class="af">&#8594;</b></a></div>
+  <div class="cx cx-btns"><a class="cx-b1" href="#projects" hidden></a><a class="cx-b2" href="#projects"><span data-t="c.work">Our projects</span><b class="af">&#8594;</b></a><button class="hx-replay" type="button">&#8635;</button></div>
 </div>
 <div id="curtain" aria-hidden="true"><div class="half t"><span class="line"></span></div><div class="half b"><span class="line"></span></div></div>
 
 <script src="./js/gsap.min.js"></script>
+<script>
+// every step on the site gets its own entry in the browser's history, so Back returns to the previous screen
+window.__nav = { q: 0 };
+// steps the site takes by itself (opening a shared link, replaying Back) replace entries instead of adding them
+__nav.quiet = function (fn) { __nav.q++; try { fn(); } finally { __nav.q--; } };
+__nav.later = function (fn, ms) { setTimeout(function () { __nav.quiet(fn); }, ms); };
+__nav.cur = location.hash || '';
+try { history.replaceState({ h: __nav.cur }, ''); } catch (e) {}
+window.__setURL = function (u) {
+  var target = u && u.charAt(0) === '#' ? u : '';
+  if (target === __nav.cur) return;
+  __nav.cur = target;
+  var url = target || (location.pathname + location.search), st = { h: target };
+  var how = __nav.q > 0 ? 'replaceState' : 'pushState';
+  try { history[how](st, '', url); }
+  catch (e) { try { history[how](st, ''); } catch (e2) {} }   // where the address cannot change (some previews), keep the step anyway
+};
+</script>
+
 <script>
 {
 const CARDS = __CARDS__;
@@ -667,7 +713,7 @@ document.querySelectorAll('.ab').forEach(el => { el.textContent = AB; });
 document.querySelectorAll('nav .arw').forEach(el => { el.textContent = AF; });
 document.getElementById('ball').dataset.v = t('view');
 (() => {
-  const box = document.getElementById('langs');
+  const box = document.getElementById('langs'), reduceL = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const names = { en: 'English', he: '\u05e2\u05d1\u05e8\u05d9\u05ea', ar: '\u0627\u0644\u0639\u0631\u0628\u064a\u0629', ru: '\u0420\u0443\u0441\u0441\u043a\u0438\u0439' };
   const short = { en: 'EN', he: '\u05e2\u05d1', ar: '\u0639\u0631', ru: 'RU' };
   // small round flags, drawn here so nothing has to load
@@ -688,8 +734,14 @@ document.getElementById('ball').dataset.v = t('view');
   box.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a) return; e.preventDefault();
     const l = a.dataset.lang; if (l === window.LANG) return;
-    try { localStorage.setItem('al-lang', l); sessionStorage.setItem('al-skip', '1'); } catch (err) {}
-    location.href = PAGES[l] + location.hash;
+    try { localStorage.setItem('al-lang', l); sessionStorage.setItem('al-skip', '1'); sessionStorage.setItem('al-lswap', '1'); } catch (err) {}
+    setOpen(false);
+    // the page dissolves into white, the other language comes up out of the same white
+    const go = () => { location.href = PAGES[l] + location.hash; };
+    if (reduceL) return go();
+    const w = document.createElement('div'); w.className = 'lswap-veil'; document.body.appendChild(w);
+    requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('on')));
+    setTimeout(go, 380);
   });
 })();
 // how many projects, in each language's own grammar
@@ -977,7 +1029,7 @@ const contact = (() => {
     list.addEventListener('pointerleave', () => { list.classList.remove('hot'); rows.forEach(r => r.classList.remove('on')); });
   }
   // on a wide screen: Raed and Haron beside the list, the people you are about to talk to
-  const cd = document.getElementById('cdock'), CDOCK = matchMedia('(min-width: 900px) and (hover: hover)').matches;
+  const cd = document.getElementById('cdock'), CDOCK = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches;
   function placeC() {
     if (!CDOCK) return;
     const r = list.getBoundingClientRect(); if (!r.height) return;
@@ -1102,6 +1154,13 @@ const services = (() => {
   }
   sec.addEventListener('scroll', onScroll, { passive: true });
   setStep(0, true);
+  const topLabel = sec.querySelector('.sv-top .label'), topH = sec.querySelector('.sv-top h2');
+  let split = null;
+  function splitTitle() {
+    if (split) return split;
+    topH.innerHTML = topH.textContent.trim().split(/\s+/).map(w => `<span class="w"><span>${w}</span></span>`).join(' ');
+    return (split = [...topH.querySelectorAll('.w>span')]);
+  }
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('seen')), { root: sec, threshold: 0.15 });
   sec.querySelectorAll('.rv').forEach(el => io.observe(el));
   return {
@@ -1111,10 +1170,14 @@ const services = (() => {
         sec.querySelectorAll('.rv').forEach(el => el.classList.remove('seen'));
         open = -1; accs.forEach(a => { a.classList.remove('on'); gsap.set(a.querySelector('.acc-b'), { height: 0 }); });
         step = -1; setStep(0, true); onScroll();
-        requestAnimationFrame(() => sec.querySelectorAll('.sv-top .rv').forEach((el, k) => setTimeout(() => el.classList.add('seen'), k * 100)));
         sign(0.6);
       }, at);
-      tl.fromTo(accs, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.07, ease: 'expo.out' }, at + 0.35);
+      // the title rises word by word out of its own line, like the names on the other pages
+      const words = splitTitle();
+      tl.set(words, { yPercent: 115 }, 0)
+        .fromTo(topLabel, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power2.out' }, at + 0.05)
+        .to(words, { yPercent: 0, duration: 1.25, stagger: 0.035, ease: 'expo.out' }, at + 0.12);
+      tl.fromTo(accs, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.07, ease: 'expo.out' }, at + 0.45);
     },
     leave(tl) {
       tl.to(sec, { autoAlpha: 0, duration: 0.5, ease: 'power1.out' }, 0)
@@ -1136,7 +1199,8 @@ const work = (() => {
   const ov = $('project'), body = ov.querySelector('.pbody');
   const name = document.querySelector('.name .wrap'), root = document.documentElement;
   // on a wide screen with a pointer: a picture beside the list, showing the kind of work under the pointer
-  const dock = $('pdock'), DOCK = matchMedia('(min-width: 900px) and (hover: hover)').matches;
+  const dock = $('pdock'), DOCKQ = matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)'); let DOCK = DOCKQ.matches;
+  DOCKQ.addEventListener && DOCKQ.addEventListener('change', e => { DOCK = e.matches; if (DOCK && mode === 'index') placeDock(); });
   const dk = { a: dock.children[0], b: dock.children[1], tok: 0, z: 1, cat: null, k: 0, timer: 0 };
   function dockSwap(src, instant) {
     const img = dk.b, tok = ++dk.tok;
@@ -1152,7 +1216,7 @@ const work = (() => {
   }
   const pad2 = n => String(n).padStart(2, '0');
   const mod = (a, n) => ((a % n) + n) % n;
-  const hover = matchMedia('(hover: hover)').matches;
+  const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const shots = p => p.imgs.filter(g => !g.before);
   let mode = null;            // null (not on Projects), 'index', 'cat'
   let curCat = null;
@@ -1176,18 +1240,27 @@ const work = (() => {
     clearInterval(dk.timer);
     dk.timer = setInterval(() => { const p = pools[dk.cat]; if (p && view === 'projects' && mode === 'index') dockSwap(p[++dk.k % p.length]); }, 1700);
   }
-  function placeDock() {
-    if (!DOCK) return;
-    const r = list.getBoundingClientRect(); if (!r.height) return;
+  // the picture's size and place beside one row (or beside all rows, before any is hovered)
+  function dockBox(row) {
+    const r = list.getBoundingClientRect(); if (!r.height) return null;
     let edge = RTL ? 1e9 : 0;
-    rows.forEach(a => { const rg = document.createRange(); rg.selectNodeContents(a.querySelector('.cn')); const n = rg.getBoundingClientRect(); edge = RTL ? Math.min(edge, n.left) : Math.max(edge, n.right); });
-    const gap = Math.max(110, innerWidth * 0.085);             // room for the counts at the end of the rows
-    let w = Math.min(innerWidth * 0.3, 520), h = Math.min(r.height * 0.8, w * 0.75); w = h / 0.75;
-    let x = RTL ? r.left + gap : r.right - gap - w;
-    if (!RTL && x < edge + 48) { w = r.right - gap - edge - 48; h = w * 0.75; x = r.right - gap - w; }
-    if (RTL && x + w > edge - 48) { w = edge - 48 - r.left - gap; h = w * 0.75; }
-    dock.style.display = w < 200 ? 'none' : '';
-    Object.assign(dock.style, { left: x + 'px', top: (r.top + (r.height - h) / 2) + 'px', width: w + 'px', height: h + 'px' });
+    (row ? [row] : rows).forEach(a => { const rg = document.createRange(); rg.selectNodeContents(a.querySelector('.cn')); const n = rg.getBoundingClientRect(); edge = RTL ? Math.min(edge, n.left) : Math.max(edge, n.right); });
+    let w = Math.min(innerWidth * 0.3, 520);
+    for (const gap of [Math.max(110, innerWidth * 0.085), 28]) {   // leave room for the counts if possible
+      const room = RTL ? edge - 48 - (r.left + gap) : (r.right - gap) - (edge + 48);
+      const ww = Math.min(w, room, (r.height * 0.8) / 0.75);
+      if (ww >= 190) { const h = ww * 0.75; return { x: RTL ? r.left + gap : r.right - gap - ww, w: ww, h, r }; }
+    }
+    return null;
+  }
+  function placeDock(row) {
+    if (!DOCK) return;
+    const b = dockBox(row) || dockBox(null);
+    if (!b) { dock.style.display = 'none'; return; }
+    dock.style.display = '';
+    const top = row ? (() => { const rr = row.getBoundingClientRect(); return Math.max(b.r.top, Math.min(b.r.bottom - b.h, rr.top + rr.height / 2 - b.h / 2)); })() : b.r.top + (b.r.height - b.h) / 2;
+    if (!row || !dock.style.width) { Object.assign(dock.style, { left: b.x + 'px', top: top + 'px', width: b.w + 'px', height: b.h + 'px' }); return; }
+    gsap.to(dock, { left: b.x, top, width: b.w, height: b.h, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
   }
   addEventListener('resize', () => { if (mode === 'index') { gsap.set(name, { y: nameY() }); placeDock(); } if (mode === 'cat') field.layout(); });
 
@@ -1222,11 +1295,10 @@ const work = (() => {
     list.classList.add('hot'); rows.forEach(r => r.classList.toggle('on', r === a));
     if (DOCK) {
       // the picture stands beside the row under the pointer (right of it, or left in Hebrew and Arabic)
-      if (!dock.style.width) placeDock();
-      const lr = list.getBoundingClientRect(), rr = a.getBoundingClientRect(), h = dock.offsetHeight;
-      const top = Math.max(lr.top, Math.min(lr.bottom - h, rr.top + rr.height / 2 - h / 2));
-      gsap.to(dock, { top, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
-      dockCat(id); return;
+      placeDock(a);
+      if (!dk.shown) { dk.shown = true; dockCat(id, true); gsap.fromTo(dock, { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'power3.out', overwrite: 'auto' }); }
+      else dockCat(id);
+      return;
     }
     const nr = a.querySelector('.cn').getBoundingClientRect(); fl.edge = RTL ? nr.left - 18 : nr.right + 18; fl.rowY = nr.top + nr.height / 2;
     if (fl.cat === id) return;
@@ -1243,13 +1315,13 @@ const work = (() => {
   }
   function leaveList() {
     list.classList.remove('hot'); rows.forEach(r => r.classList.remove('on'));
-    if (DOCK) return;
+    if (DOCK) { if (dk.shown) { dk.shown = false; gsap.to(dock, { autoAlpha: 0, duration: 0.4, ease: 'power2.out', overwrite: 'auto' }); } return; }
     clearInterval(fl.timer); fl.cat = null;
     gsap.to(floatEl, { autoAlpha: 0, scale: 0.8, duration: 0.4, ease: 'power2.in', onComplete: () => { fl.on = false; } });
   }
   addEventListener('pointermove', e => { fl.mx = e.clientX; fl.my = e.clientY; }, { passive: true });
   if (hover) {
-    rows.forEach(a => a.addEventListener('pointerenter', () => { if (mode === 'index') enterRow(a); }));
+    rows.forEach(a => a.addEventListener('pointerenter', e => { if (mode === 'index' && e.pointerType === 'mouse') enterRow(a); }));
     list.addEventListener('pointerleave', leaveList);
   }
   rows.forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (mode === 'index') openCat(a.dataset.cat); }));
@@ -1275,7 +1347,7 @@ const work = (() => {
   function listIn(tl, at) {
     list.classList.remove('off'); mode = 'index'; curCat = null;
     const y = nameY();
-    if (DOCK) { placeDock(); requestAnimationFrame(placeDock); tl.add(placeDock, at + 0.05); dockCat(dk.cat || C[0].id, true); tl.fromTo(dock, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'expo.out' }, at + 0.5); }
+    if (DOCK) { placeDock(); requestAnimationFrame(() => placeDock()); tl.add(placeDock, at + 0.05); gsap.set(dock, { autoAlpha: 0 }); dk.shown = false; }   // the picture waits until the pointer is on a row
     tl.to(name, { y, autoAlpha: 1, duration: 1.15, ease: 'expo.inOut' }, at)
       .fromTo(lines, { scaleX: 0, autoAlpha: 1 }, { scaleX: 1, duration: 1.4, stagger: 0.06, ease: 'expo.out' }, at + 0.35)
       .fromTo(rows, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, stagger: 0.07, ease: 'expo.out' }, at + 0.42)
@@ -1291,70 +1363,180 @@ const work = (() => {
 
   /* ── one kind of work: its projects stand on a ring around you and turn past you ── */
   const field = (() => {
-    let items = [], on = false, off = 0, v = 0, dir = 1, s = 1, hot = null, STR = 1500, last = 0;
-    const BASE2 = reduce ? 0 : 30;
-    // big photographs, a few smaller ones between them, so the work can really be seen
-    const cols = () => innerWidth < 700
-      ? [{ x: 4, w: 74, d: 1, o: 0 }, { x: 22, w: 74, d: 1, o: 0.5 }]
-      : [{ x: 2, w: 34, d: 0.9, o: 0 }, { x: 37.5, w: 23, d: 1.14, o: 0.38 }, { x: 62, w: 36, d: 1.0, o: 0.16 }];
+    /* every kind of work is shown the same way: you stand inside an egg-shaped room, and the photographs
+       run along its inner wall, bent around you. The far wall is the middle of the screen; the photographs
+       come quickly from the right, pass in front of you and leave on the left. Each photograph is cut into
+       thin vertical strips, and each strip stands on the curve, so the photograph itself looks curved. */
+    let items = [], on = false, off = 0, v = 0, dir = 1, s = 1, hot = null, last = 0, G = {}, paused = false;
+    const st = { ent: 1, lv: 0 };
+    const D = 180 / Math.PI, TM = 80 / D;                   // the wall is used from -80° to +80°
+    function geo() {
+      const W = innerWidth, H = innerHeight, m = W < 700;
+      G = m ? { W, H, m, P: W * 1.5, a: W * 0.7, b: W * 1.75, cw: W * 0.84, S: 8, yc: H * 0.58 }
+            : { W, H, m, P: W * 0.75, a: W * 0.62, b: W * 1.3, cw: Math.min(W * 0.48, 980), S: 12, yc: H * 0.6 };
+      // arc length along the wall, so the photographs keep their width wherever they are
+      const N = 400; G.lut = new Float32Array(N + 1); G.N = N; let acc = 0, px = null, pz = null;
+      for (let i = 0; i <= N; i++) {
+        const t = -TM + 2 * TM * i / N, x = G.a * Math.sin(t), z = -G.b * Math.cos(t);
+        if (px !== null) acc += Math.hypot(x - px, z - pz);
+        G.lut[i] = acc; px = x; pz = z;
+      }
+      G.L = acc; G.pitch = G.cw * 1.07;
+      G.speed = G.pitch / (m ? 3.2 : 2.6);                    // a photograph every few seconds
+      fieldEl.style.perspective = G.P.toFixed(0) + 'px';
+      fieldEl.style.perspectiveOrigin = `50% ${(G.yc / H * 100).toFixed(2)}%`;
+    }
+    function thetaAt(sv) {                                    // arc length → angle on the wall
+      const lut = G.lut, N = G.N;
+      let lo = 0, hi = N;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (lut[mid] < sv) lo = mid; else hi = mid; }
+      const f = (sv - lut[lo]) / ((lut[hi] - lut[lo]) || 1);
+      return -TM + 2 * TM * (lo + f) / N;
+    }
     function build(cat) {
+      geo();
       const ps = cat.ids.map(id => byId[id]);
-      const total = Math.max(ps.length, innerWidth < 700 ? 6 : 9);
+      const total = Math.max(ps.length, Math.ceil((G.L + G.pitch * 1.5) / G.pitch));
       fieldEl.innerHTML = ''; items = [];
       for (let k = 0; k < total; k++) {
-        // every project once, then more photographs of the same projects until the field is full
+        // every project once, then more photographs of the same projects until the wall is full
         const p = ps[k % ps.length], sh = shots(p), g = sh[Math.floor(k / ps.length) % sh.length];
         const el = document.createElement('a');
         el.className = 'fc'; el.href = '#projects/' + p.id; el.dataset.id = p.id; el.draggable = false;
-        if (k >= ps.length) { el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1; }
-        el.innerHTML = `<span class="fin"><span class="fi"><img src="${g.s}" alt="${k < ps.length ? p.title : ''}" width="${g.w}" height="${g.h}" draggable="false" decoding="async"></span><span class="cap"><b>${p.title}</b><i>${p.place}</i></span></span>`;
+        if (k >= ps.length) { el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1; } else el.setAttribute('aria-label', `${p.title.replace(/<[^>]+>/g, '')} · ${p.place}`);
+        let html = '';
+        for (let j = 0; j < G.S; j++) html += `<i class="st"></i>`;
+        html += `<span class="fcap"><b>${p.title}</b><i>${p.place}</i></span>`;
+        el.innerHTML = html;
         fieldEl.appendChild(el);
-        items.push({ el, fin: el.firstElementChild, ar: g.h / g.w });
+        const strips = [...el.querySelectorAll('.st')];
+        strips.forEach(x => { x.style.backgroundImage = `url("${g.s}")`; });
+        items.push({ el, strips, cap: el.querySelector('.fcap'), ar: g.h / g.w, k, src: g.f || g.s, thumb: g.s });
       }
       off = 0; v = 0; dir = 1; layout();
     }
     function layout() {
-      const cs = cols(), nc = cs.length, per = Array(nc).fill(0);
-      items.forEach((_, k) => per[k % nc]++);
-      STR = Math.max(innerHeight * 2.15, 1500);
-      items.forEach((it, k) => {
-        const c = cs[k % nc], j = Math.floor(k / nc);
-        it.w = c.w / 100 * innerWidth; it.h = it.w * it.ar + 34; it.d = c.d;
-        it.yf = mod(j / per[k % nc] + c.o, 1);
-        const lx = c.x / 100 * innerWidth; it.el.style.left = (RTL ? innerWidth - lx - it.w : lx).toFixed(1) + 'px'; it.el.style.width = it.w.toFixed(1) + 'px';
+      geo();
+      G.Lt = Math.max(items.length * G.pitch, G.L + G.pitch);
+      items.forEach(it => {
+        it.w = G.cw; it.h = G.cw * it.ar; const ws = G.cw / G.S;
+        it.strips.forEach((x, j) => {
+          x.style.width = (ws + 1.2).toFixed(1) + 'px'; x.style.height = it.h.toFixed(1) + 'px';
+          x.style.backgroundSize = `${G.cw.toFixed(1)}px ${it.h.toFixed(1)}px`;
+          x.style.backgroundPosition = `${(-j * ws).toFixed(1)}px 0`;
+        });
+        it.cap.style.width = G.cw.toFixed(1) + 'px';
       });
       place();
     }
+    // one point on the wall: where it is, and how a flat piece standing there must turn to follow the curve
+    function at(sv) {
+      const t = thetaAt(sv), x = G.a * Math.sin(t), z = -G.b * Math.cos(t);
+      return { t, x, z, r: Math.atan2(-G.b * Math.sin(t), G.a * Math.cos(t)) * D, op: Math.max(0, Math.min(1, (80 - Math.abs(t * D)) / 12)) };
+    }
     function place() {
-      items.forEach(it => { it.el.style.transform = `translate3d(0,${(mod(it.yf * STR + off * it.d, STR) - it.h).toFixed(1)}px,0)`; });
+      const ws = G.cw / G.S, shift = (1 - st.ent) * G.L * 0.9 - st.lv * G.L;
+      items.forEach(it => {
+        const sc = mod(it.k * G.pitch - off, G.Lt) + shift;      // the photograph's centre, measured along the wall
+        it.sc = sc;
+        it.strips.forEach((x, j) => {
+          const sv = sc - G.cw / 2 + (j + 0.5) * ws;
+          if (sv < 0 || sv > G.L) { x.style.visibility = 'hidden'; return; }
+          const q = at(sv);
+          x.style.visibility = '';
+          x.style.opacity = q.op.toFixed(3);
+          x.style.transform = `translate3d(${(G.W / 2 + q.x - ws / 2).toFixed(1)}px,${(G.yc - it.h / 2).toFixed(1)}px,${(G.P + q.z).toFixed(1)}px) rotateY(${q.r.toFixed(2)}deg)`;
+        });
+        if (sc < 0 || sc > G.L) { it.cap.style.visibility = 'hidden'; return; }
+        const q = at(sc);
+        it.cap.style.visibility = '';
+        it.cap.style.opacity = q.op.toFixed(3);
+        it.cap.style.transform = `translate3d(${(G.W / 2 + q.x - G.cw / 2).toFixed(1)}px,${(G.yc + it.h / 2 + 14).toFixed(1)}px,${(G.P + q.z).toFixed(1)}px) rotateY(${q.r.toFixed(2)}deg)`;
+      });
     }
     function frame(t) {
       if (!on) return;
       const dt = Math.min(0.05, last ? (t - last) / 1000 : 0); last = t;
       s += ((hot ? 0.1 : 1) - s) * Math.min(1, dt * 4);
-      v *= Math.pow(0.06, dt);
-      off += (BASE2 * dir * s + v) * dt;
+      v *= Math.pow(0.04, dt);
+      if (!paused) off += ((reduce ? 0 : G.speed) * dir * s + v) * dt;
       place(); requestAnimationFrame(frame);
     }
-    function steer(dy) { if (Math.abs(dy) < 0.5) return; dir = dy > 0 ? -1 : 1; v = Math.max(-2600, Math.min(2600, v - dy * 0.9)); }
-    sec.addEventListener('wheel', e => { if (mode !== 'cat') return; e.preventDefault(); steer(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY); }, { passive: false });
-    let ty = null;
-    sec.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
-    sec.addEventListener('touchmove', e => { if (ty === null || mode !== 'cat') return; const y = e.touches[0].clientY; steer((ty - y) * 2.2); ty = y; }, { passive: true });
+    /* a photograph unbends from the wall into the project page, and bends back when you return:
+       the same strips are copied to a layer above the page, and each strip moves from its place on the curve
+       to its place in the flat photograph (or back), turning straight as it goes */
+    function poseCurved(it, j) {
+      const ws = G.cw / G.S, sv = it.sc - G.cw / 2 + (j + 0.5) * ws;
+      if (sv < 0 || sv > G.L) return null;
+      const q = at(sv);
+      return { x: G.W / 2 + q.x - ws / 2, y: G.yc - it.h / 2, z: G.P + q.z, r: q.r, w: ws + 1.2, h: it.h, bw: G.cw, bh: it.h, bx: -j * ws, op: q.op };
+    }
+    function poseFlat(rc, j) {
+      const w = rc.width / G.S;
+      return { x: rc.left + j * w, y: rc.top, z: 0, r: 0, w: w + 1, h: rc.height, bw: rc.width, bh: rc.height, bx: -j * w, op: 1 };
+    }
+    const mix = (a, b, k) => { const o = {}; for (const n in a) o[n] = a[n] + (b[n] - a[n]) * k; return o; };
+    function morph(it, rc, k0, k1, dur, onDone) {
+      const layer = document.createElement('div');
+      layer.className = 'fly3d';
+      layer.style.perspective = fieldEl.style.perspective; layer.style.perspectiveOrigin = fieldEl.style.perspectiveOrigin;
+      const clones = it.strips.map(x => { const c = document.createElement('i'); c.className = 'st'; c.style.backgroundImage = x.style.backgroundImage; layer.appendChild(c); return c; });
+      document.body.appendChild(layer);
+      it.el.style.visibility = 'hidden';
+      const o = { k: k0 };
+      const draw = () => clones.forEach((c, j) => {
+        const f = poseFlat(rc, j), a = poseCurved(it, j) || { ...f, op: 0 };
+        const p = mix(a, f, o.k);
+        c.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,${p.z.toFixed(1)}px) rotateY(${p.r.toFixed(2)}deg)`;
+        c.style.width = p.w.toFixed(1) + 'px'; c.style.height = p.h.toFixed(1) + 'px';
+        c.style.backgroundSize = `${p.bw.toFixed(1)}px ${p.bh.toFixed(1)}px`; c.style.backgroundPosition = `${p.bx.toFixed(1)}px 0`;
+        c.style.opacity = p.op.toFixed(3);
+      });
+      draw();
+      gsap.to(o, { k: k1, duration: dur, ease: 'power3.inOut', onUpdate: draw, onComplete: () => onDone(layer) });
+    }
+    // back from a project: its photograph finds its place on the wall again
+    function returnTo(id, rc) {
+      let best = null, bd = 1e9;
+      items.forEach(it => { if (it.el.dataset.id !== id || it.sc < G.cw * 0.3 || it.sc > G.L - G.cw * 0.3) return; const d = Math.abs(it.sc - G.L / 2); if (d < bd) { bd = d; best = it; } });
+      if (!best || !rc || rc.width < 10) return false;
+      // the wall keeps turning: the photograph flies back to where its place is now
+      morph(best, rc, 1, 0, 0.8, layer => { best.el.style.visibility = ''; layer.remove(); });
+      return true;
+    }
+    // the wheel, or a swipe, runs the wall faster, either way
+    function steer(d) { if (Math.abs(d) < 0.5) return; dir = d > 0 ? 1 : -1; v = Math.max(-G.pitch * 6, Math.min(G.pitch * 6, v + d * G.pitch * 0.012)); }
+    sec.addEventListener('wheel', e => { if (mode !== 'cat') return; e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; steer(e.deltaMode === 1 ? d * 32 : d); }, { passive: false });
+    let tp = null;
+    sec.addEventListener('touchstart', e => { tp = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+    sec.addEventListener('touchmove', e => {
+      if (!tp || mode !== 'cat') return;
+      const x = e.touches[0].clientX, y = e.touches[0].clientY, dx = tp[0] - x, dy = tp[1] - y;
+      steer((Math.abs(dx) > Math.abs(dy) ? dx : dy) * 2.4); tp = [x, y];
+    }, { passive: true });
     fieldEl.addEventListener('pointerover', e => { hot = e.target.closest('.fc'); });
     fieldEl.addEventListener('pointerout', e => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.fc')) hot = null; });
-    fieldEl.addEventListener('click', e => { const a = e.target.closest('.fc'); if (!a) return; e.preventDefault(); open(a.dataset.id, a.querySelector('img')); });
+    fieldEl.addEventListener('click', e => {
+      const a = e.target.closest('.fc'); if (!a) return; e.preventDefault();
+      const it = items.find(i => i.el === a); if (!it) return;
+      // the photograph grows from where its strips stand now into the project page
+      let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
+      it.strips.forEach(x => { if (x.style.visibility === 'hidden') return; const q = x.getBoundingClientRect(); l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); });
+      const rect = r > l ? { left: l, top: t, width: r - l, height: b - t } : null;
+      open(a.dataset.id, rect ? { src: it.thumb, currentSrc: it.thumb, _rect: rect,
+        morph: (rc, done) => { morph(it, rc, 0, 1, 0.8, layer => done(() => gsap.to(layer, { autoAlpha: 0, duration: 0.3, onComplete: () => { layer.remove(); it.el.style.visibility = ''; } }))); } } : null);
+    });
     return {
-      layout,
-      enter(cat, tl, at) {
+      layout, returnTo,
+      enter(cat, tl, at0) {
         build(cat);
-        gsap.set(items.map(i => i.fin), { y: () => -innerHeight * (0.7 + Math.random() * 0.5), autoAlpha: 0 });
+        st.ent = 0; st.lv = 0; place();
         if (!on) { on = true; last = 0; requestAnimationFrame(frame); }
-        tl.to(items.map(i => i.fin), { y: 0, autoAlpha: 1, duration: 1.8, stagger: { each: 0.07, from: 'random' }, ease: 'expo.out' }, at);
+        tl.to(st, { ent: 1, duration: 1.6, ease: 'expo.out' }, at0);       // the wall runs in quickly from the right
       },
       leave(tl) {
-        tl.to(items.map(i => i.fin), { y: () => innerHeight * (0.6 + Math.random() * 0.4), autoAlpha: 0, duration: 0.8, stagger: { each: 0.03, from: 'random' }, ease: 'power3.in' }, 0)
-          .add(() => { on = false; hot = null; fieldEl.innerHTML = ''; items = []; }, 1.05);
+        tl.to(st, { lv: 1, duration: 0.85, ease: 'power3.in' }, 0)          // ... and runs out to the left
+          .add(() => { on = false; hot = null; paused = false; fieldEl.innerHTML = ''; items = []; st.lv = 0; }, 0.95);
       },
     };
   })();
@@ -1369,7 +1551,7 @@ const work = (() => {
     const tl = tlIn || gsap.timeline();
     if (mode === 'index') listOut(tl, from);
     mode = 'cat'; curCat = c; setTitle(c);
-    try { history.replaceState(null, '', '#projects/' + id); } catch (e) {}
+    __setURL('#projects/' + id);
     tl.to(name, { y: '-=60', autoAlpha: 0, duration: 0.6, ease: 'power3.in' }, at)
       .set([ctitle, cbar], { visibility: 'visible' }, at + 0.45)
       .fromTo(cname, { yPercent: 110 }, { yPercent: 0, duration: 1.2, ease: 'expo.out' }, at + 0.55)
@@ -1386,7 +1568,7 @@ const work = (() => {
     tl.to(cname, { yPercent: -110, duration: 0.6, ease: 'power3.in' }, 0)
       .to([cmeta, cbar, '#hint'], { autoAlpha: 0, duration: 0.4 }, 0)
       .set([ctitle, cbar], { visibility: 'hidden' }, 0.65);
-    try { history.replaceState(null, '', '#projects'); } catch (e) {}
+    __setURL('#projects');
     listIn(tl, 0.45);
   }
   $('cback').addEventListener('click', e => { e.preventDefault(); backToList(); });
@@ -1409,7 +1591,7 @@ const work = (() => {
       <div class="ptop up"><a class="pback" href="#projects/${cat.id}"><span>${AB}</span>${cat.name}</a><span class="crumb">${pad2(idx + 1)} / ${pad2(cat.ids.length)}</span></div>
       <h1 class="up">${p.title}</h1>
       <p class="pm up">${[p.place, cat.name].filter(Boolean).join(' &nbsp;·&nbsp; ')}</p>
-      <figure class="hero"><img src="${hero.f}" alt="${p.title}" width="${hero.w}" height="${hero.h}" decoding="async"></figure>
+      <figure class="hero"><img src="${hero.f}" alt="${p.title}" width="${hero.w}" height="${hero.h}" style="--ar:${(hero.w / hero.h).toFixed(4)}" decoding="async"></figure>
       <div class="two rv2"><span class="label">${t('p.project')}</span><p>${p.text}</p></div>
       ${rest.length ? `<div class="gal">${rest.map((g, k) => fig(g, cls[k])).join('')}</div>` : ''}
       ${before.length ? `<div class="two before rv2"><span class="label">${t('p.before')}</span><div>${before.map(g => `<figure><img src="${g.f}" alt="${t('p.beforealt')}" width="${g.w}" height="${g.h}" loading="lazy"></figure>`).join('')}</div></div>` : ''}
@@ -1423,15 +1605,20 @@ const work = (() => {
     cur = id; gsap.killTweensOf([ov, body]); gsap.set(body, { clearProps: 'all' });
     render(p, fromImg && (fromImg.currentSrc || fromImg.src));
     ov.scrollTop = 0; ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); root.classList.add('reading');
-    try { history.replaceState(null, '', '#projects/' + id); } catch (e) {}
+    __setURL('#projects/' + id);
     const fig = body.querySelector('.hero'), img = fig.firstElementChild, ups = body.querySelectorAll('.up');
     const tl = gsap.timeline();
     if (!was) tl.fromTo(ov, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, ease: 'power2.out' }, 0);
-    tl.fromTo(ups, { y: 44, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2, stagger: 0.07, ease: 'expo.out' }, 0.3);
+    tl.fromTo(ups, { y: 44, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.0, stagger: 0.06, ease: 'expo.out' }, 0.2);
     sign(0.9);
-    if (fromImg && !reduce) {
+    if (fromImg && fromImg.morph && !reduce) {
+      // the curved photograph straightens gently while it grows into the page's first photograph
+      gsap.set(fig, { autoAlpha: 0 });
+      const ready = (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
+      fromImg.morph(img.getBoundingClientRect(), fade => ready.then(() => { gsap.set(fig, { autoAlpha: 1 }); fade(); }));
+    } else if (fromImg && !reduce) {
       // the photograph you clicked grows into the page's first photograph
-      const a = fromImg._rect || fromImg.getBoundingClientRect(), b = fig.getBoundingClientRect();
+      const a = fromImg._rect || fromImg.getBoundingClientRect(), b = img.getBoundingClientRect();   // the whole photograph, never cropped
       const fly = document.createElement('img');
       fly.className = 'flier'; fly.src = fromImg.currentSrc || fromImg.src; fly.alt = '';
       Object.assign(fly.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
@@ -1445,12 +1632,18 @@ const work = (() => {
         .fromTo(img, { scale: 1.2 }, { scale: 1, duration: 1.8, ease: 'power3.out' }, 0.35);
     }
   }
-  function close(quick) {
-    if (!cur) return; cur = null;
-    try { history.replaceState(null, '', curCat ? '#projects/' + curCat.id : '#projects'); } catch (e) {}
+  function close(quick, keepUrl) {
+    if (!cur) return;
+    const was = cur; cur = null;
+    if (!quick && !reduce && mode === 'cat') {
+      const fig = body.querySelector('.hero'), img = fig && fig.firstElementChild;
+      const rc = img && img.getBoundingClientRect();
+      if (rc && rc.bottom > 0 && rc.top < innerHeight && field.returnTo(was, rc)) gsap.set(fig, { autoAlpha: 0 });
+    }
+    if (!keepUrl) __setURL(curCat ? '#projects/' + curCat.id : '#projects');
     ov.setAttribute('aria-hidden', 'true');
     if (view === 'projects') root.classList.remove('reading');
-    gsap.to(ov, { autoAlpha: 0, duration: quick ? 0.3 : 0.55, ease: 'power2.inOut', onComplete: () => {
+    gsap.to(ov, { autoAlpha: 0, duration: quick ? 0.3 : 0.4, ease: 'power2.inOut', onComplete: () => {
       ov.classList.remove('open'); body.innerHTML = ''; gsap.set(ov, { clearProps: 'opacity,visibility' });
     } });
   }
@@ -1469,10 +1662,10 @@ const work = (() => {
       gsap.set([ctitle, cbar], { visibility: 'hidden' });
       listIn(tl, at);
       tl.add(() => root.classList.remove('reading'), at + 0.3);
-      try { history.replaceState(null, '', '#projects'); } catch (e) {}
+      __setURL('#projects');
     },
     leave(tl) {                           // leaving Projects for another page
-      close(true);
+      close(true, true);
       if (mode === 'index') listOut(tl, 0);
       if (mode === 'cat') { field.leave(tl); tl.to([ctitle, cbar, '#hint'], { autoAlpha: 0, duration: 0.4 }, 0); }
       mode = null; curCat = null;
@@ -1482,7 +1675,8 @@ const work = (() => {
       }, 0.9);
     },
     back() { if (cur) close(); else backToList(); },
-    openCat, open, close,
+    openCat, open, close, backToList,
+    get catId() { return curCat ? curCat.id : null; },
     catOfProject: id => byId[id] && byId[id].cat,
   };
 })();
@@ -1638,11 +1832,11 @@ const work = (() => {
       if (v === 'contact') { const d = document.getElementById('cdock'); return shown(d) ? d : null; }
       return null;
     }
-    const hasPic = (v, arriving) => v === 'home' ? C : !!picEl(v, arriving);
+    const hasPic = (v, arriving) => v === 'home' ? C && !!(window.__heroStill && window.__heroStill()) : !!picEl(v, arriving);
     const imgOf = el => el && (el.querySelector('img.cur') || el.querySelector('img'));
     const full = () => ({ left: 0, top: 0, width: innerWidth, height: innerHeight, right: innerWidth, bottom: innerHeight });
     const picRect = (v, arriving) => {
-      if (v === 'home') return full();
+      if (v === 'home') return (window.__heroRect && window.__heroRect()) || full();
       const el = picEl(v, arriving); if (!el) return null;
       const r = el.getBoundingClientRect(), acc = arriving && el.closest('.acc'), dy = acc ? +gsap.getProperty(acc, 'y') || 0 : 0;
       return dy ? { left: r.left, top: r.top - dy, width: r.width, height: r.height, right: r.right, bottom: r.bottom - dy } : r;
@@ -1650,11 +1844,8 @@ const work = (() => {
     const picRad = (v, arriving) => { const el = v === 'home' ? null : picEl(v, arriving); return el ? parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 : 0; };
     function still(v, arriving) {               // the picture as it looks now
       if (v === 'home') {
-        const vid = window.__heroVideo && window.__heroVideo();
-        if (vid && vid.readyState >= 2 && vid.videoWidth) {
-          try { const c = document.createElement('canvas'); c.width = vid.videoWidth; c.height = vid.videoHeight; c.getContext('2d').drawImage(vid, 0, 0); return c; } catch (e) {}
-        }
-        const i = new Image(); i.src = (vid && vid.dataset.poster) || './img/c/01.jpg'; return i;
+        const h = window.__heroStill && window.__heroStill(); if (!h) return null;
+        const i = new Image(); i.src = h.src; i.style.objectPosition = h.pos; i.style.transform = h.tf; i.style.transformOrigin = h.to; return i;
       }
       const im = imgOf(picEl(v, arriving)); if (!im || !(im.currentSrc || im.src)) return null;
       const i = new Image(); i.src = im.currentSrc || im.src;
@@ -1709,7 +1900,7 @@ const work = (() => {
         }
       }
       // About → Home: no flight (only the other way round)
-      const noPic = from === 'about' || (from === 'projects' && to === 'home') || (from === 'home' && to === 'projects') || from === 'services' || to === 'services';
+      const noPic = from === 'about' || (from === 'projects' && to === 'home') || (from === 'home' && to === 'contact') || (from === 'home' && to === 'projects') || from === 'services' || to === 'services';
       if (!noPic && hasPic(from, false) && hasPic(to, true) && (from !== 'home' || houseOn())) {
         const el = from === 'home' ? null : picEl(from, false), r = picRect(from, false), img = still(from, false);
         if (img && onScreen(r) && (!el || seen(el))) {
@@ -1798,7 +1989,7 @@ const work = (() => {
       tl.add(() => window.__heroPause && window.__heroPause(), 0)
         .to('#house', v === 'projects' ? { autoAlpha: 0, scale: 1.04, duration: 1.1, ease: 'power1.inOut' } : { autoAlpha: 0, yPercent: -4, duration: 0.7, ease: 'power2.in' }, 0)
         .add(() => gsap.set('#house', { scale: 1 }), 1.2)
-        .add(() => root.classList.remove('hero-dark'), 0.45);
+        .add(() => root.classList.remove('hero-on'), 0.45);
     } else if (from === 'about') {
       pins.stop();
       tl.to(about, { autoAlpha: 0, duration: 0.5, ease: 'power1.out' }, 0)
@@ -1816,21 +2007,21 @@ const work = (() => {
 
     // what arrives
     if (v === 'home' && root.classList.contains('home-b')) {
-      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      __setURL(location.pathname + location.search);
       tl.to(name, { y: 0, autoAlpha: 1, duration: 1.0 }, 0.1)
         .add(() => root.classList.remove('reading'), 0.55)
         .to(['#tag', '#hint'], { autoAlpha: 1, duration: 0.6 }, 0.9)
         .to(cards.map(c => c.inner), { y: 0, scale: 1, autoAlpha: 1, duration: 1.3, stagger: { each: 0.04, from: 'random' }, ease: 'expo.out' }, 0.5);
       setCruise(1, 1.5, 1.2);
     } else if (v === 'home') {
-      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      __setURL(location.pathname + location.search);
       const qk = from === 'projects', t1 = qk ? 0.3 : 0.4;   // from Projects: the page fades out, the film fades in softly
       tl.to(name, { autoAlpha: 0, duration: 0.4 }, 0)
-        .add(() => { root.classList.remove('reading'); root.classList.add('hero-dark'); window.__heroPlay && window.__heroPlay(); }, t1)
+        .add(() => { root.classList.remove('reading'); root.classList.add('hero-on'); window.__heroPlay && window.__heroPlay(); }, t1)
         .fromTo('#house', { autoAlpha: 0, scale: 1, yPercent: S ? 0 : 3 }, { autoAlpha: 1, yPercent: 0, duration: 0.9, ease: 'power2.out' }, t1);
       if (qk) tl.to('#projects', { autoAlpha: 0, duration: 0.45, ease: 'power1.out' }, 0).add(() => gsap.set('#projects', { clearProps: 'opacity,visibility' }), 1.3);
     } else if (v === 'about') {
-      try { history.replaceState(null, '', '#about'); } catch (e) {}
+      __setURL('#about');
       const t0 = from === 'home' ? 0 : 0.45;
       tl.add(() => {
         about.scrollTop = 0; about.classList.add('open'); root.classList.add('reading'); about.setAttribute('aria-hidden', 'false');
@@ -1841,7 +2032,7 @@ const work = (() => {
         .fromTo(['#xsstage .xs-line', '#xsimg'], { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2, stagger: 0.12, ease: 'expo.out' }, t0 + 0.15)
         .add(() => { const r = rv[0].getBoundingClientRect(); if (r.top < innerHeight) rv[0].classList.add('seen'); }, t0 + 1.4);
     } else if (v === 'legal') {
-      try { history.replaceState(null, '', '#' + legalDoc); } catch (e) {}
+      __setURL('#' + legalDoc);
       const t0 = from === 'home' ? 0.3 : 0.4;
       tl.to(name, { autoAlpha: 0, duration: 0.4 }, 0)
         .add(() => { legalv.scrollTop = 0; legalv.classList.add('open'); legalv.setAttribute('aria-hidden', 'false'); root.classList.add('reading'); }, t0)
@@ -1850,12 +2041,12 @@ const work = (() => {
       // the name rises to the top; the five kinds of work appear under it
       work.enter(tl, from === 'home' ? 0.15 : 0.35);
     } else if (v === 'contact') {
-      try { history.replaceState(null, '', '#contact'); } catch (e) {}
+      __setURL('#contact');
       tl.add(() => root.classList.remove('reading'), 0.3);
-      contact.enter(tl, from === 'home' ? 0.15 : 0.35);
+      contact.enter(tl, from === 'home' ? 0.45 : 0.35);   // from Home: the film lifts away first, as for Services
     } else if (v === 'services') {
       // the name steps aside; the page is for reading
-      try { history.replaceState(null, '', '#services'); } catch (e) {}
+      __setURL('#services');
       tl.to(name, { y: '-=60', autoAlpha: 0, duration: 0.6, ease: 'power3.in' }, 0)
         .add(() => root.classList.add('reading'), 0.3);
       services.enter(tl, from === 'home' ? 0.45 : 0.4);
@@ -1863,38 +2054,88 @@ const work = (() => {
     // the heading and the picture of the page we left fly to their place here
     sx.run(S, tl, { home: from === 'projects' ? 0.3 : 0.45, projects: (from === 'home' ? 0.15 : 0.35) + 0.05, services: (from === 'home' ? 0.45 : 0.4) + 0.03, about: (from === 'home' ? 0 : 0.45) + 0.05, contact: (from === 'home' ? 0.15 : 0.35) + 0.27 }[v]);
   }
-  links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.view); }));
+  links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); const v = a.dataset.view; if (window.__menuOpen && __menuOpen()) __menuClose(() => go(v)); else go(v); }));
   document.querySelectorAll('[data-legal]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault(); const d = a.dataset.legal;
     if (view === 'legal') {             // from one document to the other: a soft cross-fade
       if (d === legalDoc) return;
       const box = legalv.querySelector('.lv-in');
-      gsap.to(box, { autoAlpha: 0, y: -16, duration: 0.3, ease: 'power1.in', onComplete: () => { showDoc(d); legalv.scrollTop = 0; try { history.replaceState(null, '', '#' + d); } catch (err) {} gsap.fromTo(box, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'expo.out' }); } });
+      gsap.to(box, { autoAlpha: 0, y: -16, duration: 0.3, ease: 'power1.in', onComplete: () => { showDoc(d); legalv.scrollTop = 0; __setURL('#' + d); gsap.fromTo(box, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'expo.out' }); } });
       return;
     }
     showDoc(d); go('legal');
   }));
   {
     const bg = document.getElementById('burger'), top = document.querySelector('.top');
-    const setM = o => { top.classList.toggle('menu-open', o); bg.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    // the phone menu opens and closes softly: the words rise in, then slide away before the next page comes
+    const nav = top.querySelector('nav'), mlinks = () => [...nav.querySelectorAll('a')], mlang = top.querySelector('.lang');
+    let mtl = null;
+    const setM = (o, then) => {
+      const isOpen = top.classList.contains('menu-open');
+      bg.setAttribute('aria-expanded', o ? 'true' : 'false');
+      mtl && mtl.kill();
+      if (o && !isOpen) {
+        top.classList.add('menu-open');
+        if (!window.gsap || reduce) return;
+        mtl = gsap.timeline()
+          .fromTo(nav, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power1.out' }, 0)
+          .fromTo(mlinks(), { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.05, ease: 'expo.out' }, 0.08)
+          .fromTo(mlang, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 0.3);
+        return;
+      }
+      if (!o && isOpen) {
+        const done = () => { top.classList.remove('menu-open'); window.gsap && gsap.set([nav, mlang, ...mlinks()], { clearProps: 'opacity,visibility,transform' }); };
+        if (!window.gsap || reduce) { done(); then && then(); return; }
+        mtl = gsap.timeline({ onComplete: done })
+          .to(mlinks(), { y: -18, autoAlpha: 0, duration: 0.35, stagger: 0.035, ease: 'power2.in' }, 0)
+          .to(mlang, { autoAlpha: 0, duration: 0.25 }, 0)
+          .add(() => { then && then(); }, 0.3)
+          .to(nav, { autoAlpha: 0, duration: 0.45, ease: 'power1.inOut' }, 0.3);
+        return;
+      }
+      then && then();
+    };
+    window.__menuClose = then => setM(false, then);
+    window.__menuOpen = () => top.classList.contains('menu-open');
     bg.addEventListener('click', () => setM(!top.classList.contains('menu-open')));
-    links.forEach(a => a.addEventListener('click', () => setM(false)));
-    document.querySelector('.logo').addEventListener('click', () => setM(false));
     addEventListener('keydown', e => { if (e.key === 'Escape') setM(false); });
   }
-  document.querySelector('.logo').addEventListener('click', e => { e.preventDefault(); go('home'); });
+  document.querySelector('.logo').addEventListener('click', e => { e.preventDefault(); if (window.__menuOpen && __menuOpen()) __menuClose(() => go('home')); else go('home'); });
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (view === 'projects' && work.mode !== 'index') work.back(); else go('home');
   });
+  // Back and Forward in the browser (or the mouse's back button) move between the screens of the site
+  addEventListener('popstate', e => {
+    if (window.__lbxBack && window.__lbxBack()) return;   // the photo viewer was open: Back only closes it
+    const h = e.state && typeof e.state.h === 'string' ? e.state.h : (location.hash || '');
+    __nav.cur = h;
+    __nav.quiet(() => onPop(h));
+  });
+  function onPop(h) {
+    const m = h.match(/^#(projects|about|services|contact|accessibility|privacy)(?:\/([a-z0-9]+))?$/);
+    const v = m ? m[1] : 'home', t = m && m[2];
+    if (v === 'accessibility' || v === 'privacy') { showDoc(v); if (view !== 'legal') go('legal'); return; }
+    if (v !== 'projects') { if (v !== view) go(v); return; }
+    const proj = t && /^\d\d$/.test(t) ? t : null, cat = proj ? work.catOfProject(proj) : t;
+    if (view !== 'projects') {
+      go('projects');
+      if (cat) __nav.later(() => { work.openCat(cat); if (proj) __nav.later(() => work.open(proj), 1600); }, 1300);
+      return;
+    }
+    if (proj) { if (work.mode === 'index' && cat) { work.openCat(cat); __nav.later(() => work.open(proj), 1600); } else work.open(proj); return; }
+    if (work.isOpen) { work.close(); if (cat && work.catId !== cat) __nav.later(() => { work.backToList(); __nav.later(() => work.openCat(cat), 1200); }, 600); else if (!cat) __nav.later(() => work.backToList(), 400); return; }
+    if (cat) { if (work.mode === 'index') work.openCat(cat); else if (work.catId !== cat) { work.backToList(); __nav.later(() => work.openCat(cat), 1200); } return; }
+    if (work.mode === 'cat') work.backToList();
+  }
   // a shared link straight to a page, or to one project
   const deep = location.hash.match(/^#(projects|about|services|contact|accessibility|privacy)(?:\/([a-z0-9]+))?$/);
-  if (deep) setTimeout(() => {
+  if (deep) __nav.later(() => {
     if (deep[1] === 'accessibility' || deep[1] === 'privacy') { showDoc(deep[1]); go('legal'); return; }
     go(deep[1]);
     const t = deep[2]; if (!t || deep[1] !== 'projects') return;
     const cat = /^\d\d$/.test(t) ? work.catOfProject(t) : t;
-    setTimeout(() => { work.openCat(cat); if (cat !== t) setTimeout(() => work.open(t), 1600); }, 1500);
+    __nav.later(() => { work.openCat(cat); if (cat !== t) __nav.later(() => work.open(t), 1600); }, 1500);
   }, reduce || SKIP ? 50 : 2300);
 })();
 
@@ -1935,13 +2176,6 @@ window.__houseOn = !!HOUSE_EL && !!window.gsap;
 window.__houseQuiet = reduce || SKIP;
 if (HOME_C) {
   HOUSE_EL.querySelectorAll('.hx-pics,.hx-shade,.hx-bar,.hx-row,.hx-scroll,.hx-dots').forEach(n => n.remove());
-  const AR = document.documentElement.lang === 'ar', say = HOUSE_EL.querySelector('.cx-say'), raw = t('c.say'), words = raw.split(' ');
-  say.innerHTML = words.map((w, k) => {
-    const m = w.match(/^\[(.+)\]$/), word = m ? m[1] : w, last = k === words.length - 1;
-    const body = AR ? word : [...word].map((c, j) => `<i${last && j === word.length - 1 && c === '.' ? ' class="dot"' : ''}>${c}</i>`).join('');
-    return `<span class="w${m ? ' lw' : ''}"><span>${body}</span></span>`;
-  }).join(' ');
-  say.setAttribute('aria-label', raw.replace(/[\[\]]/g, ''));
   {
     const mh = document.querySelector(".name .wrap .h1x"), mast = document.createElement('span');
     mast.className = 'nmt'; mast.setAttribute('aria-hidden', 'true');
@@ -1961,14 +2195,15 @@ if (HOME_C) {
 else { HOUSE_EL.querySelectorAll('.cx').forEach(n => n.remove()); const h1 = HOUSE_EL.querySelector('.h-name'); h1.innerHTML = h1.textContent.split(' ').map(w => `<span class="w">${[...w].map(c => `<i>${c}</i>`).join('')}</span>`).join(' '); }
 document.getElementById('curtain').remove();
 cruise = 0;
-// option C opens with its own sentence; the header comes in when the film has filled the screen
+// the home page opens with the drawing that becomes the house, once per visit; the header comes in with it
 let SEEN = false; try { SEEN = sessionStorage.getItem('al-intro') === '1'; sessionStorage.setItem('al-intro', '1'); } catch (e) {}
 window.__houseIntro = HOME_C && !!window.gsap && !reduce && !SKIP && !DEEPLINK && !SEEN;   // once per visit: a refresh does not replay it
 if (window.gsap) {
   gsap.set(['.name .wrap', '#tag', '#hint'], { autoAlpha: 0 });
   if (DEEPLINK) gsap.set(HOUSE_EL, { autoAlpha: 0 });
-  else if (!window.__houseIntro) document.documentElement.classList.add('hero-dark');
+  else document.documentElement.classList.add('hero-on');
   if (window.__houseIntro) gsap.set([...document.querySelectorAll('.ui:not(#hint)'), '#homeab'], { autoAlpha: 0 });
+  else if (HOME_C && !DEEPLINK) gsap.set(document.querySelectorAll('.ui:not(#hint)'), { autoAlpha: 1 });   // returning: the final state, at once
   else gsap.fromTo(document.querySelectorAll('.ui:not(#hint)'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9, stagger: 0.05, delay: window.__houseQuiet ? 0 : 0.9, ease: 'power1.out' });
 }
 }
@@ -2040,158 +2275,338 @@ if (window.gsap) {
 })();
 </script>
 <script>
-/* ── home option C: the sentence rises on white; its word "lines" opens into thin lines,
-      the lines shoot out to the edges and spread over the whole screen, cutting it into strips;
-      the strips slide apart and the film is there. Then the header, the studio's name and two buttons ── */
+/* ── home: an architect's line drawing of the house, which becomes the photograph ──
+      One SVG holds the photograph, the drawing and the masks in the photograph's own pixels (1922 × 818),
+      so every line lies on the edge it traces at any screen size. One timeline, five seconds, once per visit.
+      All settings (crops, times, stroke widths, push-in) are in hero_house.py ── */
 (() => {
-  const root = document.documentElement, el = document.getElementById('house');
-  if (!el || !window.__houseOn || !root.classList.contains('home-c')) return;
-  const cover = el.querySelector('.cx-cover'), say = el.querySelector('.cx-say'), cuts = el.querySelector('.cx-cuts');
-  const media = el.querySelector('.cx-media'), vids = [...el.querySelectorAll('.cx-media video')];
-  const copy = el.querySelector('.cx-copy'), bwrap = el.querySelector('.cx-btns'), kick = el.querySelector('.cx-kick');
+  const el = document.getElementById('house'), root = document.documentElement;
+  const unhold = () => root.classList.remove('hx-pre');
+  if (!el || !root.classList.contains('home-c') || !el.querySelector('.hx-svg')) { unhold(); return; }
+  const C = __HOUSE_CFG__, T = C.tl, G = window.gsap;
+  const art = el.querySelector('.hx-art'), svg = el.querySelector('.hx-svg'), veil = el.querySelector('.hx-veil');
+  const gT = svg.querySelector('#hxRT'), gC = svg.querySelector('#hxRC');
+  const imT = svg.querySelector('.hx-tone'), imC = svg.querySelector('.hx-col');
+  const ink = svg.querySelector('.hx-ink'), paths = [...ink.querySelectorAll('path')], dot = svg.querySelector('.hx-dot');
+  const copy = el.querySelector('.cx-copy'), bwrap = el.querySelector('.cx-btns'), kick = el.querySelector('.cx-kick'), nm = el.querySelector('.cx-nm');
   const chars = [...el.querySelectorAll('.cx-nm i')], btns = [...el.querySelectorAll('.cx-btns a')];
+  // the opening again, from the start: the page reloads as on a first visit
+  const replay = el.querySelector('.hx-replay');
+  replay.setAttribute('aria-label', ({ he: 'הפתיחה שוב', en: 'Play the opening again', ar: 'تشغيل المقدمة مجددًا', ru: 'Показать заставку снова' })[root.lang] || 'Replay');
+  replay.title = replay.getAttribute('aria-label');
+  replay.addEventListener('click', () => { try { sessionStorage.removeItem('al-intro'); } catch (e) {} location.replace(location.pathname + location.search); });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const intro = !!window.__houseIntro, AR = root.lang === 'ar';
-  vids.forEach(v => { v.poster = v.dataset.poster; });
-  const load = v => { if (!v.src) { v.src = v.dataset.src; v.load(); } };
-  load(vids[0]);
+  const intro = !!window.__houseIntro && !!G;
+  const isHome = () => (G ? G.getProperty(el, 'autoAlpha') : 1) > 0.5;
+  svg.style.setProperty('--swp', C.stroke.p + 'px'); svg.style.setProperty('--sws', C.stroke.s + 'px');
 
-  // the films take turns; each one plays once and hands over to the next with a slow cross-fade
-  let cur = -1, timer = 0, on = false;
-  const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-  function show(i) {
-    const prev = vids[cur], v = vids[i]; cur = i; load(v); load(vids[(i + 1) % vids.length]);
-    try { v.currentTime = 0; } catch (e) {}
-    play(v);
-    gsap.to(v, { opacity: 1, duration: prev ? 1.2 : 0.4, ease: 'power1.inOut' });
-    if (prev && prev !== v) gsap.to(prev, { opacity: 0, duration: 1.2, ease: 'power1.inOut', delay: 0.15, onComplete: () => prev.pause() });
-    clearTimeout(timer);
-    const d = (v.duration && isFinite(v.duration) ? v.duration : (i === 0 ? 9.6 : 6.6)) - 1.1;
-    timer = setTimeout(() => { if (on) show((cur + 1) % vids.length); }, Math.max(3, d) * 1000);
+  // ── the crop: landscape screens get the whole photograph; portrait screens get a tall version with more sky and ground ──
+  const H0 = () => el.clientHeight || innerHeight;
+  const isTall = () => el.clientWidth / Math.max(1, H0()) <= C.tallMaxAspect;
+  const pushTo = () => (isTall() || Math.min(el.clientWidth, H0()) < 600) ? C.push.mobile : C.push.desktop;
+  function crop(focus, focal, A, lim, by = 0.5) {   // the part of the picture that fills a box of aspect A
+    const [, , w, h] = focus, [lx, ly, lw, lh] = lim;
+    let vw, vh;
+    if (w / h > A) { vw = w; vh = vw / A; } else { vh = h; vw = vh * A; }
+    if (vh > lh) { vh = lh; vw = vh * A; }
+    if (vw > lw) { vw = lw; vh = vw / A; }
+    const vx = Math.min(Math.max(focal[0] - vw / 2, lx), lx + lw - vw), vy = Math.min(Math.max(focal[1] - vh * by, ly), ly + lh - vh);
+    return [vx, vy, vw, vh];
   }
-  function start() { if (reduce) { gsap.set(vids[0], { opacity: 1 }); return; } on = true; if (cur < 0) show(0); else { play(vids[cur]); clearTimeout(timer); timer = setTimeout(() => { if (on) show((cur + 1) % vids.length); }, 4500); } }
-  function stop() { on = false; clearTimeout(timer); vids.forEach(v => v.pause()); }
+  let vb = [0, 0, C.w, C.h], k = 1, tall = null, src = '';
+  let armed = false, M = null, late = false, R = null, P = null, slide = 0;
+  function layout() {
+    const W = el.clientWidth || innerWidth, H = H0(), b = isTall();
+    vb = b ? crop(C.tallView.focus, C.tallView.focal, W / H, C.img.tallRect, C.tallView.bias) : crop(C.full.focus, C.full.focal, W / H, [0, 0, C.w, C.h]);
+    svg.setAttribute('viewBox', vb.map(v => v.toFixed(2)).join(' '));
+    k = vb[2] / W;                               // picture pixels per screen pixel: the strokes keep their screen width
+    svg.style.setProperty('--k', k.toFixed(4)); dot.setAttribute('r', (3.6 * k).toFixed(2));
+    art.style.transformOrigin = `${((C.origin[0] - vb[0]) / k).toFixed(1)}px ${((C.origin[1] - vb[1]) / k).toFixed(1)}px`;
+    if (b !== tall) { tall = b; el.classList.toggle('hx-tall', b); usePics(b ? 'tall' : 'full'); }
+  }
 
-  const rise = (delay = 0) => gsap.timeline({ delay })
-    .set([copy, bwrap], { autoAlpha: 1 }, 0)
+  // ── the pictures: only the ones this screen needs are fetched; decoded before they are shown ──
+  const pics = {};
+  function load(u) {
+    if (pics[u]) return pics[u];
+    const i = new Image(); i.decoding = 'async';
+    const p = new Promise((res, rej) => { i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => res(i)); i.onerror = rej; });
+    i.src = u; pics[u] = p; p.catch(() => {}); return p;
+  }
+  const setHref = (im, u) => { im.setAttribute('href', u); im.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', u); };
+  const place = (im, r) => { im.setAttribute('x', r[0]); im.setAttribute('y', r[1]); im.setAttribute('width', r[2]); im.setAttribute('height', r[3]); };
+  let colourReady = null, toneReady = null;
+  function usePics(kind) {
+    const T2 = kind === 'tall', u = T2 ? C.img.tall : C.img.full, ut = T2 ? C.img.tallTone : C.img.tone, r = T2 ? C.img.tallRect : [0, 0, C.w, C.h];
+    const put = () => { if (src === u) return; src = u; place(imC, r); setHref(imC, u); };
+    const putT = () => { place(imT, r); setHref(imT, ut); };
+    const p = load(u), pt = load(ut);
+    if (!colourReady && !intro) { put(); putT(); }   // no opening: straight into place (usually from the cache)
+    else { p.then(put, () => {}); pt.then(putT, () => {}); }   // otherwise once decoded; on a new size the old one keeps the place meanwhile
+    if (!colourReady) { colourReady = p; toneReady = pt; }
+  }
+
+  // the reveal starts closed when there is an opening; otherwise everything is in its final place
+  const lens = paths.map(p => p.getTotalLength());
+  const closed = () => { gT.setAttribute('r', 0); gC.setAttribute('r', 0); };
+  if (intro) closed();
+  layout();
+  const photoReady = Promise.all([colourReady, toneReady.catch(() => null)]);
+  let ready = false, failed = false;
+  photoReady.then(() => { ready = true; onReady(); }, () => { failed = true; });
+
+  // ── the final state: the photograph, still, slightly closer; the words in place ──
+  const push0 = () => (G ? G.set(art, { scale: pushTo() }) : (art.style.transform = `scale(${pushTo()})`));
+  function photoFinal() {
+    gT.setAttribute('r', C.rEnd); gC.setAttribute('r', C.rEnd);
+    ink.style.visibility = 'hidden'; dot.style.opacity = 0; veil.style.opacity = 1;
+  }
+  function sketchFinal() {                       // no photograph (yet): the drawing stands, whole
+    paths.forEach(p => { p.style.strokeDasharray = 'none'; p.style.strokeDashoffset = 0; p.style.opacity = 1; });
+    ink.style.visibility = 'visible'; ink.style.opacity = 1;
+  }
+  function uiFinal() {
+    if (!G) return;
+    G.set([copy, bwrap, kick, ...btns, nm], { autoAlpha: 1, y: 0 }); G.set(chars, { yPercent: 0 });
+  }
+
+  // the name rises letter by letter when home is reached from another page (as before)
+  const rise = (delay = 0) => G.timeline({ delay })
+    .set([copy, bwrap, nm], { autoAlpha: 1, y: 0 }, 0)
     .fromTo(kick, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 0)
     .fromTo(chars, { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: 0.028, ease: 'expo.out' }, 0.05)
     .fromTo(btns, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 0.5);
 
-  const isHome = () => gsap.getProperty(el, 'autoAlpha') > 0.5;
-  let armed = false;
   function enter(then) { if (!armed || !isHome()) return; window.__go && window.__go(then || 'projects'); }
-  const clear = () => { [cover, say, cuts].forEach(n => { n.style.display = 'none'; }); };
-  window.__heroPause = () => stop();
-  window.__heroPlay = quick => { clear(); gsap.set(media, { scale: 1 }); start(); if (quick) { gsap.killTweensOf([kick, ...chars, ...btns]); gsap.set([copy, bwrap, kick, ...btns], { autoAlpha: 1, y: 0 }); gsap.set(chars, { yPercent: 0 }); } else rise(0.45); };
-  window.__heroVideo = () => vids[cur >= 0 ? cur : 0];
-  btns[0].addEventListener('click', e => { e.preventDefault(); if (isHome()) window.__go && window.__go('projects'); });
-  btns[1].addEventListener('click', e => { e.preventDefault(); if (isHome()) window.__go && window.__go('projects'); });
+  window.__heroRect = () => ({ left: 0, top: 0, width: innerWidth, height: innerHeight, right: innerWidth, bottom: innerHeight });
+  window.__heroStill = () => {
+    if (!ready || failed || !src) return null;
+    if (slide > 0) return null;                  // a film is showing: no picture to carry over
+    const b = tall ? C.img.tallRect : [0, 0, C.w, C.h], px = b[2] - vb[2], py = b[3] - vb[3];
+    const pos = `${px > 1 ? ((vb[0] - b[0]) / px * 100).toFixed(1) : 50}% ${py > 1 ? ((vb[1] - b[1]) / py * 100).toFixed(1) : 50}%`;
+    const s = G ? +G.getProperty(art, 'scale') || 1 : 1;
+    return { src, pos, tf: `scale(${s})`, to: art.style.transformOrigin };
+  };
+  function finish() {                            // leaving home in the middle of the opening: everything goes to its end
+    if (P) { const p = P; P = null; p.progress(1); p.kill(); }
+    if (say) say.style.visibility = 'hidden';
+    if (M) { const m = M; m.progress(1); m.kill(); M = null; }
+    if (R) { const r = R; r.progress(1); r.kill(); R = null; }
+    if (ready) photoFinal(); else sketchFinal();
+    push0(); uiFinal(); armed = true;
+  }
+  window.__heroPause = () => { clearTimeout(window.__filmWait); if (P || M || R) finish(); stopFilms(); };
+  window.__heroPlay = quick => {
+    if (P || M || R) finish();
+    if (!G) return;
+    if (filmsOn() && slide > 0) theme();
+    clearTimeout(window.__filmWait); window.__filmWait = setTimeout(() => { if (isHome()) startFilms(false); }, 1300);   // the films pick up once the arrival has settled
+    if (quick) { G.killTweensOf([kick, ...chars, ...btns]); uiFinal(); }
+    else rise(0);
+  };
+  btns.forEach(b => b.addEventListener('click', e => { e.preventDefault(); if (isHome()) window.__go && window.__go('projects'); }));
   // hovering the button: the orange circle sweeps across to the other end, the words make room on the side it left
-  if (matchMedia('(hover: hover)').matches) {
-    const bt = btns[1], dot = bt.querySelector('b'), lab = bt.querySelector('span'), rtlB = getComputedStyle(bt).direction === 'rtl';
+  if (G && matchMedia('(hover: hover)').matches) {
+    const bt = btns[1], dt = bt.querySelector('b'), lab = bt.querySelector('span'), rtlB = getComputedStyle(bt).direction === 'rtl';
     bt.addEventListener('pointerenter', () => {
-      const r = bt.getBoundingClientRect(), d = dot.getBoundingClientRect(), l = lab.getBoundingClientRect();
+      const r = bt.getBoundingClientRect(), d = dt.getBoundingClientRect(), l = lab.getBoundingClientRect();
       const toD = rtlB ? r.right - 7 - d.width : r.left + 7, toL = rtlB ? r.left + 24 : r.right - 24 - l.width;
-      gsap.to(dot, { x: toD - d.left + (gsap.getProperty(dot, 'x') || 0), duration: 0.6, ease: 'power3.inOut', overwrite: true });
-      gsap.to(lab, { x: toL - l.left + (gsap.getProperty(lab, 'x') || 0), duration: 0.6, ease: 'power3.inOut', overwrite: true });
+      G.to(dt, { x: toD - d.left + (G.getProperty(dt, 'x') || 0), duration: 0.6, ease: 'power3.inOut', overwrite: true });
+      G.to(lab, { x: toL - l.left + (G.getProperty(lab, 'x') || 0), duration: 0.6, ease: 'power3.inOut', overwrite: true });
     });
     bt.addEventListener('pointerleave', () => {
-      gsap.to(dot, { x: 0, duration: 0.6, ease: 'power3.inOut', overwrite: true });
-      gsap.to(lab, { x: 0, duration: 0.6, ease: 'power3.inOut', overwrite: true });
+      G.to(dt, { x: 0, duration: 0.6, ease: 'power3.inOut', overwrite: true });
+      G.to(lab, { x: 0, duration: 0.6, ease: 'power3.inOut', overwrite: true });
     });
   }
-  // the home page is one screen: scrolling does not leave it (the button or the menu do)
-  let ty = null;
-  addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+  // a new size or a turned phone: the crop follows, the opening goes on where it was
+  let rz = 0;
+  const relayout = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { layout(); if (!M && !R && G) G.set(art, { scale: pushTo() }); }); };
+  addEventListener('resize', relayout); addEventListener('orientationchange', relayout);
+  if (window.visualViewport) visualViewport.addEventListener('resize', relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
 
-  // no opening (a language switch, a link straight to a page, or reduced motion): the film is simply there
-  if (!intro) {
-    clear();
-    if (isHome()) { start(); if (reduce || window.__houseQuiet) gsap.set([kick, ...btns], { autoAlpha: 1 }); else rise(0.3); }
-    else { gsap.set(chars, { yPercent: 110 }); gsap.set([kick, ...btns], { autoAlpha: 0 }); }
-    armed = true; return;
-  }
 
-  // ── 1. the sentence rises in the middle of the white screen ──
-  gsap.set([copy, bwrap], { autoAlpha: 0 }); gsap.set(chars, { yPercent: 110 });
-  const lw = say.querySelector('.w.lw>span');
-  const others = [...say.querySelectorAll('.w:not(.lw)>span')];
-  const parts = w => AR ? [w] : [...w.querySelectorAll('i')];
-  const all = [...say.querySelectorAll('.w>span')].flatMap(parts);
-  gsap.fromTo(all, { yPercent: 118 }, { yPercent: 0, duration: 1.3, stagger: AR ? 0.12 : 0.024, ease: 'expo.out', delay: 0.3 });
-  const t0 = performance.now(), MIN = 300 + 1150 + all.length * (AR ? 120 : 24) + 150;
-
-  // wait for the type and the first film, never for ever
-  let filmOk = false;
-  const v0 = vids[0];
-  v0.addEventListener('canplaythrough', () => { filmOk = true; }, { once: true });
-  v0.addEventListener('loadeddata', () => setTimeout(() => { filmOk = true; }, 500), { once: true });
-  setTimeout(() => { filmOk = true; }, 6500);
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function wait() {
-    if (filmOk && performance.now() - t0 >= MIN) cut(); else setTimeout(wait, 80);
+  // ── after the opening: the studio's films follow the house. Each new one arrives from close up and settles,
+  //    the one before it drifts closer as it fades. Then the house again, and round. ──
+  const fbox = el.querySelector('.hx-films');
+  const vids = (C.films || []).map((u, i) => {
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.loop = false; v.preload = 'none';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    const small = Math.min(innerWidth, innerHeight) < 700 || innerWidth / innerHeight <= 1;   // phones get the lighter file
+    v.dataset.src = typeof u === 'string' ? u : (small ? u.small : u.src); v.dataset.poster = C.posters[i]; fbox.appendChild(v); return v;
   });
-
-  // ── 2–4. the word becomes lines, the lines cut the screen, the strips open onto the film ──
-  function cut() {
-    const W = innerWidth, H = innerHeight, r = lw.getBoundingClientRect(), cs = getComputedStyle(lw), fs = parseFloat(cs.fontSize);
-    // where the letters' ink actually sits: from the baseline and the font's own measurements
-    const bl = document.createElement('b'); bl.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; lw.appendChild(bl);
-    const base = bl.getBoundingClientRect().top; bl.remove();
-    const cx = document.createElement('canvas').getContext('2d'); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const m = cx.measureText(lw.textContent);
-    let top = base - (m.actualBoundingBoxAscent || fs * 0.76) - 2, bot = base + (m.actualBoundingBoxDescent || fs * 0.02) + 2;
-    const P = Math.max(5, Math.round(fs * 0.1)), N = Math.max(5, Math.ceil((bot - top) / P));
-    top = Math.round((top + bot) / 2 - N * P / 2);
-    const A = Math.max(2, Math.round(P * 0.5)), thin = Math.max(1.5, Math.round(A * 0.55));
-    const Y = Array.from({ length: N }, (_, i) => Math.round((i + 1) * H / (N + 1)));
-    const font = `font:${cs.fontWeight} ${cs.fontSize}/${cs.lineHeight} ${cs.fontFamily};letter-spacing:${cs.letterSpacing};direction:${cs.direction}`;
-    const rows = [];
-    for (let i = 0; i < N; i++) {
-      const c = top + P * (i + 0.5), row = document.createElement('div'); row.className = 'cx-row';
-      const cl = lw.cloneNode(true); cl.className = 'cl'; cl.style.cssText = `${font};left:${r.left}px`;
-      const L = document.createElement('i'), R = document.createElement('i'), M = document.createElement('i');
-      L.className = R.className = M.className = 'cx-bar';
-      L.style.cssText = `left:0;width:${Math.ceil(r.left) + 1}px;transform:scaleX(0);transform-origin:100% 50%`;
-      R.style.cssText = `left:${Math.floor(r.right) - 1}px;width:${W - Math.floor(r.right) + 1}px;transform:scaleX(0);transform-origin:0 50%`;
-      M.style.cssText = `left:${r.left - 1}px;width:${r.width + 2}px;transform:scaleX(0);transform-origin:50% 50%`;
-      row.append(L, R, cl, M); cuts.appendChild(row);
-      rows.push({ row, cl, c, L, R, M });
-    }
-    const st = { h: P, k: 0 };
-    const draw = () => rows.forEach((o, i) => {
-      const cy = o.c + (Y[i] - o.c) * st.k, t = cy - st.h / 2;
-      o.row.style.top = t.toFixed(2) + 'px'; o.row.style.height = st.h.toFixed(2) + 'px';
-      o.cl.style.top = (r.top - o.c + st.h / 2).toFixed(2) + 'px';
-    });
-    draw();
-    lw.parentNode.style.visibility = 'hidden';   // the stacked slices now stand exactly where the word was
-
-    const Ls = rows.map(o => o.L), Rs = rows.map(o => o.R), Ms = rows.map(o => o.M);
-    const tl = gsap.timeline({ onComplete: () => { cuts.innerHTML = ''; clear(); armed = true; } });
-    tl.to(st, { h: A, duration: 0.75, ease: 'power2.inOut', onUpdate: draw }, 0)                                  // the word opens into lines
-      .to(others.flatMap(parts), { yPercent: -118, opacity: 0, duration: 0.6, stagger: AR ? 0.05 : 0.008, ease: 'power3.in' }, 0.5)
-      .to(Ls, { scaleX: 1, duration: 0.95, stagger: { each: 0.035, from: 'center' }, ease: 'expo.inOut' }, 0.6)  // ... and shoot out to the edges
-      .to(Rs, { scaleX: 1, duration: 0.95, stagger: { each: 0.035, from: 'center' }, ease: 'expo.inOut' }, 0.6)
-      .to(Ms, { scaleX: 1, duration: 0.55, stagger: { each: 0.03, from: 'center' }, ease: 'power3.inOut' }, 1.3)          // the letters close into full lines
-      .add(() => { gsap.set(media, { scale: 1.1 }); start(); }, 1.75)
-      .add(() => {                                                                                            // the white opens like a curtain from the lines: upper half up, lower half down
-        const mid = top + N * P / 2;
-        const up = document.createElement('div'), dn = document.createElement('div');
-        up.className = dn.className = 'cx-band';
-        up.style.top = '0px'; up.style.height = (mid + 0.5) + 'px';
-        dn.style.top = (mid - 0.5) + 'px'; dn.style.height = (H - mid + 1) + 'px';
-        cover.append(up, dn); cover.style.background = 'transparent';
-        const above = rows.filter(o => o.c < mid).map(o => o.row), below = rows.filter(o => o.c >= mid).map(o => o.row);
-        gsap.to([up, ...above], { y: -mid - 20, duration: 1.3, ease: 'power3.inOut' });
-        gsap.to([dn, ...below], { y: H - mid + 20, duration: 1.3, ease: 'power3.inOut' });
-        gsap.to(media, { scale: 1, duration: 2.2, ease: 'expo.out' });
-      }, 1.95)
-      .add(() => root.classList.add('hero-dark'), 2.8)
-      .to([...document.querySelectorAll('.ui:not(#hint)'), '#homeab'], { autoAlpha: 1, duration: 0.9, stagger: 0.05, ease: 'power1.out' }, 2.95)
-      .add(() => { rise(0); }, 3.05)
-      .add(() => {}, 3.4);
+  const slides = [art, ...vids];
+  let cyc = 0, cycOn = false, zTop = 2;
+  const loadV = v => { if (v && v.tagName === 'VIDEO' && !v.src) { v.poster = v.dataset.poster; v.src = v.dataset.src; v.load(); } };
+  const playV = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  const theme = () => root.classList.toggle('hero-film', slide > 0 && !(C.lightFilms || []).includes(slide - 1));
+  function hold(sec) { clearTimeout(cyc); if (cycOn) cyc = setTimeout(nextFilm, Math.max(2, sec) * 1000); }
+  // a film is started, and only once its first frames are really playing does the change begin: no frozen or black frame
+  function prime(v, then) {
+    let done = false; const go = () => { if (!done) { done = true; then(); } };
+    loadV(v); v.preload = 'auto';
+    G.set(v, { visibility: 'visible', opacity: 0 });     // visible (but clear) so the browser decodes it
+    try { if (v.currentTime > 0.05) v.currentTime = 0; } catch (e) {}
+    playV(v);
+    if (v.readyState >= 3 && !v.seeking && !v.paused) requestAnimationFrame(go);
+    else { v.addEventListener('playing', () => requestAnimationFrame(go), { once: true }); setTimeout(go, 2500); }
   }
+  function show(i) {
+    if (i === 0) {                                    // back to the house: it is underneath, the film above it lifts away
+      const out = slides[slide]; slide = 0; theme();
+      G.to(out, { scale: (+G.getProperty(out, 'scale') || 1) * 1.08, duration: C.fade, ease: 'power2.inOut' });
+      G.killTweensOf(art); G.set(art, { autoAlpha: 1 });
+      glide(pushTo(), C.houseAgain + C.fade + 2.5);   // the house comes back already moving toward you, and keeps moving into the next film
+      G.to(out, { autoAlpha: 0, duration: C.fade, ease: 'power2.inOut', onComplete: () => { out.pause && out.pause(); } });
+      G.to(veil, { opacity: 1, duration: C.fade });
+      hold(C.houseAgain); prime0();
+      return;
+    }
+    const inn = slides[i];
+    clearTimeout(cyc);
+    prime(inn, () => {
+      if (!cycOn) return;
+      const out = slides[slide]; slide = i; theme();
+      if (!(out === art && G.isTweening(art))) G.to(out, { scale: (+G.getProperty(out, 'scale') || 1) * 1.08, duration: C.fade, ease: 'power2.inOut' });
+      inn.style.zIndex = ++zTop;
+      G.fromTo(inn, { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: C.fade, ease: 'power2.inOut',
+        onComplete: () => { if (out !== art) { G.set(out, { autoAlpha: 0 }); out.pause(); } } });
+      G.to(veil, { opacity: 0, duration: C.fade });
+      const nx = vids[i]; if (nx) { loadV(nx); nx.preload = 'auto'; }   // the next one loads while this one plays
+      // the next change starts early enough to finish before this film ends
+      const len = () => (inn.duration && isFinite(inn.duration) ? inn.duration - (inn.currentTime || 0) : 8) - C.fade - 0.4;
+      hold(len());
+    });
+    inn.addEventListener('error', () => { if (slides[slide] !== inn) { slide = i; nextFilm(); } }, { once: true });
+  }
+  // the camera's move toward the house: the speed of the push-in at the end of the opening, then a little quicker
+  function glide(from, d) {
+    const v = (C.pushFaster || 1) * (pushTo() - 1) / ((T.push[1] - T.push[0]) / (C.speed || 1));
+    G.killTweensOf(art, 'scale');
+    G.fromTo(art, { scale: from }, { scale: from + v * d * 1.6, duration: d, ease: p => 0.625 * p + 0.375 * p * p });
+  }
+  const prime0 = () => { const v = vids[0]; if (v) { loadV(v); v.preload = 'auto'; } };
+  // the house belongs to the opening only: the loop goes round the films and never back to it
+  function nextFilm() { if (!cycOn || !isHome()) return; show(slide >= vids.length ? 1 : slide + 1); }
+  const filmsOn = () => !!G && !reduce && vids.length > 0;
+  // no opening (a refresh, another language, a link to a page): the first film is there from the start, no house
+  function filmAtOnce(i) {
+    const v = slides[i]; slide = i;
+    G.set(art, { autoAlpha: 0 }); G.set(veil, { opacity: 0 });
+    loadV(v); v.preload = 'auto'; v.style.zIndex = ++zTop;
+    G.set(v, { autoAlpha: 1, scale: 1 });           // its first frame (the poster) shows at once, the film runs as soon as it can
+    theme(); if (vids[i]) { loadV(vids[i]); vids[i].preload = 'auto'; }
+  }
+  function startFilms(first) {
+    if (!G || reduce || !vids.length || cycOn) return;
+    cycOn = true; theme();
+    if (slide > 0) {
+      const v = slides[slide]; playV(v);
+      const len = () => (v.duration && isFinite(v.duration) ? v.duration - (v.currentTime || 0) : 8) - C.fade - 0.4;
+      hold(v.readyState >= 1 ? len() : 8);
+      if (v.readyState < 1) v.addEventListener('loadedmetadata', () => { if (slides[slide] === v && cycOn) hold(len()); }, { once: true });
+    } else {
+      if (first) {                                   // straight after the opening the camera keeps moving toward the house, at the speed it had, into the first film
+        glide(+G.getProperty(art, 'scale') || 1, C.houseHold + C.fade + 2.5);
+      }
+      hold(first ? C.houseHold : C.houseAgain); prime0();
+    }
+  }
+  function stopFilms() { cycOn = false; clearTimeout(cyc); vids.forEach(v => v.pause()); root.classList.remove('hero-film'); }
+
+  // the sentence before the drawing, word by word
+  const say = el.querySelector('.hx-say');
+  if (say) {
+    const txt = (C.say && (C.say[root.lang] || C.say.en)) || '', dot = /\.$/.test(txt);
+    say.innerHTML = txt.replace(/\.$/, '').split(' ').map((w, i, a) =>
+      `<span class="w"><span>${w}${dot && i === a.length - 1 ? '<i class="dot">.</i>' : ''}</span></span>`).join(' ');
+  }
+
+  // ── no opening: a later visit in this session, a language switch, a link to another page, reduced motion ──
+  function onReady() {
+    if (late) {                                  // the photograph came after its moment: it arrives now, the same way
+      late = false;
+      if (isHome() && G && !reduce) { R = reveal(0.05); R.timeScale(C.speed || 1); R.eventCallback('onComplete', () => { R = null; }); R.play(); }
+      else { photoFinal(); push0(); }
+      return;
+    }
+    if (!intro && !M && ink.style.visibility === 'visible') {   // the drawing stood in: it gives way to the photograph
+      if (G && isHome() && !reduce) G.to(ink, { opacity: 0, duration: 0.6, ease: 'power1.inOut', onComplete: photoFinal });
+      else photoFinal();
+    }
+  }
+  if (!intro) {
+    photoFinal();
+    setTimeout(() => { if (!ready) { sketchFinal(); veil.style.opacity = 1; } }, 160);   // slow to come: the drawing holds the place
+    photoReady.catch(() => { sketchFinal(); imC.style.display = imT.style.display = 'none'; });
+    push0();
+    if (G) {
+      if (isHome()) uiFinal();
+      else { G.set(chars, { yPercent: 110 }); G.set([kick, ...btns], { autoAlpha: 0 }); }
+    }
+    photoReady.then(() => { if (!M) onReady(); }, () => {});
+    if (filmsOn()) { filmAtOnce(1); if (isHome()) startFilms(false); else root.classList.remove('hero-film'); }
+    armed = true; unhold(); return;
+  }
+
+  // ── the opening: one master timeline, five seconds ──
+  const rnd = i => { const x = Math.sin(i * 91.7 + 7.3) * 43758.5453; return x - Math.floor(x); };
+  const D = 4;                                   // dash ends sit just off the path, so no round cap shows before the pen arrives
+  paths.forEach((p, i) => { const L = lens[i]; p.style.strokeDasharray = `${L} ${L + 2 * D}`; p.style.strokeDashoffset = L + D; });
+  const ui = [...document.querySelectorAll('.top .ui'), ...document.querySelectorAll('.bottom .ui:not(#hint)'), kick, nm, ...btns, replay];
+  G.set([copy, bwrap], { autoAlpha: 1 }); G.set(chars, { yPercent: 0 });
+  G.set(ui, { autoAlpha: 0, y: 14 }); G.set(veil, { opacity: 0 }); G.set(art, { scale: 1 });
+  ink.style.visibility = 'visible'; ink.style.opacity = 1;
+  unhold();
+
+  // P3 + P5: the drawing becomes the house, then the slow push-in. Built as its own piece so a late photograph can run it later.
+  function reveal(at) {
+    const r = G.timeline(), o = t => t - T.tone[0] + at;
+    const sec = paths.filter(p => p.classList.contains('s')), pri = paths.filter(p => !p.classList.contains('s'));
+    r.fromTo(gT, { attr: { r: 0 } }, { attr: { r: C.rEnd }, duration: T.tone[1] - T.tone[0], ease: 'power2.inOut' }, o(T.tone[0]))
+      .fromTo(gC, { attr: { r: 0 } }, { attr: { r: C.rEnd }, duration: T.color[1] - T.color[0], ease: 'power2.inOut' }, o(T.color[0]))
+      .to(sec, { opacity: 0, duration: 0.3, stagger: { each: (T.inkOutS[1] - T.inkOutS[0] - 0.3) / Math.max(1, sec.length - 1), from: 'center' }, ease: 'power1.in' }, o(T.inkOutS[0]))
+      .to(pri, { opacity: 0, duration: 0.3, stagger: { each: (T.inkOutP[1] - T.inkOutP[0] - 0.3) / Math.max(1, pri.length - 1), from: 'end' }, ease: 'power1.in' }, o(T.inkOutP[0]))
+      .set(ink, { visibility: 'hidden' }, o(T.inkOutP[1]))
+      .fromTo(art, { scale: 1 }, { scale: () => 1 + (pushTo() - 1) * (C.pushFaster || 1), duration: T.push[1] - T.push[0], ease: 'none' }, o(T.push[0]));   // at full speed from the moment the house stands, never stops
+    return r;
+  }
+
+  M = G.timeline({ onComplete: () => { M = null; R = null; armed = true; art.style.willChange = ''; if (isHome()) startFilms(true); } });
+  // P1: white, a small orange point, and the first line rising from it: the tall central wall
+  M.to(dot, { opacity: 1, duration: T.dot[1] - T.dot[0], ease: 'none' }, T.dot[0])
+    .to(paths[0], { strokeDashoffset: 0, duration: T.first[1] - T.first[0], ease: 'power2.inOut' }, T.first[0])
+    .to(dot, { opacity: 0, duration: 0.4, ease: 'power1.in' }, T.first[1] + 0.1);
+  // P2: the rest of the drawing, group by group, each line at its own pace and in its own direction
+  const seen = {};
+  paths.forEach((p, i) => {
+    if (!i) return;
+    const g = p.dataset.g, [at, st] = T.groups[g] || [0.6, 0.05], j = seen[g] = (seen[g] || 0) + 1;
+    const t0 = at + (j - 1) * st, L = lens[i];
+    let d = Math.min(0.72, Math.max(0.22, 0.18 + L / 1500)) * (0.85 + 0.3 * rnd(i));
+    if (t0 + d > T.drawEnd) d = Math.max(0.12, T.drawEnd - t0);
+    M.to(p, { strokeDashoffset: 0, duration: d, ease: ['power2.inOut', 'power1.inOut', 'power3.out'][i % 3] }, t0);
+  });
+  // is the photograph decoded? if not, the drawing stays and the words still come at their time
+  R = reveal(0); M.add(R, T.tone[0]);
+  M.add(() => { if (!ready && R) { late = !failed; M.remove(R); R.kill(); R = null; } }, T.tone[0] - 0.02);
+  // P4: the header, the line of small type, the name and the button, a little after one another
+  M.to(ui, { autoAlpha: 1, y: 0, duration: T.ui[1], stagger: T.ui[2], ease: 'power3.out' }, T.ui[0])
+    .to(veil, { opacity: 1, duration: T.veil[1] - T.veil[0], ease: 'power1.inOut' }, T.veil[0]);
+  art.style.willChange = 'transform';
+  M.timeScale(C.speed || 1);
+  // first the sentence on white, then the drawing
+  const ws = say ? [...say.querySelectorAll('.w>span')] : [], S = C.sayTimes || [0, 0, 0, 0];
+  P = G.timeline({ paused: true, onComplete: () => { P = null; } });
+  if (ws.length) P.set(say, { visibility: 'visible' }, 0)
+    .fromTo(ws, { yPercent: 115 }, { yPercent: 0, duration: S[1] - S[0] + 0.3, stagger: 0.07, ease: 'expo.out' }, S[0])
+    .to(ws, { yPercent: -115, duration: S[3] - S[2], stagger: 0.04, ease: 'power2.in' }, S[2])
+    .set(say, { visibility: 'hidden' }, S[3]);
+  M.pause(); P.add(M.play(0), ws.length ? S[3] : 0);
+  window.__heroTL = P;                          // for testing: the opening can be stepped through
+  requestAnimationFrame(() => P && P.play());
 })();
 </script>
 <script>
@@ -2206,6 +2621,79 @@ if (window.gsap) {
   });},{threshold:.6});
   if(!reduce) els.forEach(el=>el.textContent='0');
   els.forEach(el=>io.observe(el));
+})();
+</script>
+<script>
+(function(){ // a project's photographs, whole and uncropped: it grows out of the photograph you clicked; arrows, keys and swipes go through the rest
+  const ov=document.getElementById('project'), lb=document.getElementById('lbx'); if(!ov||!lb||!window.gsap)return;
+  const stage=lb.querySelector('.lb-stage'), cnt=lb.querySelector('.lb-c'), bP=lb.querySelector('.lb-p'), bN=lb.querySelector('.lb-n'), bX=lb.querySelector('.lb-x');
+  const rtl=document.documentElement.dir==='rtl', reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const L={he:['הקודמת','הבאה','סגירה'],en:['Previous','Next','Close'],ar:['السابقة','التالية','إغلاق'],ru:['Назад','Дальше','Закрыть']}[document.documentElement.lang]||['Previous','Next','Close'];
+  bP.setAttribute('aria-label',L[0]); bN.setAttribute('aria-label',L[1]); bX.setAttribute('aria-label',L[2]);
+  if(rtl){ bP.innerHTML='&#8594;'; bN.innerHTML='&#8592;'; bP.classList.replace('lb-p','lb-n'); bN.classList.replace('lb-n','lb-p'); } // in Hebrew and Arabic "next" lies to the left
+  let list=[], i=0, img=null, from=null, busy=false, pushed=false, skipPop=false;
+  const pad=n=>String(n).padStart(2,'0');
+  const fitRect=im=>{ const s=stage.getBoundingClientRect(), r=Math.min(s.width/im.naturalWidth, s.height/im.naturalHeight); const w=im.naturalWidth*r, h=im.naturalHeight*r; return {left:s.left+(s.width-w)/2, top:s.top+(s.height-h)/2, width:w, height:h}; };
+  function make(src){ const im=new Image(); im.decoding='async'; im.alt=''; im.src=src; return im; }
+  function counter(){ cnt.textContent=pad(i+1)+' / '+pad(list.length); bP.style.visibility=bN.style.visibility=list.length>1?'visible':'hidden'; }
+  function open(el){
+    list=[...ov.querySelectorAll('.pbody figure img')]; i=Math.max(0,list.indexOf(el)); from=el;
+    lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); counter();
+    stage.innerHTML=''; img=make(el.currentSrc||el.src); stage.appendChild(img);
+    gsap.killTweensOf([lb,img]);
+    gsap.fromTo(lb,{autoAlpha:0},{autoAlpha:1,duration:.35,ease:'power2.out'});
+    gsap.fromTo([bP,bN,bX,cnt],{autoAlpha:0},{autoAlpha:1,duration:.4,delay:.25,stagger:.04});
+    const go=()=>{ if(reduce){ return; } const a=el.getBoundingClientRect(), b=fitRect(img);
+      // the whole photograph grows out of the cropped one, from exactly where it was
+      gsap.fromTo(img,{x:(a.left+a.width/2)-(b.left+b.width/2), y:(a.top+a.height/2)-(b.top+b.height/2), scale:Math.max(a.width/b.width,a.height/b.height)},{x:0,y:0,scale:1,duration:.7,ease:'expo.out'}); };
+    (img.decode?img.decode():Promise.resolve()).then(go,go);
+    bX.focus({preventScroll:true});
+    // Back closes the photographs and leaves you on the project, where you were
+    try{ const h=history.state&&typeof history.state.h==='string'?history.state.h:(location.hash||''); history.pushState({h,lbx:1},'',location.href); pushed=true; }catch(err){ pushed=false; }
+  }
+  // closing goes through Back when the viewer added a step to the history, so the history stays as it was before it opened
+  function close(fromBack){
+    if(!lb.classList.contains('on'))return;
+    if(pushed&&!fromBack){ try{ history.back(); return; }catch(err){} }
+    pushed=false;
+    const el=list[i], a=el&&el.getBoundingClientRect(), vis=a&&a.bottom>0&&a.top<innerHeight;
+    if(el&&vis&&!reduce&&img.naturalWidth){ const b=fitRect(img);
+      gsap.to(img,{x:(a.left+a.width/2)-(b.left+b.width/2), y:(a.top+a.height/2)-(b.top+b.height/2), scale:Math.max(a.width/b.width,a.height/b.height), duration:.5, ease:'power3.inOut'}); }
+    gsap.to([bP,bN,bX,cnt],{autoAlpha:0,duration:.2});
+    gsap.to(lb,{autoAlpha:0,duration:.45,delay:.12,ease:'power2.inOut',onComplete:()=>{ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); stage.innerHTML=''; }});
+  }
+  function step(d){
+    if(busy||list.length<2)return; busy=true;
+    const old=img; i=(i+d+list.length)%list.length; counter();
+    const nx=make(list[i].currentSrc||list[i].src); stage.appendChild(nx); img=nx;
+    const dx=(rtl?-1:1)*d*60;
+    const run=()=>{ gsap.to(old,{x:-dx,autoAlpha:0,duration:.45,ease:'power2.inOut',onComplete:()=>old.remove()});
+      gsap.fromTo(nx,{x:dx,autoAlpha:0},{x:0,autoAlpha:1,duration:.55,ease:'power3.out',onComplete:()=>{busy=false;}}); };
+    gsap.set(nx,{autoAlpha:0}); (nx.decode?nx.decode():Promise.resolve()).then(run,run);
+    // the next one is already on its way
+    const pre=list[(i+d+list.length)%list.length]; if(pre) make(pre.currentSrc||pre.src);
+  }
+  ov.addEventListener('click',e=>{ const im=e.target.closest('.pbody figure img'); if(!im)return; e.preventDefault(); e.stopPropagation(); open(im); });
+  bX.addEventListener('click',()=>close()); bP.addEventListener('click',()=>step(-1)); bN.addEventListener('click',()=>step(1));
+  lb.addEventListener('click',e=>{ if(e.target===lb||e.target===stage) close(); });
+  addEventListener('keydown',e=>{ if(!lb.classList.contains('on'))return;
+    const k=e.key; if(k==='Escape') close(); else if(k==='ArrowRight') step(rtl?-1:1); else if(k==='ArrowLeft') step(rtl?1:-1); else if(k!=='Tab') return;
+    if(k!=='Tab'){ e.preventDefault(); e.stopImmediatePropagation(); } },true);
+  let sx=null, sy=null;
+  lb.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  lb.addEventListener('touchend',e=>{ if(sx===null)return; const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; sx=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)) step((dx<0?1:-1)*(rtl?-1:1)); else if(dy>90&&Math.abs(dy)>Math.abs(dx)) close(); },{passive:true});
+  lb.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+  // leaving the project, or Back in the browser: the photographs close with it
+  // Back (the browser's, the mouse's or the phone's): only the photographs close; the site's own Back handling asks here first
+  window.__lbxBack=()=>{ if(!lb.classList.contains('on'))return false; close(true); return true; };
+})();
+</script>
+<script>
+(function(){ // arriving from another language: the white lifts once the page has its type and its layout
+  const r=document.documentElement; if(!r.classList.contains('lswap'))return;
+  let done=false; const lift=()=>{ if(done)return; done=true; requestAnimationFrame(()=>requestAnimationFrame(()=>{ r.classList.add('lswap-out'); setTimeout(()=>r.classList.remove('lswap','lswap-out'),700); })); };
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(lift,60)); setTimeout(lift,700);
 })();
 </script>
 <script>

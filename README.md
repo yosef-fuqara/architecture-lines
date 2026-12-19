@@ -33,6 +33,8 @@ It applies `_headers` and `_redirects` and serves `/en` from `en.html`, like Clo
 - `template.html` — the page: markup, styles, scripts
 - `i18n.py` — all interface text in the four languages
 - `projects_data.py`, `projects/` — projects and their photos
+- `hero_house.py` — the home page opening (line drawing → photograph): timeline, crops per screen, stroke widths, push-in, and the drawing itself
+- `img/house/` — the home photograph (full, phone crop, tonal wash); the untouched original is in `img/house/source/` and is not published
 - `legal_text.py` — accessibility statement and privacy note, per language
 - `seo.py` — domain, titles, descriptions, page addresses
 - `build.py`, `fonts.py` — the build

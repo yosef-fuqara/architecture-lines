@@ -19,9 +19,19 @@ P = {
  '17': ('A second apartment', 'Ar’ara', 'add', 'A two-storey house with one apartment. We added a second apartment with its own entrance and reshaped the building as a whole.'),
  '18': ('Villa on two levels', 'Yeruham', 'home', 'A new villa on two levels.'),
  '19': ('Concrete plant and offices', '', 'public', 'An office building and a production yard with silos and room for trucks.'),
+ '20': ('Shops and homes', 'Al-Sayyid', 'mixed', 'A mixed-use building in Al-Sayyid: commercial space at street level and homes on the floors above. Here it is from construction to the finished building.'),
+ '21': ('Mixed-use tower', 'Be’er Sheva', 'mixed', 'A mixed-use building in Be’er Sheva, with commerce at street level and apartments on the floors above.'),
+ '22': ('Public building', '', 'public', 'A public building with a contemporary design: a tall glazed entrance, clad volumes and open space around it for visitors.'),
+ '23': ('Villa with a stone wall', '', 'home', 'A private villa whose entrance is marked by a tall stone wall and a dark vertical volume.'),
+ '24': ('Modern villa', 'Al-Sayyid', 'home', 'A two-storey villa in Al-Sayyid, in white and grey volumes, with a large timber deck.'),
+ '25': ('Villa with angled roofs', 'Ar’ara', 'home', 'A villa with angled roof planes and stone cladding, set in a planted garden.'),
+ '26': ('Stone villa with tall windows', 'Ar’ara', 'home', 'A two-storey villa in light stone, with tall vertical windows and timber accents.'),
+ '27': ('Classic stone villa', 'Ar’ara', 'home', 'A villa with a classical stone facade, arches and balconies with balustrades.'),
+ '28': ('White villa', 'Ar’ara', 'home', 'A white two-storey villa with stone detailing and a lit garden.'),
+ '29': ('Villa in classical style', 'Ar’ara', 'home', 'A large villa in a classical style, with towers, arched windows and a wrought-iron fence.'),
 }
-CATS = [('home', 'Homes &amp; villas', ['05','09','18','10','16']),
+CATS = [('home', 'Homes &amp; villas', ['05','09','18','27','29','26','24','10','16','25','28','23']),
         ('add', 'Additions &amp; renovations', ['03','01','02','14','15','17']),
-        ('mixed', 'Mixed use', ['12','11']),
+        ('mixed', 'Mixed use', ['12','11','20','21']),
         ('reuse', 'Heritage &amp; reuse', ['08','04']),
-        ('public', 'Public &amp; industrial', ['13','07','06','19'])]
+        ('public', 'Public &amp; industrial', ['13','07','06','19','22'])]

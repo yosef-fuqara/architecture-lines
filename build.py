@@ -4,7 +4,7 @@ Also writes the fonts, GSAP, robots.txt, sitemap.xml, vercel.json (security head
 the accessibility statement and the privacy note."""
 import json, re, shutil, os, hashlib, base64, html as H
 from xml.sax.saxutils import escape
-import i18n, seo
+import i18n, seo, hero_house
 from projects_data import P, CATS
 
 OUT = 'dist'
@@ -53,7 +53,11 @@ def head(l):
            '<link rel="apple-touch-icon" href="./apple-touch-icon.png">',
            '<style>' + FONTCSS + '</style>',
            f'<link rel="preload" href="./fonts/{MAINFONT[l]}" as="font" type="font/woff2" crossorigin>',
-           '<link rel="preload" href="./img/c/01.jpg" as="image" fetchpriority="high">',
+           # the home page's photograph: the band crop on portrait screens, the whole picture elsewhere, and its tonal wash
+           '<link rel="preload" href="./img/house/house-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">',
+           '<link rel="preload" href="./img/house/house-tall-tone.webp" as="image" type="image/webp" media="(max-aspect-ratio: 1/1)">',
+           '<link rel="preload" href="./img/house/house-full.webp" as="image" type="image/webp" media="(min-aspect-ratio: 1001/1000)" fetchpriority="high">',
+           '<link rel="preload" href="./img/house/house-tone.webp" as="image" type="image/webp" media="(min-aspect-ratio: 1001/1000)">',
            f'<meta property="og:type" content="website">',
            f'<meta property="og:site_name" content="Architecture Lines">',
            f'<meta property="og:title" content="{t}">',
@@ -123,7 +127,8 @@ def render(l):
     s = (s.replace('__VB__', vb).replace('__GLYPHS__', glyphs).replace('__CARDS__', '[]')
           .replace('__PROJECTS__', json.dumps(projs)).replace('__CATS__', json.dumps(cats))
           .replace('__I18N__', json.dumps({l: I18N[l]}, ensure_ascii=False))
-          .replace('__LANG__', l).replace('__DIR__', seo.DIR[l]).replace('__HEAD__', head(l)))
+          .replace('__LANG__', l).replace('__DIR__', seo.DIR[l]).replace('__HEAD__', head(l))
+          .replace('__HOUSE_SVG__', hero_house.svg()).replace('__HOUSE_CFG__', hero_house.cfg_json()))
     cut = s.index('<script src="./js/gsap')          # words of the page, before the scripts
     body = ITEM.sub(lambda m: m.group(1) + (ui.get(m.group(3), m.group(4))) + m.group(5), s[:cut])
     body = re.sub(r'(alt=")[^"]*("[^>]*data-ta="([^"]+)")', lambda m: m.group(1) + H.escape(ui.get(m.group(3), '')) + m.group(2), body)
@@ -156,7 +161,10 @@ if __name__ == '__main__':
     for f, s in pages.items(): open(f'{OUT}/{f}', 'w').write(s)
     # the extra pages
     # assets the pages use
-    copytree('img/c', OUT + '/img/c'); shutil.copy('img/line-house.jpg', OUT + '/img/')
+    os.makedirs(OUT + '/img/house')            # the home page's photograph (the original stays in img/house/source)
+    for f in ['house-full.webp', 'house-tone.webp', 'house-tall.webp', 'house-tall-tone.webp']: shutil.copy('img/house/' + f, OUT + '/img/house/')
+    copytree('img/films', OUT + '/img/films')   # the films that follow the house
+    shutil.copy('img/line-house.jpg', OUT + '/img/')
     copytree('projects', OUT + '/projects'); copytree('team', OUT + '/team')
     for x in ['images.json']:
         p = f'{OUT}/projects/{x}'
@@ -176,6 +184,21 @@ if __name__ == '__main__':
             urls.append(f'  <url>\n    <loc>{escape(url(l))}</loc>{alts}\n  </url>')
         open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
     open(OUT + '/robots.txt', 'w').write(robots)
+    # 404 page: without it Cloudflare Pages answers unknown paths with the homepage (status 200)
+    open(OUT + '/404.html', 'w').write(
+        '<!DOCTYPE html>\n<html lang="he" dir="rtl"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<meta name="robots" content="noindex"><title>404 – קווי הנדסה</title>'
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+        '<style>html,body{margin:0;height:100%;background:#fff;color:#111;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}'
+        'main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;box-sizing:border-box}'
+        'b{font-size:clamp(64px,14vw,140px);font-weight:300;letter-spacing:-.04em;line-height:1}'
+        'i{display:block;width:10px;height:10px;border-radius:50%;background:#E0502A}'
+        'p{margin:0;font-size:18px}a{color:#111;font-size:15px;border-bottom:1px solid #E0502A;text-decoration:none;padding-bottom:2px}'
+        'nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}</style></head>'
+        '<body><main><i></i><b>404</b><p>העמוד לא נמצא · Page not found</p>'
+        '<nav><a href="/">לדף הבית</a><a href="/en">Home</a><a href="/ar" dir="rtl">الرئيسية</a><a href="/ru">Главная</a></nav>'
+        '</main></body></html>\n')
     # security headers for Vercel
     csp = ("default-src 'self'; script-src 'self' " + ' '.join(inline_hashes(pages.values())) +
            "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; "
