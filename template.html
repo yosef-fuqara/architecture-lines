@@ -435,6 +435,10 @@ html[dir=rtl] .about .stat b::after{margin-inline-start:auto;margin-left:auto;ma
 .fc:hover .st{filter:brightness(1.07)}
 .fc .cs{position:absolute;left:0;top:0;display:block;pointer-events:auto;background:no-repeat;transform-origin:0 0;will-change:transform}
 .fc .fcap{display:none!important}
+.projects .fgl{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;pointer-events:none}
+.fglfly{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;visibility:hidden}
+html.wall-gl .fc{position:absolute;width:1px;height:1px;inset:auto;left:0;top:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+html.wall-gl .fc:focus-visible{width:auto;height:auto;clip-path:none;left:50%;top:auto;bottom:18%;transform:translateX(-50%);padding:6px 12px;background:var(--paper);outline:2px solid var(--accent);z-index:7}
 .fly3d{position:fixed;inset:0;z-index:6;pointer-events:none}.fly3d .st{position:absolute;left:0;top:0;display:block;background:#eee no-repeat;transform-origin:0 0;backface-visibility:hidden;will-change:transform}
 .fc .fcap{position:absolute;left:0;top:0;display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.25;pointer-events:auto;transform-origin:0 0;backface-visibility:hidden}
 .fc .fcap b{font-weight:400;transition:color .3s}.fc .fcap i{font-style:normal;color:var(--mute);white-space:nowrap}
@@ -1017,7 +1021,7 @@ function loop(now) {
   water && water.frame();
   requestAnimationFrame(loop);
 }
-const water = makeWater();
+const water = document.documentElement.classList.contains('home-b') ? makeWater() : null;   // the water belongs to the old first page only; elsewhere it would run for nothing
 place(); requestAnimationFrame(loop);
 
 
@@ -1175,8 +1179,8 @@ function makeWater() {
   addEventListener('pointermove', e => {
     mx = e.clientX; my = e.clientY; ball.classList.add('on');
     // over a project card the ball turns into a small "View" disc
-    const t = e.target.closest ? e.target.closest('.fc') : null;
-    ball.classList.toggle('view', !!t && !hot && !t.closest('.dragging'));
+    const t = (e.target.closest ? e.target.closest('.fc') : null) || (window.__wallHit && !e.target.closest('a,button') ? window.__wallHit(e.clientX, e.clientY) : null);
+    ball.classList.toggle('view', !!t && !hot && !(t.closest && t.closest('.dragging')));
   });
   document.addEventListener('pointerleave', () => ball.classList.remove('on'));
   document.querySelectorAll('nav a, .logo').forEach(a => {
@@ -1721,8 +1725,10 @@ const work = (() => {
   const field = (() => {
     /* every kind of work is shown the same way: you stand inside an egg-shaped room, and the photographs
        run along its inner wall, bent around you. The far wall is the middle of the screen; the photographs
-       come quickly from the right, pass in front of you and leave on the left. Each photograph is cut into
-       thin vertical strips, and each strip stands on the curve, so the photograph itself looks curved. */
+       come quickly from the right, pass in front of you and leave on the left.
+       The wall is painted with WebGL: each photograph is one smooth curved surface with true perspective,
+       the same in every browser (Safari on the iPhone included), with no strips and no seams. Where WebGL is
+       missing, the older way is used: each photograph cut into thin strips that stand on the curve. */
     let items = [], on = false, off = 0, v = 0, dir = 1, s = 1, hot = null, last = 0, G = {}, paused = false;
     const st = { ent: 1, lv: 0 };
     const D = 180 / Math.PI, TM = 80 / D;                   // the wall is used from -80° to +80°
@@ -1739,7 +1745,6 @@ const work = (() => {
       }
       G.L = acc; G.pitch = G.cw * 1.07;
       G.speed = G.pitch / (m ? 3.2 : 2.6);                    // a photograph every few seconds
-
     }
     function thetaAt(sv) {                                    // arc length → angle on the wall
       const lut = G.lut, N = G.N;
@@ -1748,6 +1753,103 @@ const work = (() => {
       const f = (sv - lut[lo]) / ((lut[hi] - lut[lo]) || 1);
       return -TM + 2 * TM * (lo + f) / N;
     }
+    // one point on the wall: where it is, and how much of it shows (it fades at both ends)
+    function at(sv) {
+      const t = thetaAt(sv), x = G.a * Math.sin(t), z = -G.b * Math.cos(t);
+      return { t, x, z, r: Math.atan2(-G.b * Math.sin(t), G.a * Math.cos(t)) * D, op: Math.max(0, Math.min(1, (80 - Math.abs(t * D)) / 12)) };
+    }
+
+    /* ── WebGL ── */
+    const COLS = 48;                                           // the curve of each photograph, in 48 pieces of one surface
+    function makeGL(canvas) {
+      let gl = null;
+      try { gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true }) || canvas.getContext('experimental-webgl'); } catch (e) {}
+      if (!gl) return null;
+      const pr = gl.createProgram();
+      try {
+        const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error('shader'); return o; };
+        // a point (x, y) at distance d from the eye lands at x·P/d, y·P/d from the vanishing point; w = d keeps the texture in true perspective
+        gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec3 p;attribute vec3 t;uniform vec2 S;uniform float cy;varying vec2 uv;varying float al;' +
+          'void main(){gl_Position=vec4(p.x*S.x,cy*p.z-p.y*S.y,0.0,p.z);uv=t.xy;al=t.z;}'));
+        gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D tx;uniform vec4 ph;uniform float has;uniform float br;varying vec2 uv;varying float al;' +
+          'void main(){vec4 c=has>0.5?texture2D(tx,uv):ph;gl_FragColor=vec4(c.rgb*br,c.a)*al;}'));
+        gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+      } catch (e) { return null; }
+      gl.useProgram(pr);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      const lp = gl.getAttribLocation(pr, 'p'), lt = gl.getAttribLocation(pr, 't');
+      gl.enableVertexAttribArray(lp); gl.enableVertexAttribArray(lt);
+      gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(lt, 3, gl.FLOAT, false, 24, 12);
+      const U = n => gl.getUniformLocation(pr, n), uS = U('S'), uCy = U('cy'), uPh = U('ph'), uHas = U('has'), uBr = U('br');
+      gl.uniform1i(U('tx'), 0);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      const aniso = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+      const texs = new Map();
+      let lost = false;
+      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
+      canvas.addEventListener('webglcontextrestored', () => { lost = false; });
+      function tex(src) {                                      // src: a canvas whose sides are powers of two (so it can have mipmaps)
+        let e = texs.get(src);
+        if (e && e.v === src._v) return e.t;
+        if (!e) { e = { t: gl.createTexture(), v: -1 }; texs.set(src, e); }
+        gl.bindTexture(gl.TEXTURE_2D, e.t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+        gl.generateMipmap(gl.TEXTURE_2D);                      // smaller copies, so a photograph far away or moving fast never shimmers
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+        e.v = src._v; return e.t;
+      }
+      return {
+        canvas, get lost() { return lost || gl.isContextLost(); },
+        begin() {
+          const W = innerWidth, H = innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+          const cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+          if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+          gl.viewport(0, 0, cw, ch); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.uniform2f(uS, 2 * G.P / W, 2 * G.P / H); gl.uniform1f(uCy, 1 - 2 * G.yc / H);
+        },
+        draw(verts, n, src, ph, br) {
+          if (!n) return;
+          gl.bufferData(gl.ARRAY_BUFFER, verts.subarray(0, n * 6), gl.DYNAMIC_DRAW);
+          if (src && src._ready) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex(src)); gl.uniform1f(uHas, 1); }
+          else gl.uniform1f(uHas, 0);
+          gl.uniform4fv(uPh, ph); gl.uniform1f(uBr, br || 1);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, n);
+        },
+        clear() { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); },
+        forget() { texs.forEach(e => gl.deleteTexture(e.t)); texs.clear(); },
+      };
+    }
+    const wallCv = document.createElement('canvas'); wallCv.className = 'fgl'; wallCv.setAttribute('aria-hidden', 'true');
+    const GL = (() => { try { return makeGL(wallCv); } catch (e) { return null; } })();
+    if (GL) { sec.insertBefore(wallCv, fieldEl); root.classList.add('wall-gl'); }
+    let fly = null;                                            // a second canvas above the project page, for the photograph that opens or closes
+    function flyGL() {
+      if (fly) return fly;
+      const c = document.createElement('canvas'); c.className = 'fly3d fglfly'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+      fly = makeGL(c); return fly;
+    }
+    // each photograph once, in a canvas of 1024×512 (a power of two): the small file at once, then the large one
+    const pics = new Map();
+    function pic(g) {
+      const key = g.f || g.s; let c = pics.get(key); if (c) return c;
+      c = document.createElement('canvas'); c.width = 1024; c.height = 512; c._v = 0; c._ready = false; pics.set(key, c);
+      const put = (src, then) => {
+        const im = new Image(); im.decoding = 'async';
+        im.onload = () => { try { c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c._ready = true; c._v++; } catch (e) {} then && then(); };
+        im.src = src;
+      };
+      put(g.s, () => { if (g.f && g.f !== g.s) put(g.f); });
+      return c;
+    }
+    const PH = () => root.classList.contains('dark') ? [0.11, 0.11, 0.105, 1] : [0.933, 0.933, 0.933, 1];
+    const NONE = [0, 0, 0, 0];
+
     function build(cat) {
       geo();
       const ps = cat.ids.map(id => byId[id]);
@@ -1760,14 +1862,17 @@ const work = (() => {
         el.className = 'fc'; el.href = '#projects/' + p.id; el.dataset.id = p.id; el.draggable = false;
         if (k >= ps.length) { el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1; } else el.setAttribute('aria-label', `${p.title.replace(/<[^>]+>/g, '')} · ${p.place}`);
         let html = '';
-        for (let j = 0; j < G.S; j++) html += `<i class="st"></i>`;
-        for (let j = 0; j < G.S * 2; j++) html += `<i class="cs"></i>`;      // the caption, in strips too, so it bends with the photograph
+        if (!GL) {
+          for (let j = 0; j < G.S; j++) html += `<i class="st"></i>`;
+          for (let j = 0; j < G.S * 2; j++) html += `<i class="cs"></i>`;      // the caption, in strips too, so it bends with the photograph
+        }
         html += `<span class="fcap"><b>${p.title}</b><i>${p.place}</i></span>`;
         el.innerHTML = html;
         fieldEl.appendChild(el);
         const strips = [...el.querySelectorAll('.st')];
         strips.forEach(x => { x.style.backgroundImage = `url("${g.s}")`; });
         items.push({ el, strips, cs: [...el.querySelectorAll('.cs')], cap: el.querySelector('.fcap'), ar: g.h / g.w, k, src: g.f || g.s, thumb: g.s,
+                     pic: GL ? pic(g) : null,
                      title: p.title.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), place: p.place.replace(/<[^>]+>/g, '') });
       }
       off = 0; v = 0; dir = 1; layout();
@@ -1779,12 +1884,13 @@ const work = (() => {
         // on a phone the photographs stand taller than they are (cropped at the sides), so they fill the screen
         it.w = G.cw; it.h = G.ph ? G.cw * G.ph : G.cw * it.ar; const ws = G.cw / G.S;
         it.bw = Math.max(G.cw, it.h / it.ar); it.bh = it.bw * it.ar; it.bx = (G.cw - it.bw) / 2; it.by = (it.h - it.bh) / 2;
+        if (GL) { it.capc = capCanvas(it); return; }
         it.strips.forEach((x, j) => {
           x.style.width = (ws + 3).toFixed(1) + 'px'; x.style.height = it.h.toFixed(1) + 'px';
           x.style.backgroundSize = `${it.bw.toFixed(1)}px ${it.bh.toFixed(1)}px`;
           x.style.backgroundPosition = `${(it.bx - j * ws).toFixed(1)}px ${it.by.toFixed(1)}px`;
         });
-        const cw2 = G.cw / (G.S * 2), url = capImage(it);
+        const cw2 = G.cw / (G.S * 2), url = capCanvas(it).toDataURL('image/png');
         it.cs.forEach((x, j) => {
           x.style.width = cw2.toFixed(2) + 'px'; x.style.height = CAP.h + 'px';
           x.style.backgroundImage = `url("${url}")`;
@@ -1795,16 +1901,16 @@ const work = (() => {
       place();
     }
     /* the caption under each photograph (its name, and the place in grey) drawn once into a small picture,
-       which is then cut into strips like the photograph and stands on the same curve */
+       which then stands on the same curve as the photograph */
     const CAP = { h: 22, gap: 12, cache: new Map() };
-    function capImage(it) {
+    function capCanvas(it) {
       const dark = root.classList.contains('dark'), key = [it.title, it.place, Math.round(G.cw), dark].join('|');
       if (CAP.cache.has(key)) return CAP.cache.get(key);
       const ref = it.cap.querySelector('b'), cs = getComputedStyle(ref), size = parseFloat(cs.fontSize) || 13;
       const ink = getComputedStyle(root).getPropertyValue('--ink').trim() || '#111', mute = getComputedStyle(root).getPropertyValue('--mute').trim() || '#6f6f6f';
-      const dpr = Math.min(3, (window.devicePixelRatio || 1)) * 1.6, W = G.cw, c = document.createElement('canvas');
-      c.width = Math.ceil(W * dpr); c.height = Math.ceil(CAP.h * dpr);
-      const x = c.getContext('2d'); x.scale(dpr, dpr);
+      const W = G.cw, c = document.createElement('canvas');
+      c.width = 2048; c.height = 128;                                      // powers of two, sharp enough for the nearest caption
+      const x = c.getContext('2d'); x.scale(c.width / W, c.height / CAP.h);
       const font = w => `${w} ${size}px ${cs.fontFamily}`;
       x.textBaseline = 'middle'; x.direction = RTL ? 'rtl' : 'ltr';
       const fit = (t, f, max) => { x.font = f; if (x.measureText(t).width <= max) return t; while (t.length > 1 && x.measureText(t + '…').width > max) t = t.slice(0, -1); return t + '…'; };
@@ -1813,20 +1919,94 @@ const work = (() => {
       const y = CAP.h / 2 + 1;
       x.fillStyle = ink; x.font = font(400); x.textAlign = RTL ? 'right' : 'left'; x.fillText(title, RTL ? W : 0, y);
       x.fillStyle = mute; x.textAlign = RTL ? 'left' : 'right'; x.fillText(place, RTL ? 0 : W, y);
-      const url = c.toDataURL('image/png'); CAP.cache.set(key, url); return url;
+      c._ready = true; c._v = 1;
+      CAP.cache.set(key, c); return c;
     }
     // the theme or the font can change the caption's look: draw it again
     let wasDark = root.classList.contains('dark');
     new MutationObserver(() => { const d = root.classList.contains('dark'); if (d !== wasDark) { wasDark = d; if (items.length) layout(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { CAP.cache.clear(); if (items.length) layout(); });
-    // one point on the wall: where it is, and how a flat piece standing there must turn to follow the curve
-    function at(sv) {
-      const t = thetaAt(sv), x = G.a * Math.sin(t), z = -G.b * Math.cos(t);
-      return { t, x, z, r: Math.atan2(-G.b * Math.sin(t), G.a * Math.cos(t)) * D, op: Math.max(0, Math.min(1, (80 - Math.abs(t * D)) / 12)) };
+
+    /* ── the surfaces: a strip of 2 × (COLS + 1) points along the curve; k blends it into a flat rectangle on the screen ── */
+    const VB = new Float32Array((COLS + 1) * 12), VC = new Float32Array((COLS + 1) * 12);
+    function surf(it, out, y0, y1, uvs, k, rc, alphaK) {
+      const [u0, u1, v0, v1] = uvs, fade = 1 - st.lv;
+      let o = 0;
+      for (let j = 0; j <= COLS; j++) {
+        const f = j / COLS, sv = it.sc - G.cw / 2 + f * G.cw, inside = sv >= 0 && sv <= G.L;
+        const q = at(Math.max(0, Math.min(G.L, sv)));
+        let X = q.x, d = -q.z, Yt = y0, Yb = y1, u = u0 + f * (u1 - u0), vt = v0, vb = v1, al = inside ? q.op * fade : 0;
+        if (k > 0) {
+          const fx = rc.left + f * rc.width - G.W / 2, ft = rc.top - G.yc, fb = rc.top + rc.height - G.yc;
+          X += (fx - X) * k; d += (G.P - d) * k; Yt += (ft - Yt) * k; Yb += (fb - Yb) * k;
+          u += (f - u) * k; vt += (0 - vt) * k; vb += (1 - vb) * k; al += (1 - al) * k;
+        }
+        al *= alphaK;
+        out[o++] = X; out[o++] = Yt; out[o++] = d; out[o++] = u; out[o++] = vt; out[o++] = al;
+        out[o++] = X; out[o++] = Yb; out[o++] = d; out[o++] = u; out[o++] = vb; out[o++] = al;
+      }
+      return (COLS + 1) * 2;
     }
-    /* where a strip of the wall lands on the screen. The wall is projected by hand (perspective P from the
-       screen's vanishing point) and each strip is drawn as a flat rectangle at that place and size: no 3D in the
-       browser at all, so the curve looks the same in every browser, Safari on the iPhone included */
+    const photoUV = it => [-it.bx / it.bw, (G.cw - it.bx) / it.bw, -it.by / it.bh, (it.h - it.by) / it.bh];
+    const CAPUV = [0, 1, 0, 1];
+    // where the photograph (with its caption) stands on the screen, column by column: for the pointer and the finger
+    function keepHit(it) {
+      const n = COLS + 1;
+      if (!it.hx) { it.hx = new Float32Array(n); it.ht = new Float32Array(n); it.hb = new Float32Array(n); }
+      for (let j = 0; j < n; j++) {
+        const o = j * 12, X = VB[o], d = VB[o + 2], vis = VB[o + 5] > 0.05;
+        const k = G.P / d;
+        it.hx[j] = vis ? G.W / 2 + X * k : NaN; it.ht[j] = G.yc + VB[o + 1] * k; it.hb[j] = G.yc + (it.h / 2 + CAP.gap + CAP.h) * k;
+      }
+    }
+    function hit(px, py) {
+      if (!GL) return null;
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i]; if (!it.hx || it.hide) continue;
+        for (let j = 0; j < COLS; j++) {
+          const xa = it.hx[j], xb = it.hx[j + 1];
+          if (xa !== xa || xb !== xb || px < Math.min(xa, xb) || px > Math.max(xa, xb)) continue;
+          const f = (px - xa) / ((xb - xa) || 1), t = it.ht[j] + (it.ht[j + 1] - it.ht[j]) * f, b = it.hb[j] + (it.hb[j + 1] - it.hb[j]) * f;
+          if (py >= t && py <= b) return it;
+        }
+      }
+      return null;
+    }
+    window.__wallHit = (x, y) => (mode === 'cat' && !ov.classList.contains('open') ? hit(x, y) : null);
+    function placeGL() {
+      if (GL.lost) return;
+      const shift = (1 - st.ent) * G.L * 0.9 - st.lv * G.L, ph = PH();
+      GL.begin();
+      items.forEach(it => {
+        const base = mod(it.k * G.pitch - off, G.Lt), sc = base + shift;
+        it.sc = sc;
+        if (st.lv > 0 && it.out == null) it.out = base > G.L + G.cw / 2;
+        if ((st.lv > 0 && it.out) || it.hide || sc < -G.cw || sc > G.L + G.cw) { it.hx = null; return; }
+        const n = surf(it, VB, -it.h / 2, it.h / 2, photoUV(it), 0, null, 1);
+        keepHit(it);
+        GL.draw(VB, n, it.pic, ph, it === hot ? 1.06 : 1);
+        GL.draw(VC, surf(it, VC, it.h / 2 + CAP.gap, it.h / 2 + CAP.gap + CAP.h, CAPUV, 0, null, 1), it.capc, NONE, 1);
+      });
+    }
+    function morphGL(it, rc, k0, k1, dur, onDone) {
+      const F = flyGL(); if (!F) return false;
+      it.hide = true;
+      gsap.killTweensOf(F.canvas); F.canvas.style.opacity = 1; F.canvas.style.visibility = 'visible';
+      const o = { k: k0 };
+      const draw = () => {
+        F.begin();
+        F.draw(VB, surf(it, VB, -it.h / 2, it.h / 2, photoUV(it), o.k, rc, 1), it.pic, PH(), 1);
+        F.draw(VC, surf(it, VC, it.h / 2 + CAP.gap, it.h / 2 + CAP.gap + CAP.h, CAPUV, o.k, rc, 1 - o.k), it.capc, NONE, 1);
+      };
+      draw();
+      gsap.to(o, { k: k1, duration: dur, ease: 'power3.inOut', onUpdate: draw, onComplete: () => onDone({
+        fade(then) { gsap.to(F.canvas, { opacity: 0, duration: 0.3, onComplete: () => { F.canvas.style.visibility = 'hidden'; F.clear(); then && then(); } }); },
+        now() { F.canvas.style.visibility = 'hidden'; F.clear(); },
+      }) });
+      return true;
+    }
+
+    /* ── the older way (no WebGL): thin strips, each the trapezoid it makes on the screen ── */
     function strip2d(s0, s1, h) {
       const a = at(Math.max(0, s0)), b = at(Math.min(G.L, s1));
       const ka = G.P / -a.z, kb = G.P / -b.z, xa = G.W / 2 + a.x * ka, xb = G.W / 2 + b.x * kb, k = (ka + kb) / 2, km = Math.max(ka, kb);
@@ -1834,6 +2014,7 @@ const work = (() => {
                kl: xa <= xb ? ka : kb, kr: xa <= xb ? kb : ka };
     }
     function place() {
+      if (GL) return placeGL();
       const ws = G.cw / G.S, shift = (1 - st.ent) * G.L * 0.9 - st.lv * G.L;
       items.forEach(it => {
         const base = mod(it.k * G.pitch - off, G.Lt), sc = base + shift;   // the photograph's centre, measured along the wall
@@ -1847,12 +2028,10 @@ const work = (() => {
           const r = strip2d(s0, s0 + ws, it.h), q = at(sv);
           x.style.visibility = '';
           x.style.opacity = (q.op * (1 - st.lv)).toFixed(3);
-          // each strip is the trapezoid it really makes on the screen (taller at its nearer edge), so the edges run smooth
           const tl = it.h * (1 - r.kl / r.km) / 2, tr = it.h * (1 - r.kr / r.km) / 2, wl = ws + 3;
           x.style.transform = `translate(${r.x.toFixed(1)}px,${r.ym.toFixed(1)}px) scale(${(r.w / ws).toFixed(4)},${r.km.toFixed(4)})`;
           x.style.clipPath = x.style.webkitClipPath = `polygon(0 ${tl.toFixed(2)}px,${wl.toFixed(1)}px ${tr.toFixed(2)}px,${wl.toFixed(1)}px ${(it.h - tr).toFixed(2)}px,0 ${(it.h - tl).toFixed(2)}px)`;
         });
-        // the caption: narrower strips under the photograph, each at its own depth, so the words follow the curve
         const cw2 = G.cw / (G.S * 2);
         it.cs.forEach((x, j) => {
           const s0 = sc - G.cw / 2 + j * cw2, sv = s0 + cw2 / 2;
@@ -1872,9 +2051,6 @@ const work = (() => {
       if (!paused) off += ((reduce ? 0 : G.speed) * dir * s + v) * dt;
       place(); requestAnimationFrame(frame);
     }
-    /* a photograph unbends from the wall into the project page, and bends back when you return:
-       the same strips are copied to a layer above the page, and each strip moves from its place on the curve
-       to its place in the flat photograph (or back), turning straight as it goes */
     function poseCurved(it, j) {
       const ws = G.cw / G.S, s0 = it.sc - G.cw / 2 + j * ws, sv = s0 + ws / 2;
       if (sv < 0 || sv > G.L) return null;
@@ -1902,38 +2078,63 @@ const work = (() => {
         c.style.opacity = p.op.toFixed(3);
       });
       draw();
-      gsap.to(o, { k: k1, duration: dur, ease: 'power3.inOut', onUpdate: draw, onComplete: () => onDone(layer) });
+      gsap.to(o, { k: k1, duration: dur, ease: 'power3.inOut', onUpdate: draw, onComplete: () => onDone({
+        fade(then) { gsap.to(layer, { autoAlpha: 0, duration: 0.3, onComplete: () => { layer.remove(); it.el.style.visibility = ''; then && then(); } }); },
+        now() { layer.remove(); it.el.style.visibility = ''; },
+      }) });
+      return true;
     }
+    const fly2 = (it, rc, k0, k1, dur, onDone) => (GL && morphGL(it, rc, k0, k1, dur, onDone)) || morph(it, rc, k0, k1, dur, onDone);
     // back from a project: its photograph finds its place on the wall again
     function returnTo(id, rc) {
       let best = null, bd = 1e9;
       items.forEach(it => { if (it.el.dataset.id !== id || it.sc < G.cw * 0.3 || it.sc > G.L - G.cw * 0.3) return; const d = Math.abs(it.sc - G.L / 2); if (d < bd) { bd = d; best = it; } });
       if (!best || !rc || rc.width < 10) return false;
       // the wall keeps turning: the photograph flies back to where its place is now
-      morph(best, rc, 1, 0, 0.8, layer => { best.el.style.visibility = ''; layer.remove(); });
+      fly2(best, rc, 1, 0, 0.8, h => { h.now(); best.hide = false; });
       return true;
     }
     // the wheel, or a swipe, runs the wall faster, either way
     function steer(d) { if (Math.abs(d) < 0.5) return; dir = d > 0 ? 1 : -1; v = Math.max(-G.pitch * 6, Math.min(G.pitch * 6, v + d * G.pitch * 0.012)); }
     sec.addEventListener('wheel', e => { if (mode !== 'cat') return; e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; steer(e.deltaMode === 1 ? d * 32 : d); }, { passive: false });
-    let tp = null;
-    sec.addEventListener('touchstart', e => { tp = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+    let tp = null, tap = null;
+    sec.addEventListener('touchstart', e => { tp = [e.touches[0].clientX, e.touches[0].clientY]; tap = { x: tp[0], y: tp[1], t: performance.now(), moved: false }; }, { passive: true });
     sec.addEventListener('touchmove', e => {
       if (!tp || mode !== 'cat') return;
       const x = e.touches[0].clientX, y = e.touches[0].clientY, dx = tp[0] - x, dy = tp[1] - y;
+      if (tap && Math.hypot(x - tap.x, y - tap.y) > 10) tap.moved = true;
       steer((Math.abs(dx) > Math.abs(dy) ? dx : dy) * 2.4); tp = [x, y];
     }, { passive: true });
-    fieldEl.addEventListener('pointerover', e => { hot = e.target.closest('.fc'); });
-    fieldEl.addEventListener('pointerout', e => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.fc')) hot = null; });
-    fieldEl.addEventListener('click', e => {
-      const a = e.target.closest('.fc'); if (!a) return; e.preventDefault();
-      const it = items.find(i => i.el === a); if (!it) return;
+    // the pointer over a photograph slows the wall (WebGL: found by where it is; strips: by the element)
+    if (GL) {
+      sec.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const it = mode === 'cat' && !e.target.closest('a,button') ? hit(e.clientX, e.clientY) : null; hot = it; sec.style.cursor = it ? 'pointer' : ''; });
+      sec.addEventListener('pointerleave', () => { hot = null; });
+    } else {
+      fieldEl.addEventListener('pointerover', e => { hot = e.target.closest('.fc'); });
+      fieldEl.addEventListener('pointerout', e => { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.fc')) hot = null; });
+    }
+    function openItem(it) {
+      if (GL) {
+        const ok = it.hx && [...it.hx].some(x => x === x);
+        open(it.el.dataset.id, ok ? { src: it.thumb, currentSrc: it.thumb,
+          morph: (rc, done) => { fly2(it, rc, 0, 1, 0.8, h => done(() => h.fade(() => { it.hide = false; }))); } } : null);
+        return;
+      }
       // the photograph grows from where its strips stand now into the project page
       let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
       it.strips.forEach(x => { if (x.style.visibility === 'hidden') return; const q = x.getBoundingClientRect(); l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); });
       const rect = r > l ? { left: l, top: t, width: r - l, height: b - t } : null;
-      open(a.dataset.id, rect ? { src: it.thumb, currentSrc: it.thumb, _rect: rect,
-        morph: (rc, done) => { morph(it, rc, 0, 1, 0.8, layer => done(() => gsap.to(layer, { autoAlpha: 0, duration: 0.3, onComplete: () => { layer.remove(); it.el.style.visibility = ''; } }))); } } : null);
+      open(it.el.dataset.id, rect ? { src: it.thumb, currentSrc: it.thumb, _rect: rect,
+        morph: (rc, done) => { fly2(it, rc, 0, 1, 0.8, h => done(() => h.fade())); } } : null);
+    }
+    // a click (or a tap that did not move) on a photograph opens its project
+    sec.addEventListener('click', e => {
+      if (mode !== 'cat' || ov.classList.contains('open')) return;
+      const a = e.target.closest('.fc');
+      if (a) { e.preventDefault(); const it = items.find(i => i.el === a); if (!it) return; if (GL && e.detail === 0) { open(a.dataset.id, null); return; } openItem(it); return; }
+      if (!GL || e.target.closest('a,button')) return;
+      if (tap && tap.moved && performance.now() - tap.t < 900) return;
+      const it = hit(e.clientX, e.clientY); if (it) { e.preventDefault(); openItem(it); }
     });
     return {
       layout, returnTo,
@@ -1946,7 +2147,7 @@ const work = (() => {
       leave(tl) {
         items.forEach(it => { it.out = null; });
         tl.to(st, { lv: 1, duration: 0.85, ease: 'power3.in' }, 0)          // ... and runs out to the left
-          .add(() => { on = false; hot = null; paused = false; fieldEl.innerHTML = ''; items = []; st.lv = 0; }, 0.95);
+          .add(() => { on = false; hot = null; paused = false; fieldEl.innerHTML = ''; items = []; st.lv = 0; if (GL) GL.clear(); }, 0.95);
       },
     };
   })();
@@ -1962,6 +2163,7 @@ const work = (() => {
     if (mode === 'index') listOut(tl, from);
     mode = 'cat'; curCat = c; setTitle(c); sec.classList.add('walling');
     __setURL('#projects/' + id);
+    gsap.killTweensOf(name);                 // the list's own arrival may still be running: it must not bring the name back
     tl.to(name, { y: '-=60', autoAlpha: 0, duration: 0.6, ease: 'power3.in' }, at)
       .set([ctitle, cbar], { visibility: 'visible' }, at + 0.45)
       .fromTo(cname, { yPercent: 110 }, { yPercent: 0, duration: 1.2, ease: 'expo.out' }, at + 0.55)
